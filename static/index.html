@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>查询评审 · 风险页</title>
+<style>
+  :root { --border:#d0d7de; --bg:#f6f8fa; --high:#cf222e; --medium:#bf8700; --low:#1a7f37; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+         margin: 0; background: var(--bg); color: #1f2328; }
+  header { background: #24292f; color: #fff; padding: 12px 20px; }
+  header h1 { font-size: 18px; margin: 0; }
+  main { max-width: 1080px; margin: 20px auto; padding: 0 16px; }
+  section { background: #fff; border: 1px solid var(--border); border-radius: 8px;
+            padding: 16px; margin-bottom: 16px; }
+  h2 { font-size: 15px; margin: 0 0 12px; }
+  textarea, input, select { font: inherit; padding: 6px 8px; border: 1px solid var(--border);
+                            border-radius: 6px; }
+  textarea { width: 100%; min-height: 64px; }
+  button { font: inherit; padding: 6px 14px; border: 1px solid var(--border); border-radius: 6px;
+           background: #fff; cursor: pointer; }
+  button.primary { background: #1f883d; border-color: #1f883d; color: #fff; }
+  button:hover { filter: brightness(0.96); }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px;
+           border: 1px solid var(--border); }
+  .st-open { background: #fff8c5; } .st-reopened { background: #ffebe9; }
+  .st-confirmed { background: #dafbe1; }
+  .sev-high { color: var(--high); } .sev-medium { color: var(--medium); } .sev-low { color: var(--low); }
+  .review { border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+  .risk { border-left: 3px solid var(--border); padding: 8px 12px; margin: 8px 0; background: var(--bg); }
+  .risk.conflict { border-left-color: var(--high); }
+  .meta { color: #57606a; font-size: 13px; }
+  .conf { font-size: 13px; margin: 2px 0; }
+  .conf.stale { text-decoration: line-through; color: #57606a; }
+  .conflict-tag { color: var(--high); font-weight: 600; }
+  pre { background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+        padding: 8px; overflow-x: auto; font-size: 12px; }
+  table { border-collapse: collapse; font-size: 13px; }
+  td, th { border: 1px solid var(--border); padding: 4px 10px; text-align: left; }
+  #toast { position: fixed; top: 12px; right: 12px; background: #24292f; color: #fff;
+           padding: 10px 16px; border-radius: 6px; display: none; max-width: 60%; }
+</style>
+</head>
+<body>
+<header><h1>查询评审 · 风险页</h1></header>
+<main>
+  <section>
+    <h2>新建评审（绑定当前表结构 / 索引版本 / 影响行规模）</h2>
+    <textarea id="sql" placeholder="SELECT * FROM orders WHERE status = 'paid'"></textarea>
+    <div class="row">
+      <button class="primary" onclick="createReview()">提交评审</button>
+      <span class="meta" id="schemaInfo"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>模拟表结构 / 索引变更（只重开受影响评审）</h2>
+    <div class="row">
+      <input id="chgTable" placeholder="表名，如 orders">
+      <select id="chgKind">
+        <option value="index">索引变更</option>
+        <option value="schema">表结构变更</option>
+      </select>
+      <button onclick="applyChange()">应用变更</button>
+    </div>
+    <pre id="changeResult" style="display:none"></pre>
+  </section>
+
+  <section>
+    <h2>评审列表</h2>
+    <div id="reviews"></div>
+  </section>
+
+  <section>
+    <h2>旧风险归档（重开后保留，不删除）</h2>
+    <div id="archived"></div>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
