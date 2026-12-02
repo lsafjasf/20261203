@@ -1,0 +1,80 @@
+[
+  {
+    "id": "exp-001",
+    "name": "结算页按钮改版",
+    "randomized": true,
+    "min_sample_size": 1000,
+    "metric_definition": {
+      "m_conversion": "v2",
+      "m_revenue": "v1"
+    },
+    "groups": [
+      {
+        "id": "g-control",
+        "name": "对照组",
+        "is_control": true,
+        "sample_size": 5200
+      },
+      {
+        "id": "g-treat",
+        "name": "实验组",
+        "is_control": false,
+        "sample_size": 5300
+      }
+    ],
+    "metrics": [
+      {
+        "metric_id": "m_conversion",
+        "metric_name": "下单转化率",
+        "unit": "%",
+        "control_value": 12.4,
+        "treatment_value": 13.1,
+        "p_value": 0.032,
+        "definition_version": "v2"
+      },
+      {
+        "metric_id": "m_revenue",
+        "metric_name": "人均营收",
+        "unit": "元",
+        "control_value": 45.2,
+        "treatment_value": 46.8,
+        "p_value": 0.041,
+        "definition_version": "v1"
+      }
+    ]
+  },
+  {
+    "id": "exp-002",
+    "name": "推荐策略灰度",
+    "randomized": false,
+    "min_sample_size": 500,
+    "metric_definition": {
+      "m_click": "v3"
+    },
+    "groups": [
+      {
+        "id": "g-control",
+        "name": "对照组",
+        "is_control": true,
+        "sample_size": 180
+      },
+      {
+        "id": "g-treat",
+        "name": "实验组",
+        "is_control": false,
+        "sample_size": 220
+      }
+    ],
+    "metrics": [
+      {
+        "metric_id": "m_click",
+        "metric_name": "推荐点击率",
+        "unit": "%",
+        "control_value": 8.9,
+        "treatment_value": 10.2,
+        "p_value": 0.18,
+        "definition_version": "v2"
+      }
+    ]
+  }
+]
