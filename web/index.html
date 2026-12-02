@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>redactd · 工具结果脱敏调用链</title>
+<style>
+  :root { --bg:#0f1420; --panel:#182033; --line:#2a3550; --fg:#dfe6f5; --dim:#8b97b3; --ok:#4ade80; --bad:#f87171; --acc:#7cc7ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.5 -apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:14px 20px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:12px; }
+  header h1 { font-size:16px; margin:0; }
+  header span { color:var(--dim); font-size:12px; }
+  main { display:grid; grid-template-columns: 340px 1fr; gap:16px; padding:16px 20px; align-items:start; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  h2 { font-size:13px; margin:0 0 10px; color:var(--acc); text-transform:uppercase; letter-spacing:.06em; }
+  label { display:block; font-size:12px; color:var(--dim); margin:8px 0 3px; }
+  select, input { width:100%; padding:7px 9px; border-radius:6px; border:1px solid var(--line); background:#0d1320; color:var(--fg); }
+  button { margin-top:12px; width:100%; padding:9px; border:0; border-radius:6px; background:var(--acc); color:#06121f; font-weight:600; cursor:pointer; }
+  button.ghost { background:transparent; border:1px solid var(--line); color:var(--fg); }
+  .call { border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin-bottom:10px; }
+  .call .meta { display:flex; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--dim); }
+  .badge { padding:1px 8px; border-radius:10px; font-size:11px; font-weight:600; }
+  .badge.redacted { background:rgba(74,222,128,.15); color:var(--ok); }
+  .badge.terminated { background:rgba(248,113,113,.15); color:var(--bad); }
+  .chain { display:flex; align-items:center; gap:6px; margin:10px 0; flex-wrap:wrap; font-size:12px; }
+  .node { border:1px solid var(--line); border-radius:6px; padding:4px 8px; background:#0d1320; }
+  .node.fail { border-color:var(--bad); color:var(--bad); }
+  .arrow { color:var(--dim); }
+  table { width:100%; border-collapse:collapse; font-size:12px; margin-top:8px; }
+  th, td { text-align:left; padding:5px 6px; border-bottom:1px solid var(--line); }
+  th { color:var(--dim); font-weight:600; }
+  pre { background:#0d1320; border:1px solid var(--line); border-radius:6px; padding:10px; overflow:auto; font-size:12px; max-height:260px; }
+  code.tok { color:var(--acc); cursor:pointer; }
+  .row { display:flex; gap:8px; }
+  .row > div { flex:1; }
+  #recoverOut { margin-top:10px; font-size:13px; }
+  .muted { color:var(--dim); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>redactd</h1>
+  <span>工具结果字段级脱敏 · 调用链与审计</span>
+</header>
+<main>
+  <div>
+    <section>
+      <h2>发起工具调用</h2>
+      <label>本地 mock 工具（含敏感样例）</label>
+      <select id="tool"></select>
+      <label>调用者 caller</label>
+      <select id="caller">
+        <option>support-agent</option>
+        <option>ops-agent</option>
+        <option>analytics-agent</option>
+      </select>
+      <label>模型 model</label>
+      <select id="model">
+        <option>gpt-5.2</option>
+        <option>claude-sonnet-4.5</option>
+        <option>qwen3-max</option>
+      </select>
+      <label>用途 purpose</label>
+      <select id="purpose">
+        <option>chat</option>
+        <option>billing</option>
+        <option>debug</option>
+      </select>
+      <button id="run">运行脱敏管线</button>
+      <button class="ghost" id="showRaw">查看 mock 原始返回</button>
+      <pre id="raw" hidden></pre>
+    </section>
+    <section style="margin-top:16px">
+      <h2>审计员恢复映射</h2>
+      <div class="row">
+        <div>
+          <label>审计员</label>
+          <input id="auditor" value="auditor-01">
+        </div>
+      </div>
+      <label>恢复令牌 token</label>
+      <input id="token" placeholder="rtk_...">
+      <label>恢复原因（必填，记入访问日志）</label>
+      <input id="reason" placeholder="例如：工单 #1234 用户核验">
+      <button id="recover">恢复原始片段</button>
+      <button class="ghost" id="accessLog">查看访问日志</button>
+      <div id="recoverOut"></div>
+    </section>
+  </div>
+  <section>
+    <h2>调用链</h2>
+    <div id="calls" class="muted">暂无调用记录</div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

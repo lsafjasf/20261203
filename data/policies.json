@@ -1,0 +1,96 @@
+{
+  "policies": [
+    {
+      "id": "email-default",
+      "field": "**.email",
+      "callers": ["*"],
+      "models": ["*"],
+      "purposes": ["*"],
+      "strategy": "partial",
+      "params": {"keep_start": 2},
+      "required": true
+    },
+    {
+      "id": "email-tokenize-gpt",
+      "field": "**.email",
+      "callers": ["*"],
+      "models": ["gpt-*"],
+      "purposes": ["*"],
+      "strategy": "tokenize",
+      "required": true
+    },
+    {
+      "id": "phone-mask",
+      "field": "**.phone",
+      "callers": ["*"],
+      "models": ["*"],
+      "purposes": ["*"],
+      "strategy": "mask",
+      "required": true
+    },
+    {
+      "id": "idcard-drop",
+      "field": "**.id_card",
+      "callers": ["*"],
+      "models": ["*"],
+      "purposes": ["*"],
+      "strategy": "drop",
+      "required": true
+    },
+    {
+      "id": "idcard-tokenize-billing",
+      "field": "**.id_card",
+      "callers": ["support-agent"],
+      "models": ["*"],
+      "purposes": ["billing"],
+      "strategy": "tokenize",
+      "required": true
+    },
+    {
+      "id": "apikey-drop",
+      "field": "**.api_key",
+      "callers": ["*"],
+      "models": ["*"],
+      "purposes": ["*"],
+      "strategy": "drop",
+      "required": true
+    },
+    {
+      "id": "password-drop",
+      "field": "**.password",
+      "callers": ["*"],
+      "models": ["*"],
+      "purposes": ["*"],
+      "strategy": "drop",
+      "required": true
+    },
+    {
+      "id": "dsn-hash",
+      "field": "config.dsn",
+      "callers": ["*"],
+      "models": ["*"],
+      "purposes": ["*"],
+      "strategy": "hash",
+      "required": true
+    },
+    {
+      "id": "address-mask",
+      "field": "**.address",
+      "callers": ["*"],
+      "models": ["*"],
+      "purposes": ["*"],
+      "strategy": "mask",
+      "required": false
+    },
+    {
+      "id": "client-ip-partial",
+      "field": "**.client_ip",
+      "callers": ["*"],
+      "models": ["*"],
+      "purposes": ["*"],
+      "strategy": "partial",
+      "params": {"keep_start": 6},
+      "required": false
+    }
+  ]
+}
