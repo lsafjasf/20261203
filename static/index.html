@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSV 字段元数据管理</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>CSV 字段元数据管理</h1>
+    <p>自动推断类型 / 单位 / 主键 / 敏感语义，人工确认优先，版本映射可回退</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. 上传 CSV</h2>
+      <div class="row">
+        <input type="file" id="csvFile" accept=".csv,text/csv">
+        <input type="text" id="dsName" placeholder="数据集名称（可选）">
+        <button id="uploadBtn">上传并推断</button>
+      </div>
+      <div id="uploadMsg" class="msg"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. 数据集</h2>
+      <div class="row">
+        <select id="dsSelect"></select>
+        <button id="refreshBtn">刷新列表</button>
+        <button id="reinferBtn" title="只更新未锁定字段">批量重跑推断</button>
+      </div>
+      <div id="dsMeta" class="msg"></div>
+    </section>
+
+    <section class="card" id="fieldCard" hidden>
+      <h2>3. 字段说明编辑</h2>
+      <table id="fieldTable">
+        <thead>
+          <tr>
+            <th>字段</th><th>类型</th><th>单位</th><th>主键</th>
+            <th>敏感语义</th><th>置信度</th><th>来源</th><th>说明</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="hint">保存即人工确认并锁定；锁定字段不会被自动推断覆盖。低置信字段由本地 mock 标记为 ⚠。</p>
+    </section>
+
+    <section class="card" id="mappingCard" hidden>
+      <h2>4. 重命名 / 类型迁移</h2>
+      <div class="row">
+        <select id="mapField"></select>
+        <input type="text" id="mapNewName" placeholder="新名称（可空）">
+        <select id="mapNewType">
+          <option value="">类型不变</option>
+          <option>string</option><option>int</option>
+          <option>float</option><option>bool</option><option>date</option>
+        </select>
+        <button id="applyMapBtn">生成版本映射</button>
+      </div>
+      <div id="mapMsg" class="msg"></div>
+      <h3>映射历史</h3>
+      <table id="mappingTable">
+        <thead>
+          <tr><th>ID</th><th>版本</th><th>变更</th><th>受影响资产</th><th>状态</th><th>操作</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card" id="assetCard" hidden>
+      <h2>5. 下游资产</h2>
+      <div class="row">
+        <input type="text" id="assetName" placeholder="资产名称">
+        <select id="assetKind">
+          <option>report</option><option>dashboard</option><option>query</option>
+        </select>
+        <input type="text" id="assetFields" placeholder="引用字段，逗号分隔">
+        <button id="addAssetBtn">注册资产</button>
+      </div>
+      <table id="assetTable">
+        <thead><tr><th>ID</th><th>名称</th><th>类型</th><th>引用字段</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
