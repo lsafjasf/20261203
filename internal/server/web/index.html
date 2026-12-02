@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工具确认</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --line: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      place-items: start center;
+      padding: 40px 16px;
+    }
+    .card {
+      width: min(720px, 100%);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    h1 { margin: 0 0 4px; font-size: 22px; }
+    .sub { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+    }
+    .badge.pending { color: var(--warn); border-color: var(--warn); }
+    .badge.approved { color: var(--ok); border-color: var(--ok); }
+    .badge.rejected, .badge.expired { color: var(--danger); border-color: var(--danger); }
+    .badge.executed { color: var(--accent); border-color: var(--accent); }
+    dl { display: grid; grid-template-columns: 130px 1fr; gap: 10px 12px; margin: 18px 0; }
+    dt { color: var(--muted); font-size: 13px; }
+    dd { margin: 0; font-size: 14px; word-break: break-all; }
+    code {
+      background: #0b1220;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 12.5px;
+    }
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--muted);
+      margin: 18px 0 8px;
+    }
+    ul { margin: 0; padding-left: 18px; font-size: 14px; }
+    pre {
+      background: #0b1220;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 12.5px;
+    }
+    .actions { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #0b1220;
+    }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .approve { background: var(--ok); }
+    .reject { background: var(--danger); color: #fff; }
+    .execute { background: var(--accent); }
+    #message { margin-top: 16px; font-size: 13.5px; min-height: 20px; }
+    #message.error { color: var(--danger); }
+    #message.ok { color: var(--ok); }
+    .countdown { color: var(--warn); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>工具执行确认</h1>
+    <p class="sub">确认将绑定具体计划版本（哈希）与过期时间；参数或影响范围变化后需重新审批。</p>
+
+    <div id="loading">加载中…</div>
+
+    <section id="detail" hidden>
+      <p><span id="status" class="badge"></span></p>
+      <dl>
+        <dt>工具</dt><dd><code id="tool"></code></dd>
+        <dt>计划版本</dt><dd><code id="version"></code></dd>
+        <dt>计划哈希</dt><dd><code id="hash"></code></dd>
+        <dt>过期时间</dt><dd id="expiry"></dd>
+        <dt>剩余有效期</dt><dd><span id="countdown" class="countdown"></span></dd>
+      </dl>
+
+      <p class="section-title">工具参数</p>
+      <pre id="params"></pre>
+
+      <p class="section-title">模拟影响范围（本地 mock）</p>
+      <ul id="impact"></ul>
+
+      <p class="section-title">权限范围</p>
+      <ul id="scope"></ul>
+
+      <div class="actions">
+        <button class="approve" id="btn-approve">确认执行</button>
+        <button class="reject" id="btn-reject">拒绝</button>
+        <button class="execute" id="btn-execute" hidden>执行（仅一次）</button>
+      </div>
+      <p id="message"></p>
+
+      <p class="section-title">执行结果</p>
+      <pre id="result">（尚未执行）</pre>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
