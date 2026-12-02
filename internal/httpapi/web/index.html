@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>资料推荐阅读清单</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>资料推荐阅读清单</h1>
+      <p class="subtitle">推荐同时受任务目标、权限、资源版本与项目状态约束</p>
+    </div>
+    <div class="project-switch">
+      <label for="projectSelect">当前项目</label>
+      <select id="projectSelect"></select>
+      <button id="switchBtn" type="button">切换并重算</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" id="projectPanel">
+      <h2>项目上下文</h2>
+      <div id="projectMeta" class="meta-grid"></div>
+      <div class="actions">
+        <button data-status="active" type="button">恢复进行中</button>
+        <button data-status="paused" type="button">暂停项目</button>
+        <button data-status="archived" type="button">归档项目</button>
+      </div>
+      <div class="actions">
+        <input id="revokeRole" placeholder="角色，如 member">
+        <input id="revokePerm" placeholder="权限，如 template.use">
+        <button id="revokeBtn" type="button">撤销权限并立即重算</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>新增资料（只重算受影响项）</h2>
+      <form id="resourceForm" class="resource-form">
+        <select id="resType">
+          <option value="article">文章</option>
+          <option value="template">模板</option>
+          <option value="contact">联系人</option>
+        </select>
+        <input id="resTitle" placeholder="标题" required>
+        <input id="resVersion" placeholder="版本，如 1.2.0" required>
+        <input id="resMinVersion" placeholder="最低兼容版本，可选">
+        <input id="resGoals" placeholder="任务目标，逗号分隔">
+        <input id="resPerms" placeholder="所需权限，逗号分隔">
+        <input id="resScore" type="number" placeholder="相关度评分" value="70">
+        <button type="submit">加入资料池</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>推荐清单</h2>
+      <p class="hint">固定项不会被自动移除；忽略理由、固定状态与依据快照均写入 JSON 文件。</p>
+      <div id="recommendationList" class="rec-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>增量重算记录</h2>
+      <div id="changeList" class="change-list"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
