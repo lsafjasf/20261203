@@ -1,0 +1,4 @@
+/rule-conflict-console
+/rule-console
+*.test
+*.out

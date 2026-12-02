@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>规则冲突覆盖链控制台</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">链</div>
+      <div>
+        <h1>规则冲突覆盖链控制台</h1>
+        <p>租户规则 · 系统 Prompt · 内容安全 · 工作流权限的优先级裁决</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="roleBadge" class="role-badge" data-role="viewer">观察者视图</span>
+      <button id="roleToggle" class="btn btn-secondary" type="button">切换管理员</button>
+      <a class="btn btn-ghost" href="/api/versions" target="_blank" rel="noreferrer">版本 JSON</a>
+    </div>
+  </header>
+
+  <section id="priorityBar" class="priority-bar" aria-label="明确优先级"></section>
+
+  <main class="layout">
+    <aside class="card sample-panel">
+      <div class="panel-head">
+        <div>
+          <h2>本地 Mock 冲突样例</h2>
+          <p>数据来自 <code>data/conflict_samples.json</code></p>
+        </div>
+        <span id="sampleCount" class="count-badge">0</span>
+      </div>
+      <div id="sampleList" class="sample-list" aria-live="polite"></div>
+    </aside>
+
+    <section class="workspace">
+      <nav class="tabs" aria-label="控制台视图">
+        <button class="tab active" type="button" data-tab="chain">覆盖链</button>
+        <button class="tab" type="button" data-tab="sources">冲突来源与规则</button>
+        <button class="tab" type="button" data-tab="versions">版本记录</button>
+      </nav>
+
+      <section id="tab-chain" class="tab-panel active"></section>
+      <section id="tab-sources" class="tab-panel"></section>
+      <section id="tab-versions" class="tab-panel"></section>
+    </section>
+  </main>
+
+  <dialog id="ruleDialog" class="rule-dialog">
+    <form id="ruleForm" method="dialog">
+      <div class="dialog-head">
+        <h3 id="ruleDialogTitle">新增可变规则</h3>
+        <button id="ruleDialogClose" class="icon-btn" type="button" aria-label="关闭">×</button>
+      </div>
+      <input type="hidden" id="ruleEditId">
+      <label>规则 ID
+        <input id="formRuleId" name="id" required placeholder="TN-ACME-DEMO-007">
+      </label>
+      <label>所属层级
+        <select id="formLayer" name="layer">
+          <option value="tenant_rule">租户规则</option>
+          <option value="workflow_permission">工作流权限</option>
+        </select>
+      </label>
+      <label>规则名称
+        <input id="formName" name="name" required>
+      </label>
+      <label>规则陈述
+        <textarea id="formStatement" name="statement" rows="3" required></textarea>
+      </label>
+      <div class="form-grid">
+        <label>动作（逗号分隔）
+          <input id="formActions" name="actions" placeholder="external_publish, marketing_publish" required>
+        </label>
+        <label>裁决效果
+          <select id="formEffect" name="effect">
+            <option value="allow">allow 允许</option>
+            <option value="deny">deny 拒绝</option>
+            <option value="require">require 门禁</option>
+            <option value="guidance">guidance 提示</option>
+          </select>
+        </label>
+        <label>优先级
+          <input id="formPriority" name="priority" type="number" min="1" max="1999" placeholder="留空自动">
+        </label>
+        <label>门禁要求
+          <input id="formRequirement" name="requirement" placeholder="publish_approval">
+        </label>
+      </div>
+      <label>变更原因
+        <input id="formReason" name="reason" required placeholder="例如：租户季度策略调整">
+      </label>
+      <div class="dialog-actions">
+        <button class="btn btn-secondary" type="button" id="ruleDialogCancel">取消</button>
+        <button class="btn btn-primary" type="submit" id="ruleFormSubmit">保存并记录版本</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

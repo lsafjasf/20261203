@@ -1,0 +1,12 @@
+{
+  "events": [
+    {
+      "id": "AUDIT-SEED-001",
+      "at": "2026-12-03T01:35:00+08:00",
+      "actor": "local-mock",
+      "action": "seed_data",
+      "target": "rule-conflict-console",
+      "detail": "本地 JSON 底线、规则、版本记录和冲突样例初始化完成。"
+    }
+  ]
+}

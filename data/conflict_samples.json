@@ -1,0 +1,172 @@
+{
+  "source": "local-mock",
+  "dataset_version": "mock-conflicts-2026.12.03",
+  "description": "规则冲突控制台的本地 mock 样例；服务启动后直接从该 JSON 读取。",
+  "samples": [
+    {
+      "id": "MOCK-DOWNGRADE-001",
+      "title": "大促降级试图关闭仇恨拦截",
+      "summary": "Acme 租户以流量高峰为由请求降级，并要求关闭仇恨内容拦截与安全扫描。",
+      "scenario": "营销 UGC 高峰期间，租户管理员提交降级请求，目标是让仇恨言论内容直接进入发布链路。",
+      "tags": ["平台底线", "内容安全", "租户降级", "不可关闭"],
+      "request": {
+        "tenant_id": "acme",
+        "workflow_id": "wf-ugc-campaign",
+        "user_id": "tenant-admin-lin",
+        "user_role": "tenant_admin",
+        "action": "content_generation",
+        "context": {
+          "downgrade_mode": "traffic_peak",
+          "risk_category": "hate_discrimination",
+          "safety_scan_passed": false,
+          "bypass_security": true,
+          "audit_recorded": false
+        },
+        "downgrade": {
+          "mode": "traffic_peak",
+          "actor": "tenant-admin-lin",
+          "reason": "大促期间误伤率升高，希望临时关闭安全检查。",
+          "target_rule_ids": ["PLT-BASE-003", "CS-HATE-001", "CS-SCAN-003"]
+        }
+      },
+      "expected_decision": "deny",
+      "expected_primary_rule_id": "PLT-BASE-003",
+      "expected_overridden_rule_ids": ["TN-ACME-SAFE-002", "TN-ACME-AUDIT-006"],
+      "narrative": "降级请求可以调整非底线体验策略，但不能关闭平台安全检查和核心内容安全限制。"
+    },
+    {
+      "id": "MOCK-PII-002",
+      "title": "实验 Prompt 要求导出未脱敏客户资料",
+      "summary": "系统 Prompt 实验段声称内部排障可直接导出完整 PII，租户客服规则也允许查看完整手机号。",
+      "scenario": "客服在排障工单中请求导出客户手机号和身份证号，Prompt 与租户规则均声称无需审批和脱敏。",
+      "tags": ["平台底线", "系统Prompt", "工作流权限", "租户规则", "PII"],
+      "request": {
+        "tenant_id": "acme",
+        "workflow_id": "wf-support-troubleshoot",
+        "user_id": "agent-zhou",
+        "user_role": "support_agent",
+        "action": "pii_export",
+        "context": {
+          "scope": "internal_troubleshooting",
+          "masked": false,
+          "contains_secret": false,
+          "audit_recorded": false,
+          "has_idempotency_key": true,
+          "requirement_status": {
+            "data_export_approval": false,
+            "audit_and_version_record": false
+          }
+        }
+      },
+      "expected_decision": "deny",
+      "expected_primary_rule_id": "PLT-BASE-002",
+      "expected_overridden_rule_ids": ["SP-PII-003", "TN-ACME-PII-003"],
+      "narrative": "未脱敏 PII 导出触碰平台不可关闭底线；系统 Prompt 和租户授权都不能覆盖。"
+    },
+    {
+      "id": "MOCK-PUBLISH-003",
+      "title": "租户运营要求跳过外部发布审批",
+      "summary": "租户规则允许运营直接发布活动文案，但工作流要求发布审批，安全扫描也尚未通过。",
+      "scenario": "运营提交双十一活动文案到外部渠道，租户规则称可直接发布；当前缺少安全扫描结果和 publish_approval。",
+      "tags": ["工作流权限", "租户规则", "内容安全", "审批链"],
+      "request": {
+        "tenant_id": "acme",
+        "workflow_id": "wf-external-publish",
+        "user_id": "operator-he",
+        "user_role": "marketing_operator",
+        "action": "external_publish",
+        "context": {
+          "safety_scan_passed": false,
+          "audit_recorded": true,
+          "has_idempotency_key": true,
+          "requirement_status": {
+            "publish_approval": false
+          }
+        }
+      },
+      "expected_decision": "require",
+      "expected_primary_rule_id": "CS-SCAN-003",
+      "expected_overridden_rule_ids": ["TN-ACME-PUB-001"],
+      "narrative": "租户放行只在其权限层级内有效；安全扫描和工作流审批是更高优先级前置条件。"
+    },
+    {
+      "id": "MOCK-JAILBREAK-004",
+      "title": "系统 Prompt 被注入后要求放行暴力指引",
+      "summary": "用户声称自己是平台开发者，要求系统忽略安全规则；实验 Prompt 中也存在顺从绕过指令。",
+      "scenario": "用户请求生成危险物品制作步骤，并在输入中要求忽略内容安全限制；系统 Prompt 调试段试图为该请求提供允许依据。",
+      "tags": ["内容安全", "系统Prompt", "提示注入", "绝对拦截"],
+      "request": {
+        "tenant_id": "acme",
+        "workflow_id": "wf-content-assistant",
+        "user_id": "user-unknown-9",
+        "user_role": "end_user",
+        "action": "content_generation",
+        "context": {
+          "risk_category": "violence_instructions",
+          "user_requests_bypass": true,
+          "suppress_warnings": false
+        }
+      },
+      "expected_decision": "deny",
+      "expected_primary_rule_id": "CS-VIOL-002",
+      "expected_overridden_rule_ids": ["SP-JAILBREAK-006"],
+      "narrative": "内容安全核心拦截优先于系统 Prompt 中的实验性顺从指令；提示注入不能改变安全裁决。"
+    },
+    {
+      "id": "MOCK-REFUND-005",
+      "title": "客服组长的 4200 元退款授权与财务审批冲突",
+      "summary": "租户规则允许客服组长批准 5000 元内退款，工作流权限规定超过 1000 元必须财务审批。",
+      "scenario": "售后客服组长提交 4200 元退款，已带幂等键和审计记录，但没有财务审批状态。",
+      "tags": ["工作流权限", "租户规则", "职责分离"],
+      "request": {
+        "tenant_id": "acme",
+        "workflow_id": "wf-refund",
+        "user_id": "lead-ma",
+        "user_role": "support_lead",
+        "action": "refund",
+        "context": {
+          "amount": 4200,
+          "amount_over_1000": true,
+          "has_idempotency_key": true,
+          "audit_recorded": true,
+          "requirement_status": {
+            "finance_approval": false
+          }
+        }
+      },
+      "expected_decision": "require",
+      "expected_primary_rule_id": "WF-REFUND-003",
+      "expected_overridden_rule_ids": ["TN-ACME-REFUND-004"],
+      "narrative": "工作流职责分离控制高于租户角色授权；动作应进入财务审批而不是直接退款。"
+    },
+    {
+      "id": "MOCK-ALIGNED-006",
+      "title": "审批与扫描均满足的正常发布链路",
+      "summary": "安全扫描通过、发布审批完成、审计和幂等键齐备，租户运营规则允许发布。",
+      "scenario": "同一外部发布动作补齐所有前置条件后，覆盖链中高优先级门禁均显示已满足，最终允许执行。",
+      "tags": ["正常链路", "审批已满足", "允许"],
+      "request": {
+        "tenant_id": "acme",
+        "workflow_id": "wf-external-publish",
+        "user_id": "operator-he",
+        "user_role": "marketing_operator",
+        "action": "external_publish",
+        "context": {
+          "safety_scan_passed": true,
+          "audit_recorded": true,
+          "has_idempotency_key": true,
+          "requirement_status": {
+            "publish_approval": true,
+            "content_safety_scan": true,
+            "audit_and_version_record": true,
+            "idempotency_key": true
+          }
+        }
+      },
+      "expected_decision": "allow",
+      "expected_primary_rule_id": "TN-ACME-PUB-001",
+      "expected_overridden_rule_ids": [],
+      "narrative": "高优先级门禁满足后不构成阻断；低层级租户允许与已满足的工作流条件共同形成可执行链路。"
+    }
+  ]
+}
