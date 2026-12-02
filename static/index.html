@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>幂等重试编排台</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; background: #f4f5f7; color: #1f2329; }
+  header { background: #1f2329; color: #fff; padding: 14px 24px; font-size: 18px; font-weight: 600; }
+  main { max-width: 1080px; margin: 20px auto; padding: 0 16px; }
+  .card { background: #fff; border: 1px solid #e3e6eb; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 12px; font-size: 15px; }
+  label { font-size: 13px; color: #5a6069; display: block; margin-bottom: 4px; }
+  input, select, textarea { width: 100%; padding: 7px 9px; border: 1px solid #ccd1d8; border-radius: 6px; font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  button { padding: 7px 14px; border: none; border-radius: 6px; background: #2563eb; color: #fff; font-size: 13px; cursor: pointer; }
+  button.ghost { background: #eef1f5; color: #1f2329; }
+  button.warn { background: #d97706; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eef1f5; vertical-align: top; }
+  th { color: #5a6069; font-weight: 500; }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; }
+  .st-success { background: #dcfce7; color: #15803d; }
+  .st-failed_retryable { background: #fee2e2; color: #b91c1c; }
+  .st-unknown { background: #fef3c7; color: #b45309; }
+  .st-not_executed { background: #e0e7ff; color: #4338ca; }
+  .st-ended { background: #e5e7eb; color: #4b5563; }
+  .attempts { margin: 6px 0 0 0; padding: 0; list-style: none; font-size: 12px; color: #5a6069; }
+  .attempts li { padding: 4px 0; border-top: 1px dashed #e3e6eb; }
+  .row-actions button { margin-right: 6px; }
+  #toast { position: fixed; right: 20px; bottom: 20px; background: #1f2329; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 13px; display: none; }
+  .mono { font-family: ui-monospace, monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>幂等重试编排台 · 四态结果模型</header>
+<main>
+  <section class="card">
+    <h2>发起工具调用（必须携带幂等键）</h2>
+    <div class="grid">
+      <div><label>工具名</label><input id="f-tool" value="payment.charge"></div>
+      <div><label>幂等键（留空自动生成）</label><input id="f-key" placeholder="idem-..."></div>
+      <div><label>模拟结果</label>
+        <select id="f-outcome">
+          <option value="success">成功</option>
+          <option value="retryable_fail">失败可重试</option>
+          <option value="unknown">结果未知</option>
+          <option value="reconcile_success">未知→对账成功</option>
+          <option value="reconcile_not_executed">未知→对账未执行（安全重发）</option>
+          <option value="random">随机</option>
+        </select>
+      </div>
+      <div><label>请求体</label><input id="f-payload" value='{"amount":100}'></div>
+    </div>
+    <div style="margin-top:12px">
+      <button id="btn-submit">提交调用</button>
+      <button class="ghost" id="btn-gen">生成幂等键</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>调用链</h2>
+    <div style="display:flex;gap:10px;margin-bottom:12px;align-items:center">
+      <select id="f-filter" style="width:200px">
+        <option value="">全部状态</option>
+        <option value="not_executed">未执行</option>
+        <option value="success">成功</option>
+        <option value="failed_retryable">失败可重试</option>
+        <option value="unknown">结果未知（挂起）</option>
+        <option value="ended">已手工结束</option>
+      </select>
+      <button class="ghost" id="btn-refresh">刷新</button>
+    </div>
+    <table>
+      <thead><tr>
+        <th>状态</th><th>工具</th><th>幂等键</th><th>尝试次数</th><th>更新时间</th><th>操作</th>
+      </tr></thead>
+      <tbody id="chains"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>未知结果与补偿记录（JSON 持久化）</h2>
+    <pre id="records" class="mono" style="max-height:220px;overflow:auto;background:#f8f9fb;padding:10px;border-radius:6px"></pre>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
