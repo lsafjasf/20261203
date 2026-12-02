@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>测试用例生成</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>测试用例生成</h1>
+    <p class="sub">绑定接口契约 · 边界定义 · 测试框架版本（Go 1.24 标准库服务）</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>接口契约</h2>
+      <form id="contract-form">
+        <div class="row">
+          <input name="id" placeholder="契约 ID" required>
+          <input name="method" placeholder="方法" value="POST" required>
+          <input name="path" placeholder="路径 /api/..." required>
+          <input name="frameworkVersion" placeholder="框架版本" value="go1.24">
+        </div>
+        <textarea name="fields" rows="3" placeholder='字段 JSON，如 [{"name":"age","type":"number","required":true,"bound":{"min":0,"max":150}}]'></textarea>
+        <label class="flaky"><input type="checkbox" name="mockFlaky"> 模拟不稳定 mock（边界候选首次失败，可重试）</label>
+        <button type="submit">保存契约（变更将使相关用例过期）</button>
+      </form>
+      <table id="contracts-table">
+        <thead><tr><th>ID</th><th>接口</th><th>框架</th><th>快照</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>字段覆盖 <span class="hint">未覆盖字段不计为通过</span></h2>
+      <div id="coverage"></div>
+    </section>
+
+    <section class="panel">
+      <h2>测试用例</h2>
+      <div class="row filter">
+        <select id="case-filter"><option value="">全部契约</option></select>
+        <button id="refresh">刷新</button>
+      </div>
+      <table id="cases-table">
+        <thead><tr><th>ID</th><th>标题</th><th>来源</th><th>状态</th><th>断言</th><th>覆盖字段</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <div id="toast" hidden></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

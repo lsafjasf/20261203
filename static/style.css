@@ -1,0 +1,82 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: #f4f5f7;
+  color: #24292f;
+}
+header {
+  background: #1f2937;
+  color: #fff;
+  padding: 16px 24px;
+}
+header h1 { margin: 0; font-size: 20px; }
+header .sub { margin: 4px 0 0; font-size: 13px; color: #9ca3af; }
+main { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
+.panel {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+.panel h2 { margin: 0 0 12px; font-size: 16px; }
+.hint { font-size: 12px; color: #b45309; font-weight: normal; }
+.row { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+input, select, textarea {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+input[name=id] { width: 120px; }
+input[name=method] { width: 80px; }
+input[name=path] { flex: 1; min-width: 160px; }
+input[name=frameworkVersion] { width: 90px; }
+textarea { width: 100%; font-family: ui-monospace, monospace; font-size: 12px; }
+.flaky { display: block; font-size: 13px; color: #6b7280; margin: 6px 0; }
+button {
+  font: inherit;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+button:hover { background: #1d4ed8; }
+button.small { padding: 3px 10px; font-size: 12px; }
+button.warn { background: #d97706; }
+button.ghost { background: #e5e7eb; color: #374151; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+th { color: #6b7280; font-weight: 600; }
+.badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.badge.active { background: #dcfce7; color: #166534; }
+.badge.stale { background: #fef3c7; color: #92400e; }
+.badge.failed { background: #fee2e2; color: #991b1b; }
+.badge.manual { background: #e0e7ff; color: #3730a3; }
+.mono { font-family: ui-monospace, monospace; font-size: 12px; }
+.cov-contract { margin-bottom: 14px; }
+.cov-fields { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.cov-field { padding: 2px 10px; border-radius: 6px; font-size: 12px; }
+.cov-field.ok { background: #dcfce7; color: #166534; }
+.cov-field.miss { background: #fee2e2; color: #991b1b; }
+#toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #111827;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  max-width: 420px;
+}
+.filter { align-items: center; }
+ul.assertions { margin: 0; padding-left: 16px; }
