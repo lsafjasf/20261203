@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>破坏性变更影响登记台</title>
+  <style>
+    :root { --line:#d9dee7; --muted:#6b7280; --blue:#2563eb; --red:#dc2626;
+            --amber:#b45309; --green:#15803d; --bg:#f6f8fb; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:14px/1.5 -apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+           color:#1f2937; background:var(--bg); }
+    header { background:#111827; color:#fff; padding:14px 24px; display:flex;
+             align-items:center; gap:16px; flex-wrap:wrap; }
+    header h1 { font-size:17px; margin:0; }
+    header .rev { color:#9ca3af; font-size:12px; }
+    main { max-width:1180px; margin:20px auto; padding:0 16px; }
+    section { background:#fff; border:1px solid var(--line); border-radius:10px;
+              padding:16px 18px; margin-bottom:18px; }
+    h2 { font-size:15px; margin:0 0 12px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; }
+    label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
+    input, select, textarea, button { font:inherit; padding:7px 10px; border:1px solid var(--line);
+              border-radius:7px; background:#fff; color:inherit; }
+    textarea { min-height:56px; }
+    button { cursor:pointer; background:var(--blue); color:#fff; border-color:var(--blue); }
+    button.ghost { background:#fff; color:var(--blue); }
+    button.warn { background:#fff; color:var(--amber); border-color:var(--amber); }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line);
+             vertical-align:top; }
+    th { color:var(--muted); font-weight:600; background:#f9fafb; }
+    .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px;
+           white-space:nowrap; }
+    .t-high { background:#fee2e2; color:var(--red); }
+    .t-medium { background:#fef3c7; color:var(--amber); }
+    .t-low { background:#dcfce7; color:var(--green); }
+    .t-open { background:#dbeafe; color:var(--blue); }
+    .t-resolved { background:#dcfce7; color:var(--green); }
+    .t-false_positive { background:#f3e8ff; color:#7e22ce; }
+    .t-stale { background:#e5e7eb; color:#4b5563; }
+    .t-lifecycle { background:#e0e7ff; color:#3730a3; }
+    .cards { display:flex; gap:10px; flex-wrap:wrap; }
+    .card { flex:1 1 120px; border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+    .card b { display:block; font-size:20px; }
+    .card span { color:var(--muted); font-size:12px; }
+    .muted { color:var(--muted); }
+    .steps { margin:6px 0 0; padding-left:18px; }
+    .steps li { margin-bottom:2px; }
+    .toast { position:fixed; right:20px; bottom:20px; max-width:420px; padding:10px 14px;
+             border-radius:8px; color:#fff; background:#111827; display:none; white-space:pre-wrap; }
+    .toast.err { background:var(--red); }
+    .mono { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12px; }
+    details { margin-top:6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>破坏性变更影响登记台</h1>
+    <span class="rev" id="revision">未加载</span>
+    <button class="ghost" id="btn-rescan">重新扫描差异</button>
+  </header>
+  <main>
+    <section>
+      <h2>总览</h2>
+      <div class="cards" id="summary"></div>
+      <p class="muted" style="margin-top:10px">
+        接口版本（来自本地 mock）：<span id="versions"></span>
+      </p>
+    </section>
+
+    <section>
+      <h2>调用方登记</h2>
+      <div class="row">
+        <label>调用方 ID<input id="c-id" placeholder="checkout-service" required></label>
+        <label>名称<input id="c-name" placeholder="结算服务"></label>
+        <label>团队<input id="c-team" placeholder="payment-team"></label>
+        <label>当前接口版本
+          <select id="c-version"></select>
+        </label>
+        <button id="btn-register">登记调用方</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>破坏性变更与版本生命周期</h2>
+      <table>
+        <thead><tr>
+          <th>变更</th><th>受影响字段</th><th>严重度</th><th>引入/修复版本</th>
+          <th>生命周期</th><th>人工判断</th><th>未处理影响</th><th>操作</th>
+        </tr></thead>
+        <tbody id="changes-body"></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>调用方影响与升级撤销</h2>
+      <div class="row" style="margin-bottom:12px">
+        <label>调用方<select id="u-caller"></select></label>
+        <label>升级到版本<select id="u-version"></select></label>
+        <button id="btn-upgrade">登记升级并撤销对应影响</button>
+      </div>
+      <table>
+        <thead><tr>
+          <th>调用方</th><th>影响</th><th>字段</th><th>状态</th>
+          <th>引入版本</th><th>修复版本</th><th>剩余风险 / 人工备注</th><th>操作</th>
+        </tr></thead>
+        <tbody id="impacts-body"></tbody>
+      </table>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "service": "payment-gateway",
+  "version": "v3.0.0",
+  "releasedAt": "2026-09-01",
+  "status": "announced",
+  "migrationSteps": [
+    "Refund 方法已移除，统一改用 CreateRefund 发起退款",
+    "CreateRefund 的字段与原 Refund 请求保持一致，仅更换方法名与路径"
+  ],
+  "methods": [
+    {
+      "name": "CreateCharge",
+      "httpPath": "/v3/charges",
+      "request": [
+        {"name": "money", "type": "Money", "required": true, "note": "金额对象"},
+        {"name": "card", "type": "Card", "required": true, "note": "卡片对象"},
+        {"name": "idempotency_key", "type": "string", "required": true, "note": "幂等键"}
+      ],
+      "response": [
+        {"name": "charge_id", "type": "string", "note": "扣款单号"},
+        {"name": "state", "type": "string", "note": "created|captured|declined"},
+        {"name": "money", "type": "Money", "note": "金额对象"}
+      ]
+    },
+    {
+      "name": "GetCharge",
+      "httpPath": "/v3/charges/{id}",
+      "request": [
+        {"name": "id", "type": "string", "required": true, "note": "扣款单号"}
+      ],
+      "response": [
+        {"name": "charge_id", "type": "string", "note": "扣款单号"},
+        {"name": "state", "type": "string", "note": "created|captured|declined"},
+        {"name": "money", "type": "Money", "note": "金额对象"},
+        {"name": "card", "type": "Card", "note": "卡片对象"}
+      ]
+    },
+    {
+      "name": "CreateRefund",
+      "httpPath": "/v3/refunds",
+      "request": [
+        {"name": "charge_id", "type": "string", "required": true, "note": "原扣款单号"},
+        {"name": "money", "type": "Money", "required": true, "note": "退款金额对象"}
+      ],
+      "response": [
+        {"name": "refund_id", "type": "string", "note": "退款单号"},
+        {"name": "state", "type": "string", "note": "created|captured|declined"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "service": "payment-gateway",
+  "version": "v1.0.0",
+  "releasedAt": "2025-06-01",
+  "status": "deprecated",
+  "methods": [
+    {
+      "name": "CreateCharge",
+      "httpPath": "/v1/charges",
+      "request": [
+        {"name": "amount", "type": "int64", "required": true, "note": "金额，单位分"},
+        {"name": "currency", "type": "string", "required": true, "note": "ISO 4217 三字母币种"},
+        {"name": "card_token", "type": "string", "required": true, "note": "卡号令牌"},
+        {"name": "metadata", "type": "map<string,string>", "required": false, "note": "业务透传字段"}
+      ],
+      "response": [
+        {"name": "charge_id", "type": "string", "note": "扣款单号"},
+        {"name": "status", "type": "string", "note": "pending|succeeded|failed"},
+        {"name": "amount", "type": "int64", "note": "实际扣款金额，单位分"}
+      ]
+    },
+    {
+      "name": "GetCharge",
+      "httpPath": "/v1/charges/{id}",
+      "request": [
+        {"name": "id", "type": "string", "required": true, "note": "扣款单号"}
+      ],
+      "response": [
+        {"name": "charge_id", "type": "string", "note": "扣款单号"},
+        {"name": "status", "type": "string", "note": "pending|succeeded|failed"},
+        {"name": "amount", "type": "int64", "note": "扣款金额，单位分"},
+        {"name": "card_last4", "type": "string", "note": "卡号后四位"}
+      ]
+    },
+    {
+      "name": "Refund",
+      "httpPath": "/v1/refunds",
+      "request": [
+        {"name": "charge_id", "type": "string", "required": true, "note": "原扣款单号"},
+        {"name": "amount", "type": "int64", "required": true, "note": "退款金额，单位分"}
+      ],
+      "response": [
+        {"name": "refund_id", "type": "string", "note": "退款单号"},
+        {"name": "status", "type": "string", "note": "pending|succeeded|failed"}
+      ]
+    }
+  ]
+}

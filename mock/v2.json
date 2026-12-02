@@ -1,0 +1,56 @@
+{
+  "service": "payment-gateway",
+  "version": "v2.0.0",
+  "releasedAt": "2026-03-01",
+  "status": "active",
+  "migrationSteps": [
+    "将请求中的 amount/card_last4 等金额与卡号字段迁移到新的 money 与 card 嵌套对象",
+    "CreateCharge 改为必填 idempotency_key，调用方需为每次请求生成幂等键",
+    "CreateCharge 的 metadata 在 v2 变为必填，未传该字段的调用方需要补齐",
+    "用 GetCharge 响应的 card.last4 替代已删除的顶层 card_last4",
+    "按新的 string 类型解析 amount（十进制元），不再按 int64 分解析",
+    "GetCharge 的 charge_id 改为 int64 数值型，字符串单号需要做解析适配"
+  ],
+  "methods": [
+    {
+      "name": "CreateCharge",
+      "httpPath": "/v2/charges",
+      "request": [
+        {"name": "money", "type": "Money", "required": true, "note": "金额对象 {amount:string, currency:string}"},
+        {"name": "card", "type": "Card", "required": true, "note": "卡片对象 {token:string}"},
+        {"name": "idempotency_key", "type": "string", "required": true, "note": "幂等键，重复请求返回同一结果"},
+        {"name": "metadata", "type": "map<string,string>", "required": true, "note": "业务透传字段，v2 起变为必填"}
+      ],
+      "response": [
+        {"name": "charge_id", "type": "string", "note": "扣款单号（保持不变）"},
+        {"name": "state", "type": "string", "note": "新状态枚举 created|captured|declined"},
+        {"name": "money", "type": "Money", "note": "金额对象，amount 为十进制元字符串"}
+      ]
+    },
+    {
+      "name": "GetCharge",
+      "httpPath": "/v2/charges/{id}",
+      "request": [
+        {"name": "id", "type": "string", "required": true, "note": "扣款单号（保持不变）"}
+      ],
+      "response": [
+        {"name": "charge_id", "type": "int64", "note": "扣款单号改为数值型 ID（类型破坏性变更）"},
+        {"name": "state", "type": "string", "note": "新状态枚举 created|captured|declined"},
+        {"name": "money", "type": "Money", "note": "金额对象"},
+        {"name": "card", "type": "Card", "note": "卡片对象，last4 在 card.last4"}
+      ]
+    },
+    {
+      "name": "Refund",
+      "httpPath": "/v2/refunds",
+      "request": [
+        {"name": "charge_id", "type": "string", "required": true, "note": "原扣款单号（保持不变）"},
+        {"name": "money", "type": "Money", "required": true, "note": "退款金额对象"}
+      ],
+      "response": [
+        {"name": "refund_id", "type": "string", "note": "退款单号（保持不变）"},
+        {"name": "state", "type": "string", "note": "新状态枚举 created|captured|declined"}
+      ]
+    }
+  ]
+}
