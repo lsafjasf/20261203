@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>故事卡编辑</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>故事卡编辑</h1>
+    <nav>
+      <a href="/">问题单</a>
+      <a href="/cards.html">故事卡</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2 id="card-title">加载中…</h2>
+      <p class="meta" id="card-meta"></p>
+
+      <h3>来源（转换时保留，不可编辑）</h3>
+      <table class="data-table">
+        <thead><tr><th>问题单</th><th>标题</th><th>报告人</th><th>版本</th><th>渠道</th></tr></thead>
+        <tbody id="source-rows"></tbody>
+      </table>
+
+      <form id="card-form" class="form-grid">
+        <label>标题<input name="title" required></label>
+        <label>角色 ID<input name="roleId"></label>
+        <label class="span-2">目标<input name="goal"></label>
+        <label>负责人<input name="owner" id="owner-input"></label>
+        <div class="span-2">
+          <button type="submit" class="primary">保存草稿</button>
+          <button type="button" id="btn-confirm-owner">确认负责人并锁定</button>
+          <span id="owner-hint" class="msg"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h3>验收条件与场景</h3>
+      <p class="meta">修改/新增验收条件后，只有受影响的场景会被重算（版本号递增、标记“已重算”）。</p>
+      <table class="data-table">
+        <thead><tr><th>ID</th><th>验收条件</th><th>优先级</th><th>场景版本</th><th>状态</th></tr></thead>
+        <tbody id="ac-rows"></tbody>
+      </table>
+      <div class="form-grid">
+        <label>AC ID<input id="new-ac-id" placeholder="ac-new-1"></label>
+        <label>优先级<input id="new-ac-priority" value="P2"></label>
+        <label class="span-2">验收条件文本<input id="new-ac-text" placeholder="描述可验证的条件"></label>
+        <div class="span-2">
+          <button type="button" id="btn-add-ac">新增验收条件并重算场景</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>待确认项</h3>
+      <ul id="question-list" class="item-list"></ul>
+      <div class="inline-form">
+        <input id="new-question" placeholder="新增待确认项">
+        <button type="button" id="btn-add-question">添加</button>
+      </div>
+
+      <h3>冲突记录</h3>
+      <ul id="conflict-list" class="item-list"></ul>
+
+      <h3>拆分（合并后仍可拆回）</h3>
+      <p class="meta">勾选验收条件放入新卡，其余保留在当前卡；来源与负责人信息随卡保留。</p>
+      <div id="split-picker"></div>
+      <button type="button" id="btn-split">按勾选拆出新故事卡</button>
+      <p id="card-msg" class="msg"></p>
+    </section>
+  </main>
+
+  <script src="/card.js"></script>
+  <script src="/card-side.js"></script>
+</body>
+</html>

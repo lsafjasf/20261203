@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>问题单转故事卡</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>问题单转故事卡</h1>
+    <nav>
+      <a href="/" class="active">问题单</a>
+      <a href="/cards.html">故事卡</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>问题单（按稳定标识合并版本）</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>选择</th><th>稳定标识</th><th>标题</th><th>报告人</th>
+            <th>当前版本</th><th>来源渠道</th><th>验收条件</th>
+          </tr>
+        </thead>
+        <tbody id="issue-rows"></tbody>
+      </table>
+      <div class="toolbar">
+        <button id="btn-candidates" type="button">生成角色/目标候选</button>
+        <button id="btn-convert" type="button" class="primary">转为故事卡</button>
+      </div>
+      <div id="candidate-box" class="candidate-box hidden">
+        <h3>本地 mock 候选</h3>
+        <div id="candidate-content"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>上报新版本（测试稳定标识合并）</h2>
+      <form id="ingest-form" class="form-grid">
+        <label>稳定标识<input name="stableId" value="ISSUE-1001" required></label>
+        <label>渠道<input name="channel" value="客服工单"></label>
+        <label>标题<input name="title" value="登录页验证码偶发不显示" required></label>
+        <label>报告人<input name="reporter" value="王芳"></label>
+        <label class="span-2">描述<textarea name="description" rows="2">部分用户在登录页面看不到验证码图片，无法完成登录。</textarea></label>
+        <label class="span-2">验收条件（每行一条，格式：ID|文本|优先级）
+          <textarea name="acceptance" rows="3">ac-1001-1|登录页验证码图片在弱网环境下 3 秒内加载完成|P1
+ac-1001-2|验证码加载失败时提供刷新入口与错误提示|P2</textarea>
+        </label>
+        <button type="submit" class="primary">上报版本</button>
+      </form>
+      <p id="ingest-msg" class="msg"></p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

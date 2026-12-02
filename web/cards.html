@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>故事卡列表</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>问题单转故事卡</h1>
+    <nav>
+      <a href="/">问题单</a>
+      <a href="/cards.html" class="active">故事卡</a>
+    </nav>
+  </header>
+  <main class="layout">
+    <section class="panel">
+      <h2>故事卡</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>标题</th><th>来源问题单</th><th>负责人</th>
+            <th>验收条件</th><th>状态</th><th>父卡</th>
+          </tr>
+        </thead>
+        <tbody id="card-rows"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="/cards.js"></script>
+</body>
+</html>
