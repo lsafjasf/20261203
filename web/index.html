@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>指标问答 · 快照锁定演示</title>
+  <style>
+    :root { --line:#d9dee7; --bg:#f5f7fb; --brand:#2456d6; --warn:#b45309; --stale:#b91c1c; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: "PingFang SC","Microsoft YaHei",system-ui,sans-serif; background:var(--bg); color:#1f2937; }
+    header { background:#10213f; color:#fff; padding:14px 24px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+    header h1 { font-size:18px; margin:0; flex:1; }
+    select, button, input { font:inherit; padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+    button { cursor:pointer; background:var(--brand); color:#fff; border-color:var(--brand); }
+    button.secondary { background:#fff; color:#1f2937; }
+    button:disabled { opacity:.55; cursor:not-allowed; }
+    main { display:grid; grid-template-columns: 320px 1fr; gap:16px; padding:16px 24px; }
+    .panel { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; }
+    .panel h2 { font-size:15px; margin:0 0 10px; }
+    .metric { border:1px solid var(--line); border-radius:10px; padding:10px; margin-bottom:8px; }
+    .metric .name { font-weight:600; }
+    .metric .meta { font-size:12px; color:#6b7280; margin:4px 0 8px; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; }
+    .snapshot { font-size:12px; color:#374151; background:#eef2ff; border-radius:8px; padding:8px; margin-bottom:12px; word-break:break-all; }
+    .badge { display:inline-block; font-size:12px; padding:2px 8px; border-radius:999px; }
+    .badge.active { background:#dcfce7; color:#166534; }
+    .badge.superseded, .badge.rolled-back { background:#fef3c7; color:#92400e; }
+    .badge.stale { background:#fee2e2; color:var(--stale); }
+    .field { margin:10px 0; }
+    .field label { display:block; font-size:12px; color:#6b7280; margin-bottom:2px; }
+    .src { font-size:12px; color:#4b5563; background:#f9fafb; border:1px dashed var(--line); border-radius:8px; padding:6px 8px; margin-top:4px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }
+    th, td { border:1px solid var(--line); padding:8px; text-align:left; vertical-align:top; }
+    th { background:#f3f4f6; }
+    .explain { white-space:pre-wrap; background:#f0f9ff; border:1px solid #bae6fd; border-radius:10px; padding:12px; margin-top:12px; }
+    .stale-box { border-left:4px solid var(--stale); background:#fef2f2; padding:10px 12px; border-radius:8px; margin:10px 0; color:var(--stale); }
+    .history-item { border-bottom:1px solid var(--line); padding:10px 0; font-size:13px; }
+    .muted { color:#6b7280; font-size:12px; }
+    #toast { position:fixed; right:24px; bottom:24px; max-width:380px; background:#111827; color:#fff; padding:10px 14px; border-radius:10px; opacity:0; transition:opacity .2s; }
+    #toast.show { opacity:1; }
+    @media (max-width: 900px) { main { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>指标问答（Go 标准库 · 原生 HTML/JS）</h1>
+    <label style="font-size:13px">令牌
+      <select id="token">
+        <option value="token-retail-analyst">零售分析师（只读）</option>
+        <option value="token-retail-admin">零售管理员（可回滚/重算）</option>
+        <option value="token-fin-admin">消金管理员（另一租户）</option>
+      </select>
+    </label>
+    <button class="secondary" id="refreshBtn">刷新目录</button>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>租户指标目录</h2>
+      <div class="snapshot" id="snapshotBox">尚未加载快照</div>
+      <div id="metricList"></div>
+      <h2 style="margin-top:18px">历史结果（JSON 落盘）</h2>
+      <div id="historyList"><span class="muted">加载中…</span></div>
+    </section>
+
+    <section class="panel">
+      <h2>问答结果</h2>
+      <div id="answerBox"><span class="muted">从左侧选择指标并提问。追问会强制复用同一快照。</span></div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
