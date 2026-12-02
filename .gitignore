@@ -1,0 +1,7 @@
+# Runtime JSON state (created on first scan)
+data/*.json
+data/.*.tmp
+
+# Build artifacts
+/codereview
+*.out

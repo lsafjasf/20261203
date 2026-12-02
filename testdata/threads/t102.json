@@ -1,0 +1,9 @@
+{
+  "id": "t-102",
+  "file": "auth.go",
+  "line": 7,
+  "author": "bob",
+  "body": "Agree this is a security vulnerability, credential leakage is possible through the crafted query.",
+  "createdAt": "2026-12-01T09:05:00Z",
+  "updatedAt": "2026-12-01T09:05:00Z"
+}

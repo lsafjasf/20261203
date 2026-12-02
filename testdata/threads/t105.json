@@ -1,0 +1,9 @@
+{
+  "id": "t-105",
+  "file": "report.go",
+  "line": 19,
+  "author": "erin",
+  "body": "Potential nil pointer bug: callers may ignore the nil return and dereference it later, please document or handle it.",
+  "createdAt": "2026-12-01T10:20:00Z",
+  "updatedAt": "2026-12-01T10:20:00Z"
+}

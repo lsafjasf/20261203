@@ -1,0 +1,9 @@
+{
+  "id": "t-104",
+  "file": "report.go",
+  "line": 11,
+  "author": "dave",
+  "body": "This loop is inefficient: repeated string allocation in a hot path, use strings.Builder for performance.",
+  "createdAt": "2026-12-01T10:00:00Z",
+  "updatedAt": "2026-12-01T10:00:00Z"
+}

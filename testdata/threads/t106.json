@@ -1,0 +1,9 @@
+{
+  "id": "t-106",
+  "file": "report.go",
+  "line": 11,
+  "author": "frank",
+  "body": "Same performance concern from my side: the alloc churn here shows up in latency traces.",
+  "createdAt": "2026-12-02T08:00:00Z",
+  "updatedAt": "2026-12-02T08:00:00Z"
+}

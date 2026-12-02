@@ -1,0 +1,9 @@
+{
+  "id": "t-103",
+  "file": "auth.go",
+  "line": 7,
+  "author": "carol",
+  "body": "Question: why do we build SQL by string concat here? Can we confirm all callers escape the name?",
+  "createdAt": "2026-12-01T09:12:00Z",
+  "updatedAt": "2026-12-01T09:12:00Z"
+}

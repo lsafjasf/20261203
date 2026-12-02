@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>代码审查归类台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>代码审查归类台</h1>
+    <div class="topbar-controls">
+      <label>当前用户
+        <input id="reviewer" type="text" value="reviewer-a" />
+      </label>
+      <button id="scan-btn" class="primary">增量扫描</button>
+      <button id="force-scan-btn">全量重扫</button>
+      <button id="refresh-btn">刷新</button>
+    </div>
+  </header>
+
+  <section class="toolbar">
+    <label>状态
+      <select id="filter-status">
+        <option value="">全部</option>
+        <option value="open">待处理</option>
+        <option value="resolved">已解决</option>
+      </select>
+    </label>
+    <label>文件
+      <input id="filter-file" type="text" placeholder="按文件路径过滤" />
+    </label>
+    <label class="checkbox">
+      <input id="filter-conflicts" type="checkbox" /> 仅看冲突
+    </label>
+    <span id="scan-report" class="scan-report"></span>
+  </section>
+
+  <main>
+    <div id="conflict-banner" class="conflict-banner hidden"></div>
+    <div id="findings" class="findings"></div>
+    <p id="empty" class="empty hidden">暂无审查项，点击“增量扫描”加载评论线程。</p>
+  </main>
+
+  <template id="finding-template">
+    <article class="finding-card">
+      <div class="card-head">
+        <div class="location">
+          <span class="file"></span><span class="line"></span>
+          <span class="badge status"></span>
+          <span class="badge stale hidden">已过期</span>
+          <span class="badge lock hidden">严重度已锁定</span>
+          <span class="badge conflict hidden">并发冲突</span>
+        </div>
+        <div class="rev">rev <span class="revision"></span></div>
+      </div>
+
+      <div class="suggestions">
+        <span>本地 mock 建议：</span>
+        <span class="sug-category"></span>
+        <span class="sug-severity"></span>
+        <button class="link apply-suggest">应用建议</button>
+      </div>
+
+      <div class="editors">
+        <label>问题类别
+          <select class="category-select"></select>
+        </label>
+        <label>严重度
+          <select class="severity-select"></select>
+        </label>
+        <label>锁定
+          <input class="lock-toggle" type="checkbox" />
+        </label>
+        <label>归类理由
+          <input class="reason" type="text" placeholder="可选" />
+        </label>
+        <button class="save-classification">保存归类</button>
+        <button class="resolve-btn"></button>
+      </div>
+
+      <div class="comment-block">
+        <label>合并评论
+          <textarea class="comment" rows="3"></textarea>
+        </label>
+        <button class="save-comment">保存评论</button>
+      </div>
+
+      <details class="sources">
+        <summary>来源线程（<span class="source-count"></span>）</summary>
+        <ul class="source-list"></ul>
+      </details>
+
+      <details class="history">
+        <summary>版本与冲突历史</summary>
+        <ul class="history-list"></ul>
+      </details>
+
+      <div class="conflict-panel hidden"></div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

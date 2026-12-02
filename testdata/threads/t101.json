@@ -1,0 +1,9 @@
+{
+  "id": "t-101",
+  "file": "auth.go",
+  "line": 7,
+  "author": "alice",
+  "body": "SQL injection risk: user input is concatenated directly into the query, use parameterized SQL.",
+  "createdAt": "2026-12-01T09:00:00Z",
+  "updatedAt": "2026-12-01T09:00:00Z"
+}
