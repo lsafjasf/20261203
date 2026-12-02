@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模型网关 · 错误分类与重试控制台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>模型网关处置台</h1>
+    <p class="subtitle">参数 · 限流 · 超时 · 安全 · 上游 · 结构错误 — 单一最终类别 · 版本绑定重试</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-labelledby="invoke-title">
+      <h2 id="invoke-title">发起请求</h2>
+      <form id="invoke-form">
+        <label for="scenario">上游异常样例（本地 mock）</label>
+        <select id="scenario" name="scenario" required></select>
+
+        <label for="version">请求版本</label>
+        <input id="version" name="version" type="text" value="v1" required>
+
+        <label for="request-id">请求 ID（留空自动生成）</label>
+        <input id="request-id" name="id" type="text" placeholder="req-...">
+
+        <label for="prompt">模型输入</label>
+        <textarea id="prompt" name="prompt" rows="3">用三句话解释退避重试。</textarea>
+
+        <button type="submit">调用网关</button>
+      </form>
+
+      <div id="scenario-hint" class="hint" role="note"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="result-title">
+      <h2 id="result-title">处置结果</h2>
+      <div id="result" class="result empty">尚未发起请求。</div>
+    </section>
+  </main>
+
+  <section class="panel wide" aria-labelledby="manual-title">
+    <h2 id="manual-title">人工处理队列 <span id="manual-count" class="badge">0</span></h2>
+    <p class="hint">输出未知或重试不安全的请求只进入此队列，网关不会自动重试。</p>
+    <table id="manual-table">
+      <thead>
+        <tr><th>请求 ID</th><th>最终类别</th><th>重试安全性</th><th>原因</th><th>状态</th><th>操作</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="panel wide" aria-labelledby="records-title">
+    <h2 id="records-title">处置记录（JSON 文件）</h2>
+    <table id="records-table">
+      <thead>
+        <tr><th>请求 ID</th><th>最终类别</th><th>重试安全性</th><th>处置</th><th>尝试次数</th><th>人工</th><th>原始错误 / 降级链</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <pre id="record-detail" class="record-detail" hidden></pre>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>

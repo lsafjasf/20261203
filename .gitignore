@@ -1,0 +1,7 @@
+# runtime output
+/data/
+
+# local binaries
+/bin/
+*.test
+*.out
