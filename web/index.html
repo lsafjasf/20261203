@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>错误日志聚类</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">EC</span>
+      <div>
+        <h1>错误日志聚类</h1>
+        <p>增量摄入 · 迟到修正 · 指纹演化 · 人工合并</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="health" class="service-state"><i></i> 服务检查中</span>
+      <button id="refresh" class="button ghost" type="button">刷新</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="聚类统计">
+      <article class="stat-card accent">
+        <span>问题分组</span>
+        <strong id="stat-groups">0</strong>
+        <small id="stat-base">0 个基础组</small>
+      </article>
+      <article class="stat-card">
+        <span>原始日志</span>
+        <strong id="stat-events">0</strong>
+        <small>已去重入库</small>
+      </article>
+      <article class="stat-card">
+        <span>指纹历史</span>
+        <strong id="stat-fingerprints">0</strong>
+        <small>含已变更旧指纹</small>
+      </article>
+      <article class="stat-card">
+        <span>人工合并</span>
+        <strong id="stat-merges">0</strong>
+        <small>可随时拆分恢复</small>
+      </article>
+    </section>
+
+    <section class="workspace">
+      <aside class="ingest-panel">
+        <div class="panel-heading">
+          <h2>写入日志</h2>
+          <span class="mock-tag">local mock</span>
+        </div>
+        <form id="ingest-form">
+          <label>事件 ID<input name="event_id" placeholder="retry-001"></label>
+          <div class="field-row">
+            <label>异常类型<input name="exception_type" value="TimeoutError" required></label>
+            <label>来源<input name="source" value="checkout-api" required></label>
+          </div>
+          <label>时间<input name="timestamp" type="datetime-local"></label>
+          <label>日志内容<textarea name="message" rows="3" required placeholder="upstream request timed out after 30s"></textarea></label>
+          <div class="field-row">
+            <label>级别
+              <select name="level">
+                <option value="error">error</option>
+                <option value="fatal">fatal</option>
+                <option value="warning">warning</option>
+                <option value="info">info</option>
+              </select>
+            </label>
+            <label>指纹<input name="fingerprint" placeholder="留空自动生成"></label>
+          </div>
+          <label>堆栈<textarea name="stack_trace" rows="3" placeholder="可选"></textarea></label>
+          <div class="form-actions">
+            <button class="button primary" type="submit">写入</button>
+            <button id="load-demo" class="button ghost" type="button">载入示例</button>
+          </div>
+        </form>
+      </aside>
+
+      <section class="cluster-panel">
+        <div class="toolbar">
+          <div class="filters">
+            <label class="search-field">
+              <span class="sr-only">搜索</span>
+              <input id="search" type="search" placeholder="搜索异常、来源、模板、指纹...">
+            </label>
+            <select id="filter-exception" aria-label="异常类型"><option value="">全部异常</option></select>
+            <select id="filter-source" aria-label="来源"><option value="">全部来源</option></select>
+            <select id="filter-category" aria-label="异常分类">
+              <option value="">全部分类</option>
+              <option value="timeout">timeout</option>
+              <option value="database">database</option>
+              <option value="network">network</option>
+              <option value="auth">auth</option>
+              <option value="validation">validation</option>
+              <option value="panic">panic</option>
+              <option value="resource">resource</option>
+              <option value="application">application</option>
+            </select>
+            <select id="filter-merged" aria-label="合并状态">
+              <option value="">全部分组</option>
+              <option value="true">已合并</option>
+              <option value="false">未合并</option>
+            </select>
+            <select id="sort" aria-label="排序">
+              <option value="last_seen">最近出现</option>
+              <option value="first_seen">最早出现</option>
+              <option value="count">日志数量</option>
+            </select>
+          </div>
+          <button id="merge-selected" class="button merge" type="button" disabled>合并选中</button>
+        </div>
+        <div class="selection-hint" id="selection-hint">勾选两个及以上分组；第一个勾选项作为合并目标。</div>
+        <div id="group-list" class="group-list" aria-live="polite"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <h3>还没有错误日志</h3>
+          <p>在左侧写入一条，或载入示例观察增量、迟到、指纹变化和去重效果。</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="event-dialog" class="event-dialog">
+    <div class="dialog-heading">
+      <div>
+        <span class="eyebrow">RAW EVENTS</span>
+        <h2 id="dialog-title">原始日志</h2>
+      </div>
+      <button id="close-dialog" class="icon-button" type="button" aria-label="关闭">×</button>
+    </div>
+    <div id="event-list" class="event-list"></div>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
