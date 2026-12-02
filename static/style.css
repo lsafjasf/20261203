@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  margin: 0 auto; max-width: 1100px; padding: 16px;
+  color: #222; background: #f6f7f9;
+}
+header h1 { margin-bottom: 4px; }
+#meta { color: #666; margin-top: 0; }
+.panel {
+  background: #fff; border: 1px solid #e2e4e8; border-radius: 8px;
+  padding: 16px; margin-bottom: 16px;
+}
+.panel h2 { margin-top: 0; font-size: 18px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { border: 1px solid #e2e4e8; padding: 6px 8px; text-align: left; }
+th { background: #f0f2f5; }
+tr.tied td { background: #fff8e1; }
+tr.unqualified td { color: #999; }
+.nc { color: #b26a00; font-size: 12px; }
+.badge {
+  display: inline-block; padding: 1px 6px; border-radius: 4px;
+  font-size: 12px; margin-left: 4px;
+}
+.badge.warn { background: #fdecea; color: #b71c1c; }
+.badge.tie { background: #fff3cd; color: #7a5c00; }
+.hint { color: #666; font-size: 13px; margin-left: 8px; }
+button {
+  padding: 6px 14px; border: 1px solid #1976d2; background: #1976d2;
+  color: #fff; border-radius: 4px; cursor: pointer;
+}
+button:hover { background: #1565c0; }
+input[type="number"], input[type="text"] {
+  padding: 4px 6px; border: 1px solid #ccc; border-radius: 4px; width: 110px;
+}
+textarea { width: 100%; min-height: 40px; }
+.weight-row, .fx-row { display: inline-block; margin: 4px 12px 4px 0; }
+.conclusion-row { margin-bottom: 10px; }
+.rec-row { margin-bottom: 8px; }
+#history li { margin-bottom: 4px; font-size: 14px; }

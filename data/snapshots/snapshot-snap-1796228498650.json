@@ -1,0 +1,170 @@
+{
+  "id": "snap-1796228498650",
+  "createdAt": "2026-12-03T00:21:38+08:00",
+  "rankingId": "rank-1796228491410",
+  "weights": {
+    "defect": 0.2,
+    "delivery": 0.5,
+    "price": 0.1,
+    "service": 0.2
+  },
+  "recommended": [
+    "S1"
+  ],
+  "reasons": {
+    "S1": "交期短且资质齐全"
+  },
+  "riskSummaries": {
+    "S1": "报价税期非年度,已按年化口径折算;历史交付记录建议复核(mock)",
+    "S2": "存在不可比指标,评估依据不完整;外币报价(EUR),存在汇率波动风险;报价税期非年度,已按年化口径折算;历史交付记录建议复核(mock)",
+    "S3": "资质缺失:纳税信用A级;存在不可比指标,评估依据不完整;外币报价(USD),存在汇率波动风险;报价税期非年度,已按年化口径折算",
+    "S4": "历史交付记录建议复核(mock)"
+  },
+  "results": [
+    {
+      "supplierId": "S1",
+      "name": "华翔精密",
+      "qualified": true,
+      "annualCost": 1440000,
+      "cells": [
+        {
+          "metricId": "price",
+          "comparable": true,
+          "raw": 1440000,
+          "score": 39.39393939393939
+        },
+        {
+          "metricId": "delivery",
+          "comparable": true,
+          "raw": 15,
+          "score": 100
+        },
+        {
+          "metricId": "defect",
+          "comparable": true,
+          "raw": 0.8,
+          "score": 42.85714285714286
+        },
+        {
+          "metricId": "service",
+          "comparable": true,
+          "raw": 88,
+          "score": 100
+        }
+      ],
+      "totalScore": 82.5108225108225,
+      "hasMissing": false,
+      "rank": 1,
+      "tied": false
+    },
+    {
+      "supplierId": "S4",
+      "name": "恒力电子",
+      "qualified": true,
+      "annualCost": 1380000,
+      "cells": [
+        {
+          "metricId": "price",
+          "comparable": true,
+          "raw": 1380000,
+          "score": 100
+        },
+        {
+          "metricId": "delivery",
+          "comparable": true,
+          "raw": 18,
+          "score": 80
+        },
+        {
+          "metricId": "defect",
+          "comparable": true,
+          "raw": 1.1,
+          "score": 0
+        },
+        {
+          "metricId": "service",
+          "comparable": true,
+          "raw": 82,
+          "score": 50
+        }
+      ],
+      "totalScore": 60,
+      "hasMissing": false,
+      "rank": 2,
+      "tied": false
+    },
+    {
+      "supplierId": "S3",
+      "name": "Delta Components",
+      "qualified": false,
+      "missingQuals": [
+        "纳税信用A级"
+      ],
+      "annualCost": 1448400,
+      "cells": [
+        {
+          "metricId": "price",
+          "comparable": true,
+          "raw": 1448400,
+          "score": 30.909090909090907
+        },
+        {
+          "metricId": "delivery",
+          "comparable": true,
+          "raw": 22,
+          "score": 53.333333333333336
+        },
+        {
+          "metricId": "defect",
+          "comparable": false,
+          "reason": "指标缺失"
+        },
+        {
+          "metricId": "service",
+          "comparable": true,
+          "raw": 76,
+          "score": 0
+        }
+      ],
+      "totalScore": 37.196969696969695,
+      "hasMissing": true,
+      "rank": 3,
+      "tied": false
+    },
+    {
+      "supplierId": "S2",
+      "name": "Nordic Parts AB",
+      "qualified": true,
+      "annualCost": 1479000,
+      "cells": [
+        {
+          "metricId": "price",
+          "comparable": true,
+          "raw": 1479000,
+          "score": 0
+        },
+        {
+          "metricId": "delivery",
+          "comparable": true,
+          "raw": 30,
+          "score": 0
+        },
+        {
+          "metricId": "defect",
+          "comparable": true,
+          "raw": 0.4,
+          "score": 100
+        },
+        {
+          "metricId": "service",
+          "comparable": false,
+          "reason": "指标版本不一致(报告:v1,要求:v2)"
+        }
+      ],
+      "totalScore": 25,
+      "hasMissing": true,
+      "rank": 4,
+      "tied": false
+    }
+  ]
+}

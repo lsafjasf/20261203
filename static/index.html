@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>供应商比选</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>供应商比选</h1>
+    <p id="meta"></p>
+  </header>
+
+  <section class="panel">
+    <h2>指标权重 <small>(版本统一后参与评分)</small></h2>
+    <div id="weights"></div>
+    <button id="recompute">重算排序</button>
+    <span class="hint">旧排名保留在下方历史记录中</span>
+  </section>
+
+  <section class="panel">
+    <h2>汇率回刷</h2>
+    <div id="fx"></div>
+    <button id="refreshFx">回刷汇率</button>
+    <span id="fxResult" class="hint"></span>
+  </section>
+
+  <section class="panel">
+    <h2>比选结果</h2>
+    <div id="rankingInfo" class="hint"></div>
+    <table id="resultTable">
+      <thead><tr id="resultHead"></tr></thead>
+      <tbody id="resultBody"></tbody>
+    </table>
+    <div id="tiePanel"></div>
+  </section>
+
+  <section class="panel">
+    <h2>人工结论</h2>
+    <div id="conclusions"></div>
+  </section>
+
+  <section class="panel">
+    <h2>推荐与快照</h2>
+    <div id="recommend"></div>
+    <button id="saveSnapshot">保存比选快照</button>
+    <span id="snapshotResult" class="hint"></span>
+  </section>
+
+  <section class="panel">
+    <h2>历史排名</h2>
+    <ul id="history"></ul>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
