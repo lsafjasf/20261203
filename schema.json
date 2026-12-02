@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "id": "identity",
+      "title": "身份信息",
+      "description": "填写申请人身份与联系方式。带锁标识的字段只在当前页展示。"
+    },
+    {
+      "id": "residence",
+      "title": "居住情况",
+      "description": "确认当前住址和住房状态。"
+    },
+    {
+      "id": "financial",
+      "title": "就业与家庭",
+      "description": "收入与家庭规模会影响后续资格校验。"
+    },
+    {
+      "id": "review",
+      "title": "确认与声明",
+      "description": "逐页确认后提交，审批创建具有幂等保护。"
+    }
+  ],
+  "fields": [
+    {
+      "key": "full_name",
+      "page": "identity",
+      "label": "姓名",
+      "type": "text",
+      "required": true,
+      "sensitive": false,
+      "sourceRef": "mock-registry.full_name",
+      "help": "与证件姓名保持一致。"
+    },
+    {
+      "key": "national_id",
+      "page": "identity",
+      "label": "证件号码",
+      "type": "text",
+      "required": true,
+      "sensitive": true,
+      "sourceRef": "mock-registry.national_id",
+      "help": "敏感字段，只在本页编辑范围内展示。"
+    },
+    {
+      "key": "date_of_birth",
+      "page": "identity",
+      "label": "出生日期",
+      "type": "date",
+      "required": true,
+      "sensitive": false,
+      "sourceRef": "mock-registry.date_of_birth"
+    },
+    {
+      "key": "email",
+      "page": "identity",
+      "label": "电子邮箱",
+      "type": "email",
+      "required": true,
+      "sensitive": false
+    },
+    {
+      "key": "phone",
+      "page": "identity",
+      "label": "联系电话",
+      "type": "tel",
+      "required": true,
+      "sensitive": true
+    },
+    {
+      "key": "address",
+      "page": "residence",
+      "label": "详细住址",
+      "type": "textarea",
+      "required": true,
+      "sensitive": true,
+      "sourceRef": "mock-registry.address"
+    },
+    {
+      "key": "city",
+      "page": "residence",
+      "label": "城市",
+      "type": "text",
+      "required": true,
+      "sensitive": false,
+      "sourceRef": "mock-registry.city"
+    },
+    {
+      "key": "postal_code",
+      "page": "residence",
+      "label": "邮政编码",
+      "type": "text",
+      "required": true,
+      "sensitive": false,
+      "sourceRef": "mock-registry.postal_code"
+    },
+    {
+      "key": "housing_status",
+      "page": "residence",
+      "label": "住房状态",
+      "type": "select",
+      "required": true,
+      "sensitive": false,
+      "options": [
+        {"value": "rent", "label": "租住"},
+        {"value": "own", "label": "自有"},
+        {"value": "family", "label": "与家人同住"}
+      ]
+    },
+    {
+      "key": "employment_status",
+      "page": "financial",
+      "label": "就业状态",
+      "type": "select",
+      "required": true,
+      "sensitive": false,
+      "sourceRef": "mock-payroll.employment_status",
+      "options": [
+        {"value": "employed", "label": "受雇"},
+        {"value": "self_employed", "label": "自雇"},
+        {"value": "unemployed", "label": "待业"},
+        {"value": "retired", "label": "退休"}
+      ]
+    },
+    {
+      "key": "employer",
+      "page": "financial",
+      "label": "工作单位",
+      "type": "text",
+      "required": true,
+      "sensitive": false,
+      "sourceRef": "mock-payroll.employer"
+    },
+    {
+      "key": "monthly_income",
+      "page": "financial",
+      "label": "月收入（元）",
+      "type": "number",
+      "required": true,
+      "sensitive": true,
+      "sourceRef": "mock-payroll.monthly_income"
+    },
+    {
+      "key": "household_size",
+      "page": "financial",
+      "label": "家庭人数",
+      "type": "number",
+      "required": true,
+      "sensitive": false,
+      "sourceRef": "mock-registry.household_size"
+    },
+    {
+      "key": "dependents",
+      "page": "financial",
+      "label": "受抚养人数",
+      "type": "number",
+      "required": true,
+      "sensitive": false
+    },
+    {
+      "key": "declaration_accepted",
+      "page": "review",
+      "label": "资料真实性与处理声明",
+      "type": "checkbox",
+      "required": true,
+      "sensitive": false,
+      "help": "确认所填资料真实，并同意在审批范围内处理敏感信息。"
+    },
+    {
+      "key": "signature_name",
+      "page": "review",
+      "label": "签署姓名",
+      "type": "text",
+      "required": true,
+      "sensitive": true,
+      "help": "用于声明签署，不会出现在版本历史或冲突摘要中。"
+    }
+  ]
+}

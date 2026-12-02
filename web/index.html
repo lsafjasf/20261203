@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>分步申请助手</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">申</span>
+        <div>
+          <p class="eyebrow">本地示例服务</p>
+          <h1>分步申请助手</h1>
+        </div>
+      </div>
+      <div class="identity-controls">
+        <label for="actor-input">当前编辑者</label>
+        <input id="actor-input" name="actor" maxlength="40" autocomplete="nickname" aria-describedby="actor-help">
+        <span id="actor-help" class="sr-only">两人使用不同名称编辑同一草稿可观察字段级冲突</span>
+        <span class="draft-chip" id="draft-chip">草稿 demo</span>
+      </div>
+    </header>
+
+    <aside class="step-rail" aria-label="申请步骤">
+      <div class="rail-heading">
+        <span>申请进度</span>
+        <span id="progress-label">0 / 0</span>
+      </div>
+      <nav id="page-nav" class="page-nav"></nav>
+      <div class="rail-card">
+        <span class="rail-card-label">审批状态</span>
+        <strong id="rail-status">草稿</strong>
+        <small id="rail-revision">版本 0</small>
+      </div>
+      <button class="text-button" id="new-draft-button" type="button">创建新申请</button>
+    </aside>
+
+    <main class="workspace">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow" id="page-kicker">第 1 页</p>
+          <h2 id="page-title">正在加载…</h2>
+          <p id="page-description" class="muted"></p>
+        </div>
+        <div class="save-state" id="save-state">正在读取草稿</div>
+      </div>
+
+      <section class="notice hidden" id="global-notice" role="status" aria-live="polite"></section>
+      <form id="application-form" class="form-card" novalidate>
+        <div id="form-fields" class="form-fields"></div>
+        <div class="form-empty" id="form-empty" hidden>此页暂无字段。</div>
+      </form>
+
+      <footer class="page-actions">
+        <button class="button ghost" id="previous-button" type="button">上一步</button>
+        <div class="action-cluster">
+          <button class="button quiet" id="save-button" type="button">保存草稿</button>
+          <button class="button secondary" id="confirm-button" type="button">确认本页</button>
+          <button class="button primary" id="next-button" type="button">保存并继续</button>
+        </div>
+      </footer>
+    </main>
+
+    <aside class="inspector" aria-label="申请辅助">
+      <section class="inspector-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">审批</p>
+            <h3>提交与状态</h3>
+          </div>
+          <span class="status-pill" id="approval-pill">草稿</span>
+        </div>
+        <p class="small muted" id="approval-summary">逐页确认后即可提交。</p>
+        <div id="approval-detail" class="approval-detail"></div>
+        <label class="switch-line" id="failure-line">
+          <input type="checkbox" id="simulate-failure">
+          <span>演练一次提交故障（不创建审批）</span>
+        </label>
+        <button class="button primary wide" id="submit-button" type="button">提交审批</button>
+        <p class="tiny muted">同一幂等键重试不会重复创建审批。</p>
+      </section>
+
+      <section class="inspector-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">来源</p>
+            <h3>本地资料</h3>
+          </div>
+          <span class="mini-badge" id="source-version">v0</span>
+        </div>
+        <p class="small muted">资料更新只重算未确认字段；已确认值保持不变。</p>
+        <button class="button secondary wide" id="refresh-source-button" type="button">模拟资料更新</button>
+        <ul class="event-list" id="source-events"></ul>
+      </section>
+
+      <section class="inspector-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">仅本地 mock</p>
+            <h3>预填候选</h3>
+          </div>
+        </div>
+        <button class="button quiet wide" id="prefill-button" type="button">生成当前页候选</button>
+        <div class="candidate-list" id="candidate-list"></div>
+      </section>
+
+      <section class="inspector-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">版本</p>
+            <h3>快照记录</h3>
+          </div>
+        </div>
+        <ul class="history-list" id="history-list"></ul>
+      </section>
+    </aside>
+  </div>
+
+  <dialog id="snapshot-dialog" class="snapshot-dialog">
+    <form method="dialog">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">版本快照</p>
+          <h2 id="snapshot-title">版本</h2>
+        </div>
+        <button class="icon-button" value="close" aria-label="关闭">×</button>
+      </div>
+      <div id="snapshot-body" class="snapshot-body"></div>
+    </form>
+  </dialog>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
