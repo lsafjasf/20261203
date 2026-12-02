@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>多租户容量与队列状态</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>多租户容量状态</h1>
+    <div class="actions">
+      <label class="auto">
+        <input type="checkbox" id="autoRefresh" checked />
+        自动刷新 (2s)
+      </label>
+      <button id="btnMockStart" type="button">启动模拟消耗</button>
+      <button id="btnMockStop" type="button" class="secondary">停止模拟</button>
+      <button id="btnBurst" type="button" class="secondary">突发 8 个任务</button>
+    </div>
+  </header>
+
+  <section class="cards" id="globalCards">
+    <article class="card"><span>总预算</span><strong id="capTotal">-</strong></article>
+    <article class="card"><span>占用中</span><strong id="capInUse">-</strong></article>
+    <article class="card"><span>可用</span><strong id="capAvailable">-</strong></article>
+    <article class="card"><span>排队</span><strong id="capQueued">-</strong></article>
+    <article class="card"><span>已完成</span><strong id="capCompleted">-</strong></article>
+    <article class="card"><span>已取消</span><strong id="capCanceled">-</strong></article>
+  </section>
+
+  <section class="panel">
+    <h2>租户套餐预算</h2>
+    <div class="table-wrap">
+      <table id="tenantTable">
+        <thead>
+          <tr>
+            <th>租户</th><th>套餐</th><th>容量</th><th>运行</th>
+            <th>排队</th><th>已完成</th><th>取消</th><th>拒绝</th><th>累计消耗(ms)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>队列与任务（可搜索）</h2>
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="搜索任务 ID 或租户 ID…" />
+      <select id="statusFilter">
+        <option value="">全部状态</option>
+        <option value="queued">排队中</option>
+        <option value="running">运行中</option>
+        <option value="completed">已完成</option>
+        <option value="canceled">已取消</option>
+      </select>
+      <form id="submitForm" class="submit-form">
+        <input id="newTenant" placeholder="租户 ID，如 tenant-basic" required />
+        <select id="newPriority">
+          <option value="low">low</option>
+          <option value="normal" selected>normal</option>
+          <option value="high">high</option>
+          <option value="critical">critical</option>
+        </select>
+        <input id="newDuration" type="number" min="200" step="100" placeholder="时长 ms" />
+        <button type="submit">提交任务</button>
+      </form>
+    </div>
+    <div class="table-wrap">
+      <table id="jobTable">
+        <thead>
+          <tr>
+            <th>任务 ID</th><th>租户</th><th>优先级</th><th>状态</th>
+            <th>等待位置</th><th>已等待</th><th>预计等待</th>
+            <th>进度</th><th>模拟</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p id="jobMeta" class="meta"></p>
+  </section>
+
+  <section class="panel">
+    <h2>饥饿检测</h2>
+    <div class="table-wrap">
+      <table id="starveTable">
+        <thead>
+          <tr><th>任务</th><th>租户</th><th>优先级</th><th>触发时间</th><th>等待(ms)</th><th>状态</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

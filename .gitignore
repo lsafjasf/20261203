@@ -1,0 +1,7 @@
+# runtime JSON state
+/data/
+*.tmp
+
+# built binaries
+/capq
+/capacityq
