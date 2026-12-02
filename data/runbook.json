@@ -1,0 +1,62 @@
+{
+  "service": "payment-api",
+  "targetVersion": "v2.4.0",
+  "steps": [
+    {
+      "id": "s1",
+      "title": "冻结流量并确认依赖健康",
+      "preconditions": [
+        { "id": "chk-lb-drain", "required": true },
+        { "id": "chk-dep-health", "required": true }
+      ],
+      "command": {
+        "name": "trafficctl",
+        "args": ["freeze", "--service", "payment-api"],
+        "requiredPermission": "deploy",
+        "minVersion": "v1.0.0",
+        "maxVersion": ""
+      },
+      "rollback": {
+        "command": "trafficctl unfreeze --service payment-api",
+        "expect": "traffic resumed"
+      }
+    },
+    {
+      "id": "s2",
+      "title": "执行数据库迁移",
+      "preconditions": [
+        { "id": "chk-db-backup", "required": true }
+      ],
+      "command": {
+        "name": "dbmigrate",
+        "args": ["up", "--to", "20261203"],
+        "requiredPermission": "migrate",
+        "minVersion": "v2.0.0",
+        "maxVersion": "v2.4.9"
+      },
+      "rollback": {
+        "command": "dbmigrate down --to 20261101",
+        "expect": "schema at 20261101"
+      }
+    },
+    {
+      "id": "s3",
+      "title": "滚动重启服务实例",
+      "preconditions": [
+        { "id": "chk-dep-health", "required": true }
+      ],
+      "command": {
+        "name": "svcctl",
+        "args": ["rolling-restart", "payment-api"],
+        "requiredPermission": "restart",
+        "minVersion": "v1.0.0",
+        "maxVersion": ""
+      },
+      "rollback": {
+        "command": "svcctl rollback payment-api",
+        "expect": "previous replica set healthy"
+      }
+    }
+  ],
+  "rollbackOrder": ["s3", "s2", "s1"]
+}

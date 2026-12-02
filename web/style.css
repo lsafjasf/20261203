@@ -1,0 +1,81 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f5f6f8;
+  color: #1f2329;
+}
+header {
+  background: #1f2329;
+  color: #fff;
+  padding: 16px 24px;
+}
+header h1 { margin: 0 0 12px; font-size: 20px; }
+#service-bar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; }
+#version-form { display: flex; gap: 8px; }
+input, button {
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid #c9cdd4;
+}
+button {
+  background: #3370ff;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+button:hover { background: #245bdb; }
+main { max-width: 960px; margin: 0 auto; padding: 16px 24px 48px; }
+section {
+  background: #fff;
+  border: 1px solid #e5e6eb;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-top: 16px;
+}
+section h2 { margin: 0 0 12px; font-size: 16px; }
+.banner {
+  max-width: 960px;
+  margin: 16px auto 0;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.banner.blocked { background: #ffece8; border: 1px solid #f53f3f; color: #cb2634; }
+.banner.ok { background: #e8ffea; border: 1px solid #00b42a; color: #009a29; }
+.hidden { display: none; }
+.step {
+  border: 1px solid #e5e6eb;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+.step.invalid { border-color: #f53f3f; background: #fff7f6; }
+.step h3 { margin: 0 0 8px; font-size: 15px; }
+.step dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; margin: 0; font-size: 13px; }
+.step dt { color: #86909c; }
+.step dd { margin: 0; }
+code {
+  background: #f2f3f5;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+.tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  margin-right: 6px;
+  background: #e8f3ff;
+  color: #165dff;
+}
+.tag.err { background: #ffece8; color: #cb2634; }
+.tag.ok { background: #e8ffea; color: #009a29; }
+ul.issues { margin: 6px 0; padding-left: 20px; font-size: 13px; color: #cb2634; }
+.incident { border-left: 3px solid #ff7d00; padding: 4px 12px; margin-bottom: 10px; font-size: 13px; }
+.incident strong { font-size: 14px; }
+form.replace { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+form.replace input { min-width: 140px; }

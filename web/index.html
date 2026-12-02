@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>运行手册 · Runbook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>运行手册</h1>
+    <div id="service-bar">
+      <span>服务：<strong id="svc-name">-</strong></span>
+      <span>当前版本：<strong id="svc-version">-</strong></span>
+      <form id="version-form">
+        <input id="version-input" placeholder="新版本，如 v2.5.0" required>
+        <button type="submit">变更版本并重新验证</button>
+      </form>
+      <button id="release-btn">发布门禁检查</button>
+    </div>
+  </header>
+
+  <div id="block-banner" class="banner hidden"></div>
+  <div id="release-result" class="banner hidden"></div>
+
+  <main>
+    <section>
+      <h2>手册步骤</h2>
+      <div id="steps"></div>
+    </section>
+
+    <section>
+      <h2>校验结果</h2>
+      <div id="validation"></div>
+    </section>
+
+    <section>
+      <h2>失效步骤与人工替换</h2>
+      <div id="invalid"></div>
+    </section>
+
+    <section>
+      <h2>事故提示（本地 mock）</h2>
+      <div id="incidents"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

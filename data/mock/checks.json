@@ -1,0 +1,20 @@
+[
+  {
+    "id": "chk-lb-drain",
+    "title": "负载均衡已摘除待发布实例",
+    "command": "lbctl status --service payment-api",
+    "expect": "all targets drained"
+  },
+  {
+    "id": "chk-dep-health",
+    "title": "下游依赖健康检查通过",
+    "command": "healthctl deps --service payment-api",
+    "expect": "all deps ok"
+  },
+  {
+    "id": "chk-db-backup",
+    "title": "数据库快照备份完成",
+    "command": "backupctl verify --db payment",
+    "expect": "snapshot ready"
+  }
+]

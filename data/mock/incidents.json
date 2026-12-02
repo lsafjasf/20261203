@@ -1,0 +1,21 @@
+[
+  {
+    "id": "inc-migrate-fail",
+    "severity": "high",
+    "summary": "数据库迁移中途失败",
+    "advice": [
+      "立即停止后续步骤，保持流量冻结",
+      "按回滚顺序执行 dbmigrate down",
+      "用 chk-db-backup 确认快照可恢复后再重试"
+    ]
+  },
+  {
+    "id": "inc-restart-unhealthy",
+    "severity": "medium",
+    "summary": "滚动重启后实例健康检查不通过",
+    "advice": [
+      "执行 svcctl rollback 回退副本集",
+      "确认 previous replica set healthy 后再解冻流量"
+    ]
+  }
+]
