@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "sku": "SKU-LAPTOP-P1",
+      "name": "笔记本电脑（研发标配）",
+      "category": "it_equipment",
+      "unit": "台",
+      "price_cents": 1299900,
+      "market_ref_cents": 1250000,
+      "active": true
+    },
+    {
+      "sku": "SKU-MON-27",
+      "name": "27 英寸 4K 显示器",
+      "category": "it_equipment",
+      "unit": "台",
+      "price_cents": 249900,
+      "market_ref_cents": 239900,
+      "active": true
+    },
+    {
+      "sku": "SKU-SRV-R7",
+      "name": "机架式服务器 R7",
+      "category": "it_equipment",
+      "unit": "台",
+      "price_cents": 4999900,
+      "market_ref_cents": 4200000,
+      "active": true
+    },
+    {
+      "sku": "SKU-KB-MECH",
+      "name": "机械键盘",
+      "category": "it_accessory",
+      "unit": "个",
+      "price_cents": 59900,
+      "market_ref_cents": 54900,
+      "active": true
+    },
+    {
+      "sku": "SKU-MOUSE-WL",
+      "name": "无线鼠标",
+      "category": "it_accessory",
+      "unit": "个",
+      "price_cents": 12900,
+      "market_ref_cents": 11900,
+      "active": true
+    },
+    {
+      "sku": "SKU-CHAIR-ERG",
+      "name": "人体工学椅",
+      "category": "office_furniture",
+      "unit": "把",
+      "price_cents": 189900,
+      "market_ref_cents": 175000,
+      "active": true
+    },
+    {
+      "sku": "SKU-DESK-STAND",
+      "name": "升降办公桌",
+      "category": "office_furniture",
+      "unit": "张",
+      "price_cents": 269900,
+      "market_ref_cents": 269900,
+      "active": true
+    },
+    {
+      "sku": "SKU-PAPER-A4",
+      "name": "A4 复印纸（500 张/包）",
+      "category": "office_supply",
+      "unit": "包",
+      "price_cents": 2500,
+      "market_ref_cents": 2400,
+      "active": true
+    }
+  ]
+}

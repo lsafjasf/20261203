@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>采购申请审批台 · 预算版本 × 目录价格</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">采</span>
+    <div>
+      <h1>采购申请审批台</h1>
+      <p>Go 1.24 标准库服务 · 原生 HTML/JS · 意见/快照/预留写入 JSON</p>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="create">新建申请</button>
+    <button class="tab" data-tab="board">审批工作台</button>
+    <button class="tab" data-tab="admin">预算与审批人</button>
+  </nav>
+  <div class="actor-box">
+    <label for="actorSelect">当前操作人</label>
+    <select id="actorSelect" title="切换操作人以模拟申请人/审批人"></select>
+  </div>
+</header>
+
+<main>
+  <section id="tab-create" class="tab-panel active">
+    <div class="create-grid">
+      <form id="reqForm" class="card form-card" autocomplete="off">
+        <h2>1 · 填写申请与目录物品</h2>
+        <label class="field">申请标题
+          <input id="fTitle" maxlength="120" placeholder="例如：研发部 Q4 工作站与显示器采购">
+        </label>
+        <div class="field-row">
+          <label class="field">申请人
+            <select id="fApplicant"></select>
+          </label>
+          <label class="field">预算版本
+            <select id="fBudget"></select>
+          </label>
+        </div>
+        <div class="items-head">
+          <h3>物品目录行（提交时锁定价格快照）</h3>
+          <button type="button" class="btn btn-ghost" id="addItemBtn">＋ 添加物品</button>
+        </div>
+        <div class="item-rows" id="itemRows"></div>
+        <div class="form-total">
+          <span>合计金额</span><strong id="formTotal">¥0.00</strong>
+        </div>
+        <div id="budgetHint" class="hint"></div>
+        <h2>2 · 选择 mock 路径候选</h2>
+        <div id="candidateList" class="candidate-list"><p class="muted">添加物品后自动获取路径候选…</p></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submitBtn">提交申请并预留额度</button>
+          <span id="formMsg" class="form-msg"></span>
+        </div>
+      </form>
+
+      <aside class="side-col">
+        <div class="card">
+          <h2>价格风险（本地 mock）</h2>
+          <div id="riskPanel"><p class="muted">选择物品后显示风险评估…</p></div>
+        </div>
+        <div class="card">
+          <h2>规则说明</h2>
+          <ul class="rules">
+            <li>金额 ≥ <b>5 万元</b>：路径必须含财务总监。</li>
+            <li>含 IT 类且 ≥ <b>2 万元</b>：路径必须含 IT 负责人。</li>
+            <li>中/高价格风险或触发阈值时，简易快速路径不可选。</li>
+            <li>预算校验与预留在服务端锁内完成，并发提交不会超卖。</li>
+            <li>预算/审批人变更后，未完成路径轮次失效并重算，历史意见只读保留。</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tab-board" class="tab-panel">
+    <div class="board-layout">
+      <aside class="card req-list-card">
+        <div class="card-head">
+          <h2>申请单</h2>
+          <button class="btn btn-ghost btn-sm" id="refreshListBtn">刷新</button>
+        </div>
+        <div id="reqList" class="req-list"><p class="muted">加载中…</p></div>
+      </aside>
+      <article class="req-detail" id="reqDetail">
+        <div class="empty-state">
+          <div class="empty-icon">📋</div>
+          <p>从左侧选择一张申请单，查看快照、路径轮次、意见与预留额度</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="tab-admin" class="tab-panel">
+    <div class="admin-grid">
+      <div class="card">
+        <h2>预算版本管理</h2>
+        <p class="muted">调整总额或发布新版本会使该预算家族下未完成路径失效重算。</p>
+        <div id="budgetAdmin"></div>
+        <h3>发布预算新版本</h3>
+        <div class="inline-form">
+          <select id="pubBudget"></select>
+          <input id="pubTotal" type="number" min="1" step="1" placeholder="新总额（元）">
+          <input id="pubNote" type="text" maxlength="120" placeholder="变更说明（可选）">
+          <button class="btn btn-primary" id="publishBudgetBtn">发布新版本</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>审批人映射</h2>
+        <p class="muted">变更角色审批人后，含该角色的未完成路径按新名册重算。</p>
+        <div id="approverAdmin"></div>
+      </div>
+      <div class="card card-wide">
+        <div class="card-head">
+          <h2>审计事件流</h2>
+          <button class="btn btn-ghost btn-sm" id="refreshEventsBtn">刷新</button>
+        </div>
+        <div id="eventList" class="event-list"><p class="muted">加载中…</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="/app.js"></script>
+</body>
+</html>

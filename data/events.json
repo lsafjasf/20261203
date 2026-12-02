@@ -1,0 +1,10 @@
+{
+  "events": [
+    {
+      "id": "EVT-SEED-0001",
+      "at": "2026-12-01T09:00:00Z",
+      "type": "system.seeded",
+      "message": "本地 mock 种子数据已加载：预算版本、物品目录、审批名册"
+    }
+  ]
+}

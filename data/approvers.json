@@ -1,0 +1,86 @@
+{
+  "roles": [
+    {
+      "role": "dept_manager",
+      "label": "部门经理",
+      "order": 10
+    },
+    {
+      "role": "it_director",
+      "label": "IT 负责人",
+      "order": 20
+    },
+    {
+      "role": "finance",
+      "label": "财务审核",
+      "order": 30
+    },
+    {
+      "role": "cfo",
+      "label": "财务总监",
+      "order": 40
+    }
+  ],
+  "people": [
+    {
+      "id": "u_chen",
+      "name": "陈晨",
+      "department": "研发部",
+      "kind": "applicant"
+    },
+    {
+      "id": "u_liu",
+      "name": "刘洋",
+      "department": "市场部",
+      "kind": "applicant"
+    },
+    {
+      "id": "u_wu",
+      "name": "吴迪",
+      "department": "行政部",
+      "kind": "applicant"
+    },
+    {
+      "id": "u_zhang",
+      "name": "张敏",
+      "department": "研发部",
+      "kind": "approver"
+    },
+    {
+      "id": "u_zhao",
+      "name": "赵磊",
+      "department": "信息技术部",
+      "kind": "approver"
+    },
+    {
+      "id": "u_sun",
+      "name": "孙杰",
+      "department": "信息技术部",
+      "kind": "approver"
+    },
+    {
+      "id": "u_li",
+      "name": "李伟",
+      "department": "财务部",
+      "kind": "approver"
+    },
+    {
+      "id": "u_zhou",
+      "name": "周琴",
+      "department": "财务部",
+      "kind": "approver"
+    },
+    {
+      "id": "u_wang",
+      "name": "王芳",
+      "department": "财务部",
+      "kind": "approver"
+    }
+  ],
+  "assignments": {
+    "cfo": "u_wang",
+    "dept_manager": "u_zhang",
+    "finance": "u_li",
+    "it_director": "u_zhao"
+  }
+}
