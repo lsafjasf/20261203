@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>活动报名审核工作台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>活动报名审核工作台</h1>
+    <div class="topbar-controls">
+      <label>角色视图
+        <select id="roleSelect">
+          <option value="reviewer">审核员（内部字段可见）</option>
+          <option value="admin">管理员（全部明文）</option>
+          <option value="applicant">申请人（仅公开字段）</option>
+        </select>
+      </label>
+      <label class="check-line">
+        <input type="checkbox" id="conflictOnly" /> 只看冲突记录
+      </label>
+      <button id="refreshBtn" type="button">刷新</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel list-panel">
+      <h2>归并申请 <span id="appCount" class="count"></span></h2>
+      <ul id="appList" class="app-list"></ul>
+    </section>
+
+    <section class="panel detail-panel">
+      <div id="emptyHint" class="empty-hint">请选择左侧申请查看逐项对照</div>
+      <div id="detail" hidden>
+        <div class="detail-head">
+          <div>
+            <h2 id="detailTitle"></h2>
+            <p id="detailMeta" class="meta"></p>
+          </div>
+          <div class="version-box">
+            当前版本 <strong id="detailVersion"></strong>
+          </div>
+        </div>
+
+        <h3>待确认项与风险提示（本地提炼）</h3>
+        <ul id="insightList" class="insight-list"></ul>
+
+        <h3>字段逐项对照</h3>
+        <table class="field-table">
+          <thead>
+            <tr>
+              <th>字段</th><th>各次提交取值</th><th>当前值</th>
+              <th>状态</th><th>佐证材料</th><th>审核操作</th>
+            </tr>
+          </thead>
+          <tbody id="fieldBody"></tbody>
+        </table>
+
+        <h3>补充材料（仅更新未确认字段）</h3>
+        <form id="supplementForm" class="inline-form">
+          <input name="title" placeholder="材料标题" required />
+          <input name="category" placeholder="材料类别" />
+          <input name="field" placeholder="要更新的字段 key" />
+          <input name="value" placeholder="字段新值" />
+          <input name="uploadedBy" placeholder="提交人" value="applicant" />
+          <button type="submit">提交补充</button>
+        </form>
+
+        <h3>证据材料与撤回</h3>
+        <ul id="materialList" class="material-list"></ul>
+
+        <h3>多轮审核</h3>
+        <div id="roundList" class="round-list"></div>
+        <form id="decisionForm" class="inline-form">
+          <select name="decision">
+            <option value="need_material">要求补充材料（进入下一轮）</option>
+            <option value="approved">审核通过</option>
+            <option value="rejected">驳回</option>
+          </select>
+          <input name="reviewer" placeholder="审核人" value="reviewer-lin" />
+          <input name="note" placeholder="审核意见" />
+          <button type="submit">提交本轮结论</button>
+        </form>
+
+        <h3>版本历史</h3>
+        <ul id="historyList" class="history-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
