@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>配置回归报告</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>配置回归报告</h1>
+    <p class="subtitle">Prompt · 模型 · 检索版本 · 评测样本 全部固定 · 本地 mock 判定</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>系统状态</h2>
+      <div id="state" class="state-grid">加载中…</div>
+    </section>
+
+    <section class="card">
+      <h2>回归运行</h2>
+      <div class="controls">
+        <label>场景
+          <select id="scenario-select"></select>
+        </label>
+        <button id="refresh-runs" type="button">刷新运行列表</button>
+      </div>
+      <div id="runs" class="run-list">暂无数据</div>
+    </section>
+
+    <section class="card" id="run-detail-card" hidden>
+      <h2>运行详情 <span id="run-id"></span></h2>
+      <div id="run-detail"></div>
+    </section>
+
+    <section class="card">
+      <h2>回滚点与发布</h2>
+      <div class="controls">
+        <button id="refresh-lifecycle" type="button">刷新回滚点 / 发布</button>
+      </div>
+      <h3>回滚点</h3>
+      <div id="rollback-points">暂无</div>
+      <h3>发布历史</h3>
+      <div id="releases">暂无</div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
