@@ -1,0 +1,8 @@
+# Runtime JSON catalog is regenerated via cmd/seed.
+/data/*.json
+/data/*.tmp
+
+# Binaries
+/errortexts
+*.test
+*.out

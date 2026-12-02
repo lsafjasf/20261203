@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>错误文案管理 · Error Text Console</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>错误文案管理台</h1>
+    <p class="hint">文案按 <code>错误码 × 支持流程版本 × 语言区域</code> 三元组管理；语言回退不跨流程版本。</p>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="entries" class="active">文案条目</button>
+    <button data-tab="review">重审队列</button>
+    <button data-tab="resolve">回退验证</button>
+    <button data-tab="batch">批量更新</button>
+    <button data-tab="catalog">流程与错误码</button>
+    <button data-tab="changelog">版本记录</button>
+  </nav>
+
+  <main>
+    <section id="tab-entries" class="tab active">
+      <div class="toolbar">
+        <select id="filter-process"><option value="">全部流程</option></select>
+        <select id="filter-locale">
+          <option value="">全部语言</option>
+          <option value="zh-CN">zh-CN</option>
+          <option value="zh-TW">zh-TW</option>
+          <option value="en-US">en-US</option>
+          <option value="ja-JP">ja-JP</option>
+        </select>
+        <button id="btn-new-entry">新建条目</button>
+        <button id="btn-reload">刷新</button>
+      </div>
+      <table id="entries-table">
+        <thead>
+          <tr>
+            <th>ID</th><th>错误码</th><th>流程版本</th><th>语言</th>
+            <th>状态</th><th>标记</th><th>支持编号</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="tab-review" class="tab">
+      <p class="hint">支持流程更新后，关联旧版本的文案会进入此队列等待重审，可移植到新版本后重新发布。</p>
+      <table id="review-table">
+        <thead>
+          <tr><th>ID</th><th>错误码</th><th>当前版本</th><th>语言</th><th>操作</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="tab-resolve" class="tab">
+      <div class="form-grid">
+        <label>错误码 <input id="rs-code" placeholder="E1001" /></label>
+        <label>流程 ID <input id="rs-process" placeholder="refund" /></label>
+        <label>流程版本 <input id="rs-version" type="number" min="1" value="1" /></label>
+        <label>语言区域 <input id="rs-locale" value="zh-CN" /></label>
+      </div>
+      <button id="btn-resolve">解析文案</button>
+      <pre id="resolve-output" class="output"></pre>
+    </section>
+
+    <section id="tab-batch" class="tab">
+      <p class="hint">批量更新会跳过带 <code>人工修改</code> 标记的条目，绝不覆盖人工成果。</p>
+      <div class="form-grid">
+        <label>错误码（可选）<input id="ba-code" /></label>
+        <label>流程 ID（可选）<input id="ba-process" /></label>
+        <label>流程版本（可选）<input id="ba-version" type="number" min="0" /></label>
+        <label>语言（逗号分隔，可选）<input id="ba-locales" placeholder="zh-CN,en-US" /></label>
+        <label class="wide">新标题（可选）<input id="ba-title" /></label>
+        <label class="wide">新正文（可选）<textarea id="ba-message" rows="3"></textarea></label>
+        <label>支持编号（可选）<input id="ba-ticket" /></label>
+        <label>原因 <input id="ba-reason" placeholder="合规措辞调整" /></label>
+      </div>
+      <button id="btn-batch">执行批量更新</button>
+      <pre id="batch-output" class="output"></pre>
+    </section>
+
+    <section id="tab-catalog" class="tab">
+      <h2>支持流程</h2>
+      <div class="form-grid">
+        <label>流程 ID <input id="pc-id" placeholder="refund" /></label>
+        <label>名称 <input id="pc-name" placeholder="退款流程" /></label>
+        <label class="wide">说明 <input id="pc-desc" /></label>
+      </div>
+      <button id="btn-create-process">新建流程（v1）</button>
+      <div id="process-list"></div>
+
+      <h2>错误码</h2>
+      <div class="form-grid">
+        <label>错误码 <input id="ec-code" placeholder="E1001" /></label>
+        <label>名称 <input id="ec-name" placeholder="支付超时" /></label>
+      </div>
+      <button id="btn-create-code">登记错误码</button>
+      <div id="code-list"></div>
+    </section>
+
+    <section id="tab-changelog" class="tab">
+      <table id="changelog-table">
+        <thead><tr><th>时间</th><th>类型</th><th>流程</th><th>版本变化</th><th>条目</th><th>原因</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="editor" class="modal hidden">
+    <div class="modal-card">
+      <h2 id="editor-title">编辑文案</h2>
+      <div class="form-grid">
+        <label>错误码 <input id="ed-code" /></label>
+        <label>流程 ID <input id="ed-process" /></label>
+        <label>流程版本 <input id="ed-version" type="number" /></label>
+        <label>语言区域 <input id="ed-locale" /></label>
+        <label class="wide">标题 <input id="ed-title" /></label>
+        <label class="wide">正文 <textarea id="ed-message" rows="3"></textarea></label>
+        <label class="wide">用户说明（可套用候选）<textarea id="ed-note" rows="3"></textarea></label>
+        <label>支持编号 <input id="ed-ticket" /></label>
+        <label class="wide">恢复动作（JSON 数组）<textarea id="ed-recovery" rows="3"></textarea></label>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-candidates">生成本地候选</button>
+        <button id="btn-save">人工保存</button>
+        <button id="btn-publish">发布</button>
+        <button id="btn-archive">归档</button>
+        <button id="btn-cancel">取消</button>
+      </div>
+      <div id="candidate-box"></div>
+      <h3>历史版本（已发布文案永久保留）</h3>
+      <pre id="history-box" class="output"></pre>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
