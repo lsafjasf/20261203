@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Routecraft 模型路由控制台：质量、成本、延迟与供应商健康度的可解释决策。">
+  <title>Routecraft · 模型路由控制台</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Routecraft 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="brand-copy">
+          <strong>ROUTECRAFT</strong>
+          <small>MODEL DECISION PLANE</small>
+        </span>
+      </a>
+      <div class="topbar-center">
+        <span class="status-pill"><i></i> LOCAL MOCK ONLINE</span>
+        <span class="stack-pill">GO 1.24 · STD LIB</span>
+      </div>
+      <div class="version-control">
+        <div class="version-label">
+          <span>策略版本</span>
+          <small id="versionTagline">质量优先</small>
+        </div>
+        <select id="versionSelect" aria-label="切换策略版本"></select>
+        <span class="version-arrow" aria-hidden="true">⌄</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> ADAPTIVE ROUTING CONTROL PLANE</p>
+          <h1>为每个请求，<br><em>选对模型。</em></h1>
+          <p class="hero-description">同时权衡质量、成本、延迟与供应商健康度。主模型与降级链由四因子评分生成，每一次选择都可解释、可搜索、可对比。</p>
+        </div>
+        <div class="hero-stats" aria-label="路由概览">
+          <div class="hero-stat"><span>历史决策</span><strong id="statDecisions">0</strong><small>跨版本保留</small></div>
+          <div class="hero-stat"><span>降级接管</span><strong id="statFallbacks">0</strong><small>次</small></div>
+          <div class="hero-stat"><span>在线模型</span><strong id="statModels">0</strong><small>健康供应商</small></div>
+        </div>
+      </section>
+
+      <div class="workspace-grid">
+        <aside class="panel control-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">ROUTING INPUT</p>
+              <h2>请求约束</h2>
+            </div>
+            <span class="step-tag">01</span>
+          </div>
+          <form id="routeForm">
+            <fieldset class="field-group">
+              <legend>任务类型</legend>
+              <div class="task-grid" id="taskGrid"></div>
+            </fieldset>
+            <fieldset class="field-group">
+              <div class="field-label-row">
+                <legend>上下文长度</legend>
+                <span class="field-value" id="contextValue">32,000 tokens</span>
+              </div>
+              <input id="contextRange" class="range-input" type="range" min="1000" max="500000" step="1000" value="32000" aria-label="上下文长度">
+              <div class="range-scale"><span>1K</span><span>128K</span><span>256K</span><span>500K</span></div>
+              <div class="preset-row" id="contextPresets">
+                <button type="button" data-context="8000">8K</button>
+                <button type="button" data-context="32000" class="selected">32K</button>
+                <button type="button" data-context="128000">128K</button>
+                <button type="button" data-context="256000">256K</button>
+              </div>
+            </fieldset>
+            <fieldset class="field-group">
+              <div class="field-label-row">
+                <legend>单次成本上限</legend>
+                <span class="field-value money" id="costValue">$0.20</span>
+              </div>
+              <input id="costRange" class="range-input" type="range" min="0.01" max="0.50" step="0.01" value="0.20" aria-label="单次成本上限">
+              <div class="range-scale"><span>$0.01</span><span>$0.10</span><span>$0.30</span><span>$0.50</span></div>
+              <div class="preset-row" id="costPresets">
+                <button type="button" data-cost="0.02">$0.02</button>
+                <button type="button" data-cost="0.08">$0.08</button>
+                <button type="button" data-cost="0.20" class="selected">$0.20</button>
+                <button type="button" data-cost="0.50">$0.50</button>
+              </div>
+            </fieldset>
+            <div class="weight-block">
+              <div class="field-label-row">
+                <p class="field-legend">当前任务权重</p>
+                <span class="weight-hint" id="weightVersion">v2 质量优先</span>
+              </div>
+              <div id="weightBars" class="weight-bars"></div>
+            </div>
+            <label class="failure-toggle">
+              <input id="simulateFailure" type="checkbox">
+              <span class="toggle-track"><span></span></span>
+              <span class="toggle-copy">
+                <strong>注入主供应商故障</strong>
+                <small>使主模型返回 529，验证降级链接管</small>
+              </span>
+            </label>
+            <button class="route-button" id="routeButton" type="submit">
+              <span class="button-glow"></span>
+              <span class="button-copy"><strong>运行路由决策</strong><small>重新快照健康度并保存历史</small></span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+          </form>
+          <div class="fleet-block">
+            <div class="field-label-row">
+              <p class="field-legend">供应商健康度</p>
+              <span class="fleet-note">每次请求刷新</span>
+            </div>
+            <div class="fleet-list" id="fleetList"></div>
+          </div>
+        </aside>
+
+        <section class="decision-column">
+          <div class="panel decision-panel">
+            <div class="panel-heading decision-heading">
+              <div>
+                <p class="section-kicker">ROUTING DECISION</p>
+                <h2>决策画布</h2>
+              </div>
+              <span class="step-tag">02</span>
+            </div>
+            <div class="decision-empty" id="decisionEmpty">
+              <div class="empty-routes" aria-hidden="true">
+                <span class="empty-node node-a"></span>
+                <span class="empty-line line-a"></span>
+                <span class="empty-node node-b"></span>
+                <span class="empty-line line-b"></span>
+                <span class="empty-node node-c"></span>
+              </div>
+              <h3>等待第一个请求</h3>
+              <p>设置任务、上下文与成本上限，系统将计算主模型、生成降级链，并解释四因子如何影响排序。</p>
+              <span class="empty-hint"><i></i> 候选响应由本地 mock 即时生成</span>
+            </div>
+            <div class="decision-content hidden" id="decisionContent">
+              <div class="decision-topline">
+                <span class="route-status" id="decisionStatus">ROUTED</span>
+                <span class="decision-id" id="decisionId"></span>
+                <span class="decision-time" id="decisionTime"></span>
+              </div>
+              <div class="primary-card">
+                <div class="primary-orbit" aria-hidden="true"></div>
+                <div class="primary-main">
+                  <div class="model-avatar" id="primaryAvatar">N</div>
+                  <div>
+                    <span class="primary-label" id="primaryLabel">PRIMARY MODEL</span>
+                    <h3 id="primaryName">—</h3>
+                    <p id="primaryVendor">—</p>
+                  </div>
+                </div>
+                <div class="score-orb" id="scoreOrb">
+                  <strong id="primaryScore">0</strong>
+                  <span>综合分</span>
+                </div>
+              </div>
+              <p class="decision-summary" id="decisionSummary"></p>
+              <div class="factor-grid" id="factorGrid"></div>
+              <div class="decision-section">
+                <div class="section-title-row"><h3>降级链</h3><span id="chainCount">—</span></div>
+                <div class="route-path" id="routePath"></div>
+              </div>
+              <div class="decision-section">
+                <div class="section-title-row"><h3>选择原因</h3><span>四因子加权解释</span></div>
+                <ol class="reason-list" id="reasonList"></ol>
+              </div>
+              <div class="decision-section">
+                <div class="section-title-row"><h3>候选排行</h3><span id="candidateCount">—</span></div>
+                <div class="candidate-table" id="candidateTable"></div>
+              </div>
+              <div class="decision-section mock-section">
+                <div class="section-title-row"><h3>本地 Mock 响应</h3><span class="local-only"><i></i> LOCAL ONLY</span></div>
+                <div class="attempt-strip" id="attemptStrip"></div>
+                <pre class="mock-response" id="mockResponse"></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel history-panel">
+        <div class="history-header">
+          <div>
+            <p class="section-kicker">DECISION LEDGER</p>
+            <h2>历史决策</h2>
+            <p class="history-subtitle">版本切换不会删除记录。可按策略、任务或响应内容检索全部历史。</p>
+          </div>
+          <div class="history-count">
+            <strong id="historyCount">0</strong>
+            <span>条可检索记录</span>
+          </div>
+        </div>
+        <div class="history-toolbar">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="historySearch" type="search" placeholder="搜索模型、版本、任务或响应内容…" autocomplete="off">
+            <kbd>⌘ K</kbd>
+          </label>
+          <select id="historyVersion" aria-label="按策略版本筛选">
+            <option value="">全部版本</option>
+          </select>
+          <select id="historyTask" aria-label="按任务类型筛选">
+            <option value="">全部任务</option>
+          </select>
+          <button class="ghost-button" id="clearFilters" type="button">重置</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="history-empty" id="historyEmpty">
+            <span>∅</span>
+            <p>尚无历史决策。运行一次路由后，主选与降级链会自动写入 JSON。</p>
+          </div>
+        </div>
+        <div class="compare-deck">
+          <div class="compare-intro">
+            <p class="section-kicker">SIDE BY SIDE</p>
+            <h3>决策对比</h3>
+            <p>选择两条记录，检查主模型和降级链是否发生变化。适合版本切换后的回归审阅。</p>
+          </div>
+          <div class="compare-controls">
+            <label>
+              <span>基准决策 A</span>
+              <select id="leftDecision" aria-label="选择基准决策"></select>
+            </label>
+            <span class="compare-vs">VS</span>
+            <label>
+              <span>对比决策 B</span>
+              <select id="rightDecision" aria-label="选择对比决策"></select>
+            </label>
+            <button class="compare-button" id="compareButton" type="button">对比链路</button>
+          </div>
+          <div class="compare-result" id="comparisonResult">
+            <div class="compare-placeholder">
+              <span>⇄</span>
+              <p>至少需要两条历史决策。切换策略版本并重新运行，即可对比降级链变化。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>ROUTECRAFT / LOCAL DECISION ENGINE</span>
+      <span>质量 · 成本 · 延迟 · 健康度</span>
+      <span>Go 1.24 · JSON PERSISTED</span>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastIcon">✓</span>
+    <p id="toastMessage"></p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,125 @@
+{
+  "active_version": "v2",
+  "versions": [
+    {
+      "id": "v1",
+      "name": "平衡基线",
+      "tagline": "四因子等权演进版",
+      "description": "以健康度为底座，在质量、成本与延迟之间保持稳定平衡。",
+      "created_at": "2026-11-28T00:00:00Z",
+      "fallback_depth": 3,
+      "task_weights": {
+        "chat": {
+          "quality": 0.34,
+          "cost": 0.25,
+          "latency": 0.23,
+          "health": 0.18
+        },
+        "code": {
+          "quality": 0.42,
+          "cost": 0.18,
+          "latency": 0.24,
+          "health": 0.16
+        },
+        "creative": {
+          "quality": 0.46,
+          "cost": 0.16,
+          "latency": 0.22,
+          "health": 0.16
+        },
+        "extraction": {
+          "quality": 0.3,
+          "cost": 0.3,
+          "latency": 0.2,
+          "health": 0.2
+        },
+        "reasoning": {
+          "quality": 0.5,
+          "cost": 0.14,
+          "latency": 0.2,
+          "health": 0.16
+        }
+      }
+    },
+    {
+      "id": "v2",
+      "name": "质量优先",
+      "tagline": "降低故障与返工风险",
+      "description": "提高任务质量和供应商健康权重，复杂请求优先走旗舰模型。",
+      "created_at": "2026-12-01T00:00:00Z",
+      "fallback_depth": 4,
+      "task_weights": {
+        "chat": {
+          "quality": 0.58,
+          "cost": 0.1,
+          "latency": 0.12,
+          "health": 0.2
+        },
+        "code": {
+          "quality": 0.66,
+          "cost": 0.06,
+          "latency": 0.13,
+          "health": 0.15
+        },
+        "creative": {
+          "quality": 0.68,
+          "cost": 0.06,
+          "latency": 0.1,
+          "health": 0.16
+        },
+        "extraction": {
+          "quality": 0.55,
+          "cost": 0.15,
+          "latency": 0.12,
+          "health": 0.18
+        },
+        "reasoning": {
+          "quality": 0.72,
+          "cost": 0.04,
+          "latency": 0.08,
+          "health": 0.16
+        }
+      }
+    },
+    {
+      "id": "v3",
+      "name": "成本优先",
+      "tagline": "高并发预算模式",
+      "description": "把预算与延迟放在首位，同时保留健康度硬性淘汰。",
+      "created_at": "2026-12-03T00:00:00Z",
+      "fallback_depth": 2,
+      "task_weights": {
+        "chat": {
+          "quality": 0.24,
+          "cost": 0.38,
+          "latency": 0.22,
+          "health": 0.16
+        },
+        "code": {
+          "quality": 0.32,
+          "cost": 0.3,
+          "latency": 0.23,
+          "health": 0.15
+        },
+        "creative": {
+          "quality": 0.34,
+          "cost": 0.3,
+          "latency": 0.22,
+          "health": 0.14
+        },
+        "extraction": {
+          "quality": 0.22,
+          "cost": 0.4,
+          "latency": 0.2,
+          "health": 0.18
+        },
+        "reasoning": {
+          "quality": 0.38,
+          "cost": 0.24,
+          "latency": 0.22,
+          "health": 0.16
+        }
+      }
+    }
+  ]
+}
