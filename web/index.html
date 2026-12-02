@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>事故响应指挥台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">IR</span>
+      <div>
+        <h1>事故响应指挥台</h1>
+        <p>分级驱动清单 · 服务端动作校验 · 幂等外联</p>
+      </div>
+    </div>
+    <div class="source-pill">
+      <span class="pulse" aria-hidden="true"></span>
+      本地 mock 已连接
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">INCIDENTS</span>
+          <h2>事故队列</h2>
+        </div>
+        <button id="newIncidentToggle" class="icon-button" type="button" aria-expanded="false" aria-controls="createForm">+</button>
+      </div>
+
+      <form id="createForm" class="create-form" hidden>
+        <label>
+          <span>事故标题</span>
+          <input id="incidentTitle" name="title" maxlength="120" required value="支付链路响应延迟">
+        </label>
+        <label>
+          <span>初始等级</span>
+          <select id="incidentSeverity" name="severity">
+            <option value="SEV3">SEV3 · 局部</option>
+            <option value="SEV2" selected>SEV2 · 严重</option>
+            <option value="SEV1">SEV1 · 全局</option>
+          </select>
+        </label>
+        <button class="primary-button" type="submit">创建响应清单</button>
+      </form>
+
+      <nav id="incidentList" class="incident-list" aria-label="事故列表"></nav>
+      <div class="sidebar-foot">
+        <p>状态文件</p>
+        <code>data/state.json</code>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div id="emptyState" class="empty-state">
+        <span class="empty-glyph" aria-hidden="true">◎</span>
+        <h2>从一条事故开始</h2>
+        <p>创建事故后，响应清单会按等级生成。升级或降级等级时，任务由服务端重新计算并保留已完成记录。</p>
+        <button id="emptyCreateButton" class="primary-button" type="button">创建事故</button>
+      </div>
+
+      <div id="incidentView" hidden>
+        <section class="incident-hero">
+          <div class="hero-copy">
+            <span id="incidentId" class="mono-label"></span>
+            <h2 id="incidentHeading"></h2>
+            <div class="hero-meta">
+              <span id="incidentUpdated"></span>
+              <span>任务版本 <strong id="incidentRevision"></strong></span>
+            </div>
+          </div>
+          <div class="hero-controls">
+            <label class="control-field">
+              <span>事故等级</span>
+              <select id="severitySelect">
+                <option value="SEV1">SEV1 · 全局</option>
+                <option value="SEV2">SEV2 · 严重</option>
+                <option value="SEV3">SEV3 · 局部</option>
+              </select>
+            </label>
+            <label class="control-field">
+              <span>响应阶段</span>
+              <select id="phaseSelect"></select>
+            </label>
+          </div>
+        </section>
+
+        <div id="flash" class="flash" hidden role="status"></div>
+
+        <nav class="tabs" aria-label="工作区">
+          <button class="tab is-active" type="button" data-panel="checklist">响应清单 <span id="taskCount"></span></button>
+          <button class="tab" type="button" data-panel="workflow">外联工作流 <span id="workflowCount"></span></button>
+          <button class="tab" type="button" data-panel="playbook">模板与建议</button>
+        </nav>
+
+        <section id="checklistPanel" class="panel is-active">
+          <div id="phaseTrack" class="phase-track"></div>
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">SEVERITY-DRIVEN TASKS</span>
+              <h3>当前任务</h3>
+            </div>
+            <p>负责人、完成证据与任务版本会即时写入 JSON。完成项和人工备注一经保存即锁定。</p>
+          </div>
+          <div id="taskList" class="task-list"></div>
+          <div id="historicalSection" hidden>
+            <div class="panel-heading history-heading">
+              <div>
+                <span class="eyebrow">LOCKED HISTORY</span>
+                <h3>降级后保留的完成项</h3>
+              </div>
+              <p>不再属于当前等级清单，但作为审计记录保留并保持锁定。</p>
+            </div>
+            <div id="historicalTasks" class="task-list"></div>
+          </div>
+        </section>
+
+        <section id="workflowPanel" class="panel" hidden>
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">IDEMPOTENT DELIVERY</span>
+              <h3>外部通知与建单</h3>
+            </div>
+            <p>已成功步骤永久跳过；失败步骤可单独重试。幂等键和回执随 JSON 持久化。</p>
+          </div>
+          <div id="workflowStatus" class="workflow-status"></div>
+          <div id="workflowSteps" class="workflow-steps"></div>
+          <div class="workflow-actions">
+            <label class="control-field simulate-field">
+              <span>演示：模拟首次失败</span>
+              <select id="simulateFailure">
+                <option value="">不模拟，全部成功</option>
+                <option value="notify_oncall">仅通知失败</option>
+                <option value="create_ticket">仅建单失败</option>
+                <option value="notify_oncall,create_ticket">通知和建单均失败</option>
+              </select>
+            </label>
+            <button id="executeWorkflow" class="primary-button" type="button">执行外联步骤</button>
+            <button id="retryWorkflow" class="secondary-button" type="button" hidden>仅重试失败步骤</button>
+          </div>
+          <div class="mock-foot">
+            <span>本地 mock 外部动作记录：<strong id="mockActionCount">0</strong> 条</span>
+            <span id="mockHint">重复执行不会新增记录</span>
+          </div>
+        </section>
+
+        <section id="playbookPanel" class="panel" hidden>
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">LOCAL PLAYBOOK MOCK</span>
+              <h3>排查建议</h3>
+            </div>
+            <p>建议随事故等级与响应阶段变化，由本地 mock 提供，不访问外部服务。</p>
+          </div>
+          <div id="suggestionList" class="suggestion-list"></div>
+          <div class="panel-heading template-heading">
+            <div>
+              <span class="eyebrow">NOTIFICATION MOCK</span>
+              <h3>通知模板</h3>
+            </div>
+          </div>
+          <div id="templateList" class="template-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
