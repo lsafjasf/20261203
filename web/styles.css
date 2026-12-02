@@ -1,0 +1,105 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: #f5f6f8;
+  color: #1f2933;
+}
+
+header {
+  background: #1f3a5f;
+  color: #fff;
+  padding: 16px 24px 0;
+}
+
+header h1 { margin: 0 0 12px; font-size: 20px; }
+
+nav { display: flex; gap: 4px; }
+
+.tab {
+  background: transparent;
+  border: none;
+  color: #c7d3e2;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 6px 6px 0 0;
+}
+
+.tab.active { background: #f5f6f8; color: #1f3a5f; font-weight: 600; }
+
+main { padding: 24px; max-width: 1180px; margin: 0 auto; }
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+
+button {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+button.secondary { background: #64748b; }
+button.danger { background: #dc2626; }
+button:hover { opacity: 0.9; }
+
+.status-msg { font-size: 13px; color: #0f766e; }
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.card h3 { margin: 0 0 10px; font-size: 16px; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; }
+
+th, td { padding: 10px 12px; text-align: left; font-size: 13px; border-bottom: 1px solid #e5e7eb; }
+th { background: #eef2f7; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-auto { background: #dbeafe; color: #1d4ed8; }
+.badge-confirmed { background: #dcfce7; color: #15803d; }
+.badge-manual { background: #fef3c7; color: #b45309; }
+.badge-blocked { background: #fee2e2; color: #b91c1c; }
+
+.risk-low { color: #15803d; }
+.risk-medium { color: #b45309; }
+.risk-high { color: #b91c1c; font-weight: 700; }
+
+.muted { color: #64748b; font-size: 12px; }
+.reason { font-size: 12px; color: #475569; margin-top: 4px; }
+
+form label { display: block; margin-bottom: 12px; font-size: 13px; font-weight: 600; }
+form input, form select, form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.clause-row { display: grid; grid-template-columns: 1fr 2fr 1fr auto; gap: 8px; margin-bottom: 8px; }
+.clause-row input { margin-top: 0; }
+
+dialog { border: none; border-radius: 12px; padding: 20px; width: 420px; }
+dialog menu { display: flex; justify-content: flex-end; gap: 8px; padding: 0; }

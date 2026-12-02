@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>合同分派控制台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>合同分派控制台</h1>
+    <nav>
+      <button class="tab active" data-tab="dispatch">分派总览</button>
+      <button class="tab" data-tab="parse">解析合同</button>
+      <button class="tab" data-tab="reviewers">审阅人与容量</button>
+      <button class="tab" data-tab="snapshots">负载快照</button>
+      <button class="tab" data-tab="audit">改派与意见</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-dispatch" class="panel active">
+      <div class="toolbar">
+        <button id="refreshBtn">刷新</button>
+        <button id="reparseDemoBtn">重新解析演示合同</button>
+        <span id="statusMsg" class="status-msg"></span>
+      </div>
+      <div id="contractList"></div>
+    </section>
+
+    <section id="tab-parse" class="panel">
+      <h2>解析合同（本地 mock 分类与截止建议）</h2>
+      <form id="parseForm">
+        <label>合同 ID <input name="contractId" value="c-demo-001" required /></label>
+        <label>合同名称 <input name="name" value="年度采购框架合同" required /></label>
+        <div id="clauseInputs"></div>
+        <div class="toolbar">
+          <button type="button" id="addClauseBtn">添加条款</button>
+          <button type="submit">提交解析并分派</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="tab-reviewers" class="panel">
+      <h2>审阅人与容量（变更后只重算未确认路径）</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>姓名</th><th>支持版本</th><th>专长</th><th>容量</th><th>操作</th></tr>
+        </thead>
+        <tbody id="reviewerRows"></tbody>
+      </table>
+    </section>
+
+    <section id="tab-snapshots" class="panel">
+      <h2>负载快照</h2>
+      <div id="snapshotList"></div>
+    </section>
+
+    <section id="tab-audit" class="panel">
+      <h2>人工改派记录</h2>
+      <div id="reassignList"></div>
+      <h2>已审意见（重新解析不覆盖）</h2>
+      <div id="opinionList"></div>
+    </section>
+  </main>
+
+  <dialog id="reassignDialog">
+    <form method="dialog" id="reassignForm">
+      <h3>人工改派</h3>
+      <input type="hidden" name="contractId" />
+      <input type="hidden" name="clauseId" />
+      <label>改派给
+        <select name="toUserId" required></select>
+      </label>
+      <label>操作人 <input name="operator" value="admin" required /></label>
+      <label>备注 <textarea name="note" rows="3"></textarea></label>
+      <menu>
+        <button value="cancel">取消</button>
+        <button id="reassignConfirmBtn" value="confirm">确认改派</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+  <script src="app-actions.js"></script>
+</body>
+</html>
