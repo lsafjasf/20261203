@@ -1,0 +1,33 @@
+[
+  {
+    "id": "cp_b8e55b12d5c3",
+    "campaignId": "cmp_ccc336fea6e4",
+    "taskId": "send-sms",
+    "taskTitle": "渠道发送 · 短信营销",
+    "channel": "sms",
+    "channelName": "短信营销",
+    "stage": "channel_send",
+    "trigger": "external_channel_failed",
+    "reason": "[CHANNEL_503] 短信营销 网关暂时不可用（mock 故障注入）：上游返回 503，发送未受理，已完成的素材与审批步骤保留",
+    "status": "pending",
+    "createdAt": "2026-12-03T01:31:48.064518559+08:00",
+    "updatedAt": "2026-12-03T01:31:48.064518559+08:00",
+    "actions": [
+      {
+        "type": "retry",
+        "label": "重试原渠道（短信营销）",
+        "status": "available"
+      },
+      {
+        "type": "reroute",
+        "label": "切换备用渠道（站内推送）并发送",
+        "status": "available"
+      },
+      {
+        "type": "compensate",
+        "label": "执行补偿：发放补偿券 / 致歉通知",
+        "status": "available"
+      }
+    ]
+  }
+]

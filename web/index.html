@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>营销活动任务看板 · Campaign Board</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">📣</div>
+      <div class="brand-text">
+        <h1>营销活动任务看板</h1>
+        <p class="sub">目标 · 渠道 · 日期 → 素材 / 审批 / 发送 / 检查 依赖编排与延期传播</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="fault-box" id="faultBox" title="本地 mock 外部渠道故障注入：开启后该渠道下一次发送将失败">
+        <span class="fault-label">渠道故障注入</span>
+        <select id="faultChannel" aria-label="故障渠道"></select>
+        <button id="faultToggle" class="btn btn-warn" type="button">注入下一次失败</button>
+        <span id="faultState" class="fault-state"></span>
+      </div>
+      <button id="refreshBtn" class="btn btn-ghost" type="button">刷新</button>
+      <span id="healthDot" class="health"><i></i><span id="healthText">连接中…</span></span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="card form-card">
+        <h2>① 新建活动</h2>
+        <form id="createForm">
+          <label class="field">活动名称
+            <input name="name" type="text" placeholder="例如：双12 会员拉新冲刺" required maxlength="60">
+          </label>
+          <label class="field">活动目标
+            <select name="goal" id="goalSelect"></select>
+          </label>
+          <fieldset class="channel-picker">
+            <legend>投放渠道（可多选）</legend>
+            <div id="channelChecks" class="channel-checks"></div>
+          </fieldset>
+          <div class="date-row">
+            <label class="field">开始日期
+              <input name="startDate" id="startDate" type="date" required>
+            </label>
+            <label class="field">结束日期
+              <input name="endDate" id="endDate" type="date" required>
+            </label>
+          </div>
+          <label class="field">运营负责人
+            <input name="owner" type="text" placeholder="苏晴（默认）" maxlength="20">
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">生成任务看板</button>
+          <p class="form-hint">系统按所选渠道生成「素材 → 审批 → 发送 → 检查」任务，标注依赖关系与负责人。</p>
+        </form>
+      </section>
+      <section class="card data-card">
+        <h2>JSON 文件留存</h2>
+        <ul class="file-list">
+          <li><code>data/campaigns.json</code><span>活动、任务、顺序、锁定标记与延期偏移</span></li>
+          <li><code>data/locks.json</code><span>锁定 / 解锁台账</span></li>
+          <li><code>data/compensations.json</code><span>补偿点与补偿动作记录</span></li>
+        </ul>
+        <p class="form-hint" id="dataDirHint"></p>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div id="campaignBar" class="campaign-bar"></div>
+      <nav class="tabs" id="tabs">
+        <button class="tab active" data-tab="board" type="button">任务看板</button>
+        <button class="tab" data-tab="deps" type="button">依赖与延期 <span class="tab-badge" id="delayBadge">0</span></button>
+        <button class="tab" data-tab="comp" type="button">补偿中心 <span class="tab-badge badge-danger" id="compBadge">0</span></button>
+        <button class="tab" data-tab="locks" type="button">锁定台账 <span class="tab-badge" id="lockBadge">0</span></button>
+      </nav>
+
+      <div class="tab-panel active" id="tab-board">
+        <div class="kanban" id="kanban"></div>
+      </div>
+      <div class="tab-panel" id="tab-deps">
+        <div class="grid-2">
+          <section class="card">
+            <h2>依赖关系（跨团队边高亮）</h2>
+            <div id="edgeList" class="edge-list"></div>
+          </section>
+          <section class="card">
+            <h2>延期传播记录</h2>
+            <div id="delayList" class="delay-list"></div>
+          </section>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-comp">
+        <section class="card"><div id="compList"></div></section>
+      </div>
+      <div class="tab-panel" id="tab-locks">
+        <section class="card"><div id="lockList"></div></section>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+  <div class="modal-mask" id="delayModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <h3 id="delayModalTitle">登记任务延期</h3>
+      <label class="field" id="delayModeField" hidden>延期类型
+        <select id="delayMode">
+          <option value="manual">任务延期（沿依赖链跨团队传播）</option>
+          <option value="channel">渠道延期（登记渠道方排期延迟）</option>
+        </select>
+      </label>
+      <label class="field">延期天数
+        <input type="number" id="delayDays" min="1" max="60" value="2">
+      </label>
+      <label class="field">延期原因
+        <input type="text" id="delayReason" placeholder="例如：渠道排期延后 / 跨团队资源冲突">
+      </label>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="delayCancel" type="button">取消</button>
+        <button class="btn btn-danger" id="delayConfirm" type="button">确认延期并传播</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

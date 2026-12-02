@@ -1,0 +1,22 @@
+[
+  {
+    "id": "lk_8e4c66b14ccd",
+    "campaignId": "cmp_ccc336fea6e4",
+    "taskId": "approval-sms",
+    "taskTitle": "素材审批 · 短信营销",
+    "action": "lock",
+    "by": "王敏",
+    "reason": "审批通过，审批结果锁定",
+    "at": "2026-12-03T01:31:47.944132258+08:00"
+  },
+  {
+    "id": "lk_c542f90a8ec0",
+    "campaignId": "cmp_ccc336fea6e4",
+    "taskId": "creative-sms",
+    "taskTitle": "素材制作 · 短信营销",
+    "action": "lock",
+    "by": "system",
+    "reason": "下游审批「素材审批 · 短信营销」已通过，素材冻结不可调整顺序",
+    "at": "2026-12-03T01:31:47.944133359+08:00"
+  }
+]

@@ -1,0 +1,650 @@
+[
+  {
+    "id": "cmp_ccc336fea6e4",
+    "name": "双12 会员拉新冲刺",
+    "goal": "acquisition",
+    "goalLabel": "拉新获客",
+    "channels": [
+      "sms",
+      "wechat",
+      "douyin"
+    ],
+    "startDate": "2026-12-05",
+    "endDate": "2026-12-16",
+    "owner": "苏晴",
+    "status": "active",
+    "tasks": [
+      {
+        "id": "audience",
+        "campaignId": "cmp_ccc336fea6e4",
+        "seq": 1,
+        "kind": "audience",
+        "stage": "数据",
+        "title": "人群包圈选（拉新获客）",
+        "team": "数据团队",
+        "owner": "方舟",
+        "deps": null,
+        "status": "done",
+        "locked": false,
+        "durationDays": 1,
+        "baseStart": "2026-12-05",
+        "baseEnd": "2026-12-05",
+        "plannedStart": "2026-12-07",
+        "plannedEnd": "2026-12-07",
+        "ownDelayDays": 2,
+        "shiftDays": 2,
+        "attempts": 0,
+        "suggestion": {
+          "type": "data",
+          "title": "人群策略建议",
+          "segment": "按目标拉新获客圈选核心人群 + 2 倍 lookalike",
+          "extra": {
+            "source": "本地 mock 人群平台"
+          }
+        },
+        "createdAt": "2026-12-03T01:31:47.943994114+08:00",
+        "updatedAt": "2026-12-03T01:31:47.944131383+08:00",
+        "completedAt": "2026-12-03T01:31:47.944131383+08:00"
+      },
+      {
+        "id": "creative-sms",
+        "campaignId": "cmp_ccc336fea6e4",
+        "seq": 2,
+        "kind": "creative",
+        "stage": "素材",
+        "title": "素材制作 · 短信营销",
+        "channel": "sms",
+        "channelName": "短信营销",
+        "team": "设计团队",
+        "owner": "林晓",
+        "deps": [
+          "audience"
+        ],
+        "status": "done",
+        "locked": true,
+        "lockInfo": {
+          "by": "system",
+          "reason": "下游审批「素材审批 · 短信营销」已通过，素材冻结不可调整顺序",
+          "at": "2026-12-03T01:31:47.944133359+08:00"
+        },
+        "durationDays": 2,
+        "baseStart": "2026-12-06",
+        "baseEnd": "2026-12-07",
+        "plannedStart": "2026-12-08",
+        "plannedEnd": "2026-12-09",
+        "ownDelayDays": 0,
+        "shiftDays": 2,
+        "attempts": 0,
+        "suggestion": {
+          "type": "creative",
+          "title": "【拉新获客】短信营销 促销短信文案",
+          "copy": "【会员优选】限时 48 小时，新人专享 8 折券已到账，点击短链立即领取→ x.cn/a1b2（退订回 T）",
+          "spec": "70 字以内纯文本 + 1 条短链；签名【会员优选】；需含退订方式",
+          "extra": {
+            "cta": "领取优惠券",
+            "format": "text",
+            "length": "≤70字"
+          }
+        },
+        "createdAt": "2026-12-03T01:31:47.943994114+08:00",
+        "updatedAt": "2026-12-03T01:31:47.944131832+08:00",
+        "completedAt": "2026-12-03T01:31:47.944131832+08:00"
+      },
+      {
+        "id": "approval-sms",
+        "campaignId": "cmp_ccc336fea6e4",
+        "seq": 3,
+        "kind": "approval",
+        "stage": "审批",
+        "title": "素材审批 · 短信营销",
+        "channel": "sms",
+        "channelName": "短信营销",
+        "team": "合规审批团队",
+        "owner": "王敏",
+        "deps": [
+          "creative-sms"
+        ],
+        "status": "done",
+        "locked": true,
+        "lockInfo": {
+          "by": "王敏",
+          "reason": "审批通过，审批结果锁定",
+          "at": "2026-12-03T01:31:47.944132258+08:00"
+        },
+        "durationDays": 1,
+        "baseStart": "2026-12-08",
+        "baseEnd": "2026-12-08",
+        "plannedStart": "2026-12-10",
+        "plannedEnd": "2026-12-10",
+        "ownDelayDays": 0,
+        "shiftDays": 2,
+        "attempts": 0,
+        "suggestion": {
+          "type": "approval",
+          "approver": "王敏（合规审批团队）",
+          "checklist": [
+            "活动目标与优惠力度已与运营方案一致",
+            "文案无《广告法》极限词（最、第一、国家级等）",
+            "渠道资质、签名 / 账号主体有效",
+            "退订方式、隐私政策与用户授权链路完整",
+            "短信营销素材规格符合渠道要求（触达率高，适合验证码与促销短链）"
+          ],
+          "risk": "中：涉及营销短信合规签名与退订",
+          "slaHours": 24,
+          "extra": {
+            "approvalFlow": "素材提交 → 合规初审 → 法务复核（高风险）→ 批准发送"
+          }
+        },
+        "createdAt": "2026-12-03T01:31:47.943994114+08:00",
+        "updatedAt": "2026-12-03T01:31:47.944132072+08:00",
+        "completedAt": "2026-12-03T01:31:47.944132072+08:00"
+      },
+      {
+        "id": "send-sms",
+        "campaignId": "cmp_ccc336fea6e4",
+        "seq": 4,
+        "kind": "send",
+        "stage": "发送",
+        "title": "渠道发送 · 短信营销",
+        "channel": "sms",
+        "channelName": "短信营销",
+        "team": "渠道运营团队",
+        "owner": "周婷",
+        "deps": [
+          "approval-sms"
+        ],
+        "status": "failed",
+        "locked": false,
+        "durationDays": 1,
+        "baseStart": "2026-12-09",
+        "baseEnd": "2026-12-09",
+        "plannedStart": "2026-12-11",
+        "plannedEnd": "2026-12-11",
+        "ownDelayDays": 0,
+        "shiftDays": 2,
+        "attempts": 1,
+        "lastError": "[CHANNEL_503] 短信营销 网关暂时不可用（mock 故障注入）：上游返回 503，发送未受理，已完成的素材与审批步骤保留",
+        "suggestion": {
+          "type": "send",
+          "title": "拉新获客 · 短信营销 发送策略",
+          "copy": "分批发送，每批 2 万，间隔 10 分钟；监控回执与短链点击",
+          "spec": "备用渠道：站内推送（主渠道失败时可改道补偿）",
+          "bestTime": "工作日 10:00-11:00 或 19:00-20:30",
+          "segment": "近 90 天活跃且有手机号授权的用户；剔除退订与黑名单",
+          "reach": "约 12.8 万（mock）"
+        },
+        "routeHistory": [
+          {
+            "channel": "sms",
+            "channelName": "短信营销",
+            "attempt": 1,
+            "ok": false,
+            "error": "[CHANNEL_503] 短信营销 网关暂时不可用（mock 故障注入）：上游返回 503，发送未受理，已完成的素材与审批步骤保留",
+            "at": "2026-12-03T01:31:48.064512971+08:00"
+          }
+        ],
+        "createdAt": "2026-12-03T01:31:47.943994114+08:00",
+        "updatedAt": "2026-12-03T01:31:48.064512971+08:00"
+      },
+      {
+        "id": "check-sms",
+        "campaignId": "cmp_ccc336fea6e4",
+        "seq": 5,
+        "kind": "check",
+        "stage": "检查",
+        "title": "投放检查 · 短信营销",
+        "channel": "sms",
+        "channelName": "短信营销",
+        "team": "质检团队",
+        "owner": "郑凯",
+        "deps": [
+          "send-sms"
+        ],
+        "status": "todo",
+        "locked": false,
+        "durationDays": 1,
+        "baseStart": "2026-12-10",
+        "baseEnd": "2026-12-10",
+        "plannedStart": "2026-12-12",
+        "plannedEnd": "2026-12-12",
+        "ownDelayDays": 0,
+        "shiftDays": 2,
+        "attempts": 0,
+        "suggestion": {
+          "type": "check",
+          "title": "投放检查清单",
+          "checklist": [
+            "短信营销 实际送达量 / 回执成功率核对",
+            "落地页链接可用、优惠规则与活动配置一致",
+            "核心指标埋点（曝光/点击/转化）上报正常",
+            "异常订单与客诉监控已开启"
+          ]
+        },
+        "createdAt": "2026-12-03T01:31:47.943994114+08:00",
+        "updatedAt": "2026-12-03T01:31:47.943994114+08:00"
+      },
+      {
+        "id": "creative-wechat",
+        "campaignId": "cmp_ccc336fea6e4",
+        "seq": 6,
+        "kind": "creative",
+        "stage": "素材",
+        "title": "素材制作 · 微信公众号",
+        "channel": "wechat",
+        "channelName": "微信公众号",
+        "team": "设计团队",
+        "owner": "林晓",
+        "deps": [
+          "audience"
+        ],
+        "status": "todo",
+        "locked": false,
+        "durationDays": 2,
+        "baseStart": "2026-12-06",
+        "baseEnd": "2026-12-07",
+        "plannedStart": "2026-12-08",
+        "plannedEnd": "2026-12-09",
+        "ownDelayDays": 0,
+        "shiftDays": 2,
+        "attempts": 0,
+        "suggestion": {
+          "type": "creative",
+          "title": "【拉新获客】公众号图文选题",
+          "copy": "标题：《这周的羊毛，请查收｜新人礼包 + 会员日双倍积分》；首图 900×383，正文 800-1200 字，内嵌 2 个领券卡片",
+          "spec": "封面 900×383 JPG；正文配图 3 张（1080×720）；原创声明 + 底部二维码",
+          "extra": {
+            "cover": "900x383",
+            "cta": "阅读原文领券",
+            "format": "article"
+          }
+        },
+        "createdAt": "2026-12-03T01:31:47.943994114+08:00",
+        "updatedAt": "2026-12-03T01:31:47.943994114+08:00"
+      },
+      {
+        "id": "approval-wechat",
+        "campaignId": "cmp_ccc336fea6e4",
+        "seq": 7,
+        "kind": "approval",
+        "stage": "审批",
+        "title": "素材审批 · 微信公众号",
+        "channel": "wechat",
+        "channelName": "微信公众号",
+        "team": "合规审批团队",
+        "owner": "王敏",
+        "deps": [
+          "creative-wechat"
+        ],
+        "status": "todo",
+        "locked": false,
+        "durationDays": 1,
+        "baseStart": "2026-12-08",
+        "baseEnd": "2026-12-08",
+        "plannedStart": "2026-12-10",
+        "plannedEnd": "2026-12-10",
+        "ownDelayDays": 0,
+        "shiftDays": 2,
+        "attempts": 0,
+        "suggestion": {
+          "type": "approval",
+          "approver": "王敏（合规审批团队）",
+          "checklist": [
+            "活动目标与优惠力度已与运营方案一致",
+            "文案无《广告法》极限词（最、第一、国家级等）",
+            "渠道资质、签名 / 账号主体有效",
+            "退订方式、隐私政策与用户授权链路完整",
+            "微信公众号素材规格符合渠道要求（图文推送，适合深度内容与会员通知）"
+          ],
+          "risk": "中：公众号内容需核对广告法极限词",
+          "slaHours": 24,
+          "extra": {
+            "approvalFlow": "素材提交 → 合规初审 → 法务复核（高风险）→ 批准发送"
+          }
+        },
+        "createdAt": "2026-12-03T01:31:47.943994114+08:00",
+        "updatedAt": "2026-12-03T01:31:47.943994114+08:00"
+      },
+      {
+        "id": "send-wechat",
+        "campaignId": "cmp_ccc336fea6e4",
+        "seq": 8,
+        "kind": "send",
+        "stage": "发送",
+        "title": "渠道发送 · 微信公众号",
+        "channel": "wechat",
+        "channelName": "微信公众号",
+        "team": "渠道运营团队",
+        "owner": "陈默",
+        "deps": [
+          "approval-wechat"
+        ],
+        "status": "todo",
+        "locked": false,
+        "durationDays": 1,
+        "baseStart": "2026-12-09",
+        "baseEnd": "2026-12-09",
+        "plannedStart": "2026-12-11",
+        "plannedEnd": "2026-12-11",
+        "ownDelayDays": 0,
+        "shiftDays": 2,
+        "attempts": 0,
+        "suggestion": {
+          "type": "send",
+          "title": "拉新获客 · 微信公众号 发送策略",
+          "copy": "群发 1 次/天限额；推送后 30 分钟内监测阅读与取关率",
+          "spec": "备用渠道：短信营销（主渠道失败时可改道补偿）",
+          "bestTime": "周二/周四 19:30-21:00",
+          "segment": "公众号关注用户 + 标签「促销敏感」人群",
+          "reach": "约 6.4 万（mock）"
+        },
+        "createdAt": "2026-12-03T01:31:47.943994114+08:00",
+        "updatedAt": "2026-12-03T01:31:47.943994114+08:00"
+      },
+      {
+        "id": "check-wechat",
+        "campaignId": "cmp_ccc336fea6e4",
+        "seq": 9,
+        "kind": "check",
+        "stage": "检查",
+        "title": "投放检查 · 微信公众号",
+        "channel": "wechat",
+        "channelName": "微信公众号",
+        "team": "质检团队",
+        "owner": "郑凯",
+        "deps": [
+          "send-wechat"
+        ],
+        "status": "todo",
+        "locked": false,
+        "durationDays": 1,
+        "baseStart": "2026-12-10",
+        "baseEnd": "2026-12-10",
+        "plannedStart": "2026-12-12",
+        "plannedEnd": "2026-12-12",
+        "ownDelayDays": 0,
+        "shiftDays": 2,
+        "attempts": 0,
+        "suggestion": {
+          "type": "check",
+          "title": "投放检查清单",
+          "checklist": [
+            "微信公众号 实际送达量 / 回执成功率核对",
+            "落地页链接可用、优惠规则与活动配置一致",
+            "核心指标埋点（曝光/点击/转化）上报正常",
+            "异常订单与客诉监控已开启"
+          ]
+        },
+        "createdAt": "2026-12-03T01:31:47.943994114+08:00",
+        "updatedAt": "2026-12-03T01:31:47.943994114+08:00"
+      },
+      {
+        "id": "creative-douyin",
+        "campaignId": "cmp_ccc336fea6e4",
+        "seq": 10,
+        "kind": "creative",
+        "stage": "素材",
+        "title": "素材制作 · 抖音信息流",
+        "channel": "douyin",
+        "channelName": "抖音信息流",
+        "team": "设计团队",
+        "owner": "林晓",
+        "deps": [
+          "audience"
+        ],
+        "status": "todo",
+        "locked": false,
+        "durationDays": 2,
+        "baseStart": "2026-12-06",
+        "baseEnd": "2026-12-07",
+        "plannedStart": "2026-12-08",
+        "plannedEnd": "2026-12-09",
+        "ownDelayDays": 0,
+        "shiftDays": 2,
+        "attempts": 0,
+        "suggestion": {
+          "type": "creative",
+          "title": "【拉新获客】15 秒信息流短视频脚本",
+          "copy": "0-3s 痛点钩子（价格对比）→ 4-10s 产品/权益演示 → 11-15s 口播 CTA「点下方链接抢券」；字幕加粗，前 3 秒必须出现利益点",
+          "spec": "1080×1920 MP4，时长 15-30s，≤20MB；带字幕；落地页链接需提前报备",
+          "extra": {
+            "duration": "15-30s",
+            "format": "video",
+            "ratio": "9:16"
+          }
+        },
+        "createdAt": "2026-12-03T01:31:47.943994114+08:00",
+        "updatedAt": "2026-12-03T01:31:47.943994114+08:00"
+      },
+      {
+        "id": "approval-douyin",
+        "campaignId": "cmp_ccc336fea6e4",
+        "seq": 11,
+        "kind": "approval",
+        "stage": "审批",
+        "title": "素材审批 · 抖音信息流",
+        "channel": "douyin",
+        "channelName": "抖音信息流",
+        "team": "合规审批团队",
+        "owner": "王敏",
+        "deps": [
+          "creative-douyin"
+        ],
+        "status": "todo",
+        "locked": false,
+        "durationDays": 1,
+        "baseStart": "2026-12-08",
+        "baseEnd": "2026-12-08",
+        "plannedStart": "2026-12-10",
+        "plannedEnd": "2026-12-10",
+        "ownDelayDays": 0,
+        "shiftDays": 2,
+        "attempts": 0,
+        "suggestion": {
+          "type": "approval",
+          "approver": "王敏（合规审批团队）",
+          "checklist": [
+            "活动目标与优惠力度已与运营方案一致",
+            "文案无《广告法》极限词（最、第一、国家级等）",
+            "渠道资质、签名 / 账号主体有效",
+            "退订方式、隐私政策与用户授权链路完整",
+            "抖音信息流素材规格符合渠道要求（短视频素材，需提前过审与排期）"
+          ],
+          "risk": "中高：广告素材需平台审核 + 法务确认价格表述",
+          "slaHours": 24,
+          "extra": {
+            "approvalFlow": "素材提交 → 合规初审 → 法务复核（高风险）→ 批准发送"
+          }
+        },
+        "createdAt": "2026-12-03T01:31:47.943994114+08:00",
+        "updatedAt": "2026-12-03T01:31:47.943994114+08:00"
+      },
+      {
+        "id": "send-douyin",
+        "campaignId": "cmp_ccc336fea6e4",
+        "seq": 12,
+        "kind": "send",
+        "stage": "发送",
+        "title": "渠道发送 · 抖音信息流",
+        "channel": "douyin",
+        "channelName": "抖音信息流",
+        "team": "渠道运营团队",
+        "owner": "赵启",
+        "deps": [
+          "approval-douyin"
+        ],
+        "status": "todo",
+        "locked": false,
+        "durationDays": 1,
+        "baseStart": "2026-12-09",
+        "baseEnd": "2026-12-09",
+        "plannedStart": "2026-12-11",
+        "plannedEnd": "2026-12-11",
+        "ownDelayDays": 0,
+        "shiftDays": 2,
+        "attempts": 0,
+        "suggestion": {
+          "type": "send",
+          "title": "拉新获客 · 抖音信息流 发送策略",
+          "copy": "先小预算跑 2 小时看 CTR，高于 2.5% 再加预算；准备 2 版素材 A/B",
+          "spec": "备用渠道：小红书种草（主渠道失败时可改道补偿）",
+          "bestTime": "周五 18:00-22:00 或周末 12:00-14:00",
+          "segment": "基于「拉新获客」目标的 lookalike 人群 + 兴趣定向",
+          "reach": "预估曝光 80 万+（mock）"
+        },
+        "createdAt": "2026-12-03T01:31:47.943994114+08:00",
+        "updatedAt": "2026-12-03T01:31:47.943994114+08:00"
+      },
+      {
+        "id": "check-douyin",
+        "campaignId": "cmp_ccc336fea6e4",
+        "seq": 13,
+        "kind": "check",
+        "stage": "检查",
+        "title": "投放检查 · 抖音信息流",
+        "channel": "douyin",
+        "channelName": "抖音信息流",
+        "team": "质检团队",
+        "owner": "郑凯",
+        "deps": [
+          "send-douyin"
+        ],
+        "status": "todo",
+        "locked": false,
+        "durationDays": 1,
+        "baseStart": "2026-12-10",
+        "baseEnd": "2026-12-10",
+        "plannedStart": "2026-12-12",
+        "plannedEnd": "2026-12-12",
+        "ownDelayDays": 0,
+        "shiftDays": 2,
+        "attempts": 0,
+        "suggestion": {
+          "type": "check",
+          "title": "投放检查清单",
+          "checklist": [
+            "抖音信息流 实际送达量 / 回执成功率核对",
+            "落地页链接可用、优惠规则与活动配置一致",
+            "核心指标埋点（曝光/点击/转化）上报正常",
+            "异常订单与客诉监控已开启"
+          ]
+        },
+        "createdAt": "2026-12-03T01:31:47.943994114+08:00",
+        "updatedAt": "2026-12-03T01:31:47.943994114+08:00"
+      }
+    ],
+    "delayEvents": [
+      {
+        "id": "de_d88cdb7f237a",
+        "campaignId": "cmp_ccc336fea6e4",
+        "taskId": "audience",
+        "taskTitle": "人群包圈选（拉新获客）",
+        "team": "数据团队",
+        "source": "manual",
+        "days": 2,
+        "reason": "数据团队人群数据源接入延迟，人群包圈选延后 2 天",
+        "crossTeam": true,
+        "propagated": [
+          {
+            "taskId": "creative-sms",
+            "title": "素材制作 · 短信营销",
+            "team": "设计团队",
+            "days": 2,
+            "crossTeam": true,
+            "via": "人群包圈选（拉新获客）"
+          },
+          {
+            "taskId": "approval-sms",
+            "title": "素材审批 · 短信营销",
+            "team": "合规审批团队",
+            "days": 2,
+            "crossTeam": true,
+            "via": "素材制作 · 短信营销"
+          },
+          {
+            "taskId": "send-sms",
+            "title": "渠道发送 · 短信营销",
+            "team": "渠道运营团队",
+            "days": 2,
+            "crossTeam": true,
+            "via": "素材审批 · 短信营销"
+          },
+          {
+            "taskId": "check-sms",
+            "title": "投放检查 · 短信营销",
+            "team": "质检团队",
+            "days": 2,
+            "crossTeam": true,
+            "via": "渠道发送 · 短信营销"
+          },
+          {
+            "taskId": "creative-wechat",
+            "title": "素材制作 · 微信公众号",
+            "team": "设计团队",
+            "days": 2,
+            "crossTeam": true,
+            "via": "人群包圈选（拉新获客）"
+          },
+          {
+            "taskId": "approval-wechat",
+            "title": "素材审批 · 微信公众号",
+            "team": "合规审批团队",
+            "days": 2,
+            "crossTeam": true,
+            "via": "素材制作 · 微信公众号"
+          },
+          {
+            "taskId": "send-wechat",
+            "title": "渠道发送 · 微信公众号",
+            "team": "渠道运营团队",
+            "days": 2,
+            "crossTeam": true,
+            "via": "素材审批 · 微信公众号"
+          },
+          {
+            "taskId": "check-wechat",
+            "title": "投放检查 · 微信公众号",
+            "team": "质检团队",
+            "days": 2,
+            "crossTeam": true,
+            "via": "渠道发送 · 微信公众号"
+          },
+          {
+            "taskId": "creative-douyin",
+            "title": "素材制作 · 抖音信息流",
+            "team": "设计团队",
+            "days": 2,
+            "crossTeam": true,
+            "via": "人群包圈选（拉新获客）"
+          },
+          {
+            "taskId": "approval-douyin",
+            "title": "素材审批 · 抖音信息流",
+            "team": "合规审批团队",
+            "days": 2,
+            "crossTeam": true,
+            "via": "素材制作 · 抖音信息流"
+          },
+          {
+            "taskId": "send-douyin",
+            "title": "渠道发送 · 抖音信息流",
+            "team": "渠道运营团队",
+            "days": 2,
+            "crossTeam": true,
+            "via": "素材审批 · 抖音信息流"
+          },
+          {
+            "taskId": "check-douyin",
+            "title": "投放检查 · 抖音信息流",
+            "team": "质检团队",
+            "days": 2,
+            "crossTeam": true,
+            "via": "渠道发送 · 抖音信息流"
+          }
+        ],
+        "createdAt": "2026-12-03T01:31:47.944121257+08:00"
+      }
+    ],
+    "createdAt": "2026-12-03T01:31:47.943994114+08:00",
+    "updatedAt": "2026-12-03T01:31:47.944132072+08:00"
+  }
+]
