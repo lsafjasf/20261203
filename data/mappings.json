@@ -1,0 +1,91 @@
+{
+  "current": 1,
+  "versions": [
+    {
+      "version": 1,
+      "createdAt": "0001-01-01T00:00:00Z",
+      "note": "初始映射",
+      "entries": [
+        {
+          "role": "合规专员",
+          "process": "数据保留审查",
+          "config": "dms.retention.policy",
+          "asset": "文档管理系统"
+        },
+        {
+          "role": "客服主管",
+          "process": "数据保留审查",
+          "config": "dms.retention.policy",
+          "asset": "文档管理系统"
+        },
+        {
+          "role": "客服主管",
+          "process": "客户通知",
+          "config": "crm.notification.template",
+          "asset": "CRM 系统"
+        },
+        {
+          "role": "财务审批员",
+          "process": "付款复核",
+          "config": "erp.approval.threshold",
+          "asset": "ERP 系统"
+        },
+        {
+          "role": "风控专员",
+          "process": "付款复核",
+          "config": "erp.approval.threshold",
+          "asset": "ERP 系统"
+        },
+        {
+          "role": "采购经理",
+          "process": "供应商准入",
+          "config": "",
+          "asset": ""
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "createdAt": "2026-12-02T19:27:28.131319889Z",
+      "note": "v2 调整",
+      "entries": [
+        {
+          "role": "合规专员",
+          "process": "数据保留审查",
+          "config": "dms.retention.policy",
+          "asset": "文档管理系统"
+        },
+        {
+          "role": "客服主管",
+          "process": "数据保留审查",
+          "config": "dms.retention.policy",
+          "asset": "文档管理系统"
+        },
+        {
+          "role": "客服主管",
+          "process": "客户通知",
+          "config": "crm.notify.v2",
+          "asset": "CRM 系统"
+        },
+        {
+          "role": "财务审批员",
+          "process": "付款复核",
+          "config": "erp.approval.threshold",
+          "asset": "ERP 系统"
+        },
+        {
+          "role": "风控专员",
+          "process": "付款复核",
+          "config": "erp.approval.threshold",
+          "asset": "ERP 系统"
+        },
+        {
+          "role": "采购经理",
+          "process": "供应商准入",
+          "config": "srm.onboarding.flow",
+          "asset": "供应商管理平台"
+        }
+      ]
+    }
+  ]
+}

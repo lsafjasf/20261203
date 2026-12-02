@@ -1,0 +1,22 @@
+[
+  {
+    "id": "POL-2026-003|config_missing|采购经理|供应商准入",
+    "changeId": "POL-2026-003",
+    "kind": "config_missing",
+    "role": "采购经理",
+    "process": "供应商准入",
+    "status": "confirmed_exception",
+    "confirmedBy": "张三",
+    "confirmedAt": "2026-12-02T19:27:04.868852815Z"
+  },
+  {
+    "id": "POL-2026-003|role_unmapped|审计员|",
+    "changeId": "POL-2026-003",
+    "kind": "role_unmapped",
+    "role": "审计员",
+    "process": "",
+    "status": "confirmed_exception",
+    "confirmedBy": "李四",
+    "confirmedAt": "2026-12-02T19:27:04.873643547Z"
+  }
+]

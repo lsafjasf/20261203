@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>制度变更影响清单</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; color: #222; }
+  h1 { font-size: 20px; } h2 { font-size: 16px; margin-top: 28px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+  th, td { border: 1px solid #ccc; padding: 6px 8px; font-size: 13px; text-align: left; vertical-align: top; }
+  th { background: #f3f4f6; }
+  button { font-size: 12px; padding: 3px 8px; cursor: pointer; }
+  .tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 12px; }
+  .open { background: #fee2e2; color: #b91c1c; }
+  .confirmed_exception { background: #dcfce7; color: #15803d; }
+  .na { background: #e5e7eb; color: #4b5563; }
+  .ok { background: #dcfce7; color: #15803d; }
+  .blocked { background: #fee2e2; color: #b91c1c; }
+  #toast { position: fixed; top: 12px; right: 12px; padding: 8px 14px; background: #111827; color: #fff; border-radius: 6px; display: none; font-size: 13px; }
+  textarea { width: 100%; height: 90px; font-family: monospace; font-size: 12px; }
+  .muted { color: #6b7280; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>制度变更影响清单</h1>
+<div id="toast"></div>
+
+<h2>变更来源（本地 mock）</h2>
+<table id="sources"><thead><tr><th>ID</th><th>标题</th><th>来源</th><th>涉及角色</th><th></th></tr></thead><tbody></tbody></table>
+
+<h2>影响清单 <button onclick="recalculate()">重新计算</button></h2>
+<table id="impacts"><thead><tr>
+  <th>变更</th><th>受影响资产</th><th>系统配置</th><th>来源（角色/流程）</th><th>映射版本</th><th>人工检查项</th><th>操作</th>
+</tr></thead><tbody></tbody></table>
+
+<h2>缺口（阻断发布）</h2>
+<table id="gaps"><thead><tr><th>变更</th><th>类型</th><th>角色</th><th>流程</th><th>状态</th><th>操作</th></tr></thead><tbody></tbody></table>
+
+<h2>发布</h2>
+<div id="release"></div>
+<table id="releases"><thead><tr><th>变更</th><th>时间</th><th>结果</th><th>阻断原因</th><th>映射版本</th></tr></thead><tbody></tbody></table>
+
+<h2>映射版本</h2>
+<div id="mappingMeta" class="muted"></div>
+<table id="versions"><thead><tr><th>版本</th><th>时间</th><th>说明</th><th>条目数</th><th></th></tr></thead><tbody></tbody></table>
+
+<h2>配置建议（本地 mock）</h2>
+<table id="suggestions"><thead><tr><th>角色</th><th>流程</th><th>建议配置</th><th>资产</th><th>理由</th></tr></thead><tbody></tbody></table>
+
+<h2>新建映射版本</h2>
+<p class="muted">JSON 数组，元素含 role / process / config / asset；config 为空表示映射缺失（会产生缺口）。</p>
+<textarea id="newEntries" placeholder='[{"role":"采购经理","process":"供应商准入","config":"srm.onboarding.flow","asset":"供应商管理平台"}]'></textarea>
+<p><input id="newNote" placeholder="版本说明"> <button onclick="createMapping()">发布新映射版本</button></p>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+[
+  {
+    "key": "POL-2026-001|dms.retention.policy",
+    "changeId": "POL-2026-001",
+    "config": "dms.retention.policy",
+    "asset": "文档管理系统",
+    "sources": [
+      {
+        "role": "合规专员",
+        "process": "数据保留审查"
+      },
+      {
+        "role": "客服主管",
+        "process": "数据保留审查"
+      }
+    ],
+    "mappingVersion": 1,
+    "createdAt": "2026-12-02T19:27:39.448445405Z"
+  },
+  {
+    "key": "POL-2026-001|crm.notification.template",
+    "changeId": "POL-2026-001",
+    "config": "crm.notification.template",
+    "asset": "CRM 系统",
+    "sources": [
+      {
+        "role": "客服主管",
+        "process": "客户通知"
+      }
+    ],
+    "mappingVersion": 1,
+    "createdAt": "2026-12-02T19:27:39.448445405Z"
+  }
+]
