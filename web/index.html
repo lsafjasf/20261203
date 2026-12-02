@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理层简报工作台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>管理层简报工作台</h1>
+    <p class="subtitle">选择指标卡与分析结论，自动生成目标、结果、风险、负责人与待决策事项</p>
+  </header>
+
+  <main class="layout">
+    <aside class="panel selection-panel">
+      <section class="block">
+        <h2>指标卡</h2>
+        <div id="metric-list" class="check-list"></div>
+      </section>
+      <section class="block">
+        <h2>分析结论</h2>
+        <div id="conclusion-list" class="check-list"></div>
+      </section>
+      <button id="btn-generate" class="primary">生成管理层简报</button>
+
+      <section class="block mock-block">
+        <h2>本地 Mock：风险候选</h2>
+        <div id="risk-list" class="mini-list"></div>
+      </section>
+      <section class="block mock-block">
+        <h2>本地 Mock：决策候选</h2>
+        <div id="decision-list" class="mini-list"></div>
+      </section>
+    </aside>
+
+    <section class="panel briefing-panel">
+      <div class="briefing-head">
+        <h2 id="briefing-title">尚未生成简报</h2>
+        <span id="briefing-updated" class="updated"></span>
+      </div>
+      <div id="refresh-report" class="report hidden"></div>
+      <div id="section-list" class="section-list">
+        <p class="empty-hint">请在左侧勾选指标卡和分析结论后点击“生成管理层简报”。</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="reorder.js"></script>
+</body>
+</html>
