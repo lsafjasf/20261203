@@ -1,0 +1,61 @@
+[
+  {
+    "id": "schema-v1",
+    "version": 1,
+    "fields": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "email",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "age",
+        "type": "integer",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "created_at",
+        "type": "string",
+        "required": true,
+        "description": ""
+      }
+    ],
+    "statusCodes": [
+      {
+        "code": 200,
+        "description": "查询成功"
+      },
+      {
+        "code": 404,
+        "description": "用户不存在"
+      }
+    ],
+    "errorCodes": [
+      {
+        "code": "E1001",
+        "message": "参数缺失",
+        "http": 400
+      },
+      {
+        "code": "E1404",
+        "message": "用户不存在",
+        "http": 404
+      }
+    ],
+    "createdAt": "2026-12-02T17:25:57.561963575Z"
+  }
+]

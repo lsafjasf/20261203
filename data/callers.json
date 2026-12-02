@@ -1,0 +1,12 @@
+[
+  {
+    "id": "caller-1",
+    "name": "订单服务",
+    "contact": "order-team@example.com"
+  },
+  {
+    "id": "caller-2",
+    "name": "运营后台",
+    "contact": "ops@example.com"
+  }
+]

@@ -1,0 +1,78 @@
+[
+  {
+    "id": "snap-1",
+    "routeId": "route-1",
+    "doc": {
+      "routeId": "route-1",
+      "method": "GET",
+      "path": "/api/users/{id}",
+      "schemaVersion": 1,
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "资源唯一标识，由服务端生成",
+          "source": "mock"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "显示名称，长度建议 1-64 字符",
+          "source": "mock"
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "required": false,
+          "description": "邮箱地址，需符合 RFC 5322 格式",
+          "source": "mock"
+        },
+        {
+          "name": "age",
+          "type": "integer",
+          "required": false,
+          "description": "年龄，非负整数",
+          "source": "mock"
+        },
+        {
+          "name": "created_at",
+          "type": "string",
+          "required": true,
+          "description": "创建时间，RFC 3339 格式",
+          "source": "mock"
+        }
+      ],
+      "statusCodes": [
+        {
+          "code": 200,
+          "description": "查询成功"
+        },
+        {
+          "code": 404,
+          "description": "用户不存在"
+        }
+      ],
+      "errorCodes": [
+        {
+          "code": "E1001",
+          "message": "参数缺失",
+          "http": 400
+        },
+        {
+          "code": "E1404",
+          "message": "用户不存在",
+          "http": 404
+        }
+      ],
+      "exampleIds": [
+        "ex-1",
+        "ex-2"
+      ],
+      "generatedAt": "2026-12-02T17:25:57Z"
+    },
+    "createdAt": "2026-12-02T17:25:57Z",
+    "reason": "初始版本快照"
+  }
+]
