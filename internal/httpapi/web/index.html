@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>评测集管理台</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>评测集管理台</h1>
+    <p class="subtitle">来源与去重键可追溯 · 训练污染拦截 · 快照版本链 · 本地隐私 mock</p>
+  </header>
+
+  <main>
+    <section class="card" id="coverage-card">
+      <h2>覆盖率</h2>
+      <div class="coverage-summary">
+        <div class="metric"><span id="coverage-percent" class="metric-value">-</span><label>标签覆盖率</label></div>
+        <div class="metric"><span id="covered-count" class="metric-value">-</span><label>已覆盖标签</label></div>
+        <div class="metric"><span id="active-count" class="metric-value">-</span><label>有效样本</label></div>
+      </div>
+      <div class="bar"><div id="coverage-bar"></div></div>
+      <table>
+        <thead><tr><th>需求标签</th><th>样本数</th><th>状态</th></tr></thead>
+        <tbody id="coverage-rows"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>导入新样本</h2>
+      <form id="import-form">
+        <div class="form-row">
+          <input type="text" id="source" placeholder="来源，例如 vendor-a" required>
+          <input type="text" id="version" placeholder="版本，例如 2026-12-03" required>
+        </div>
+        <textarea id="items" rows="6" placeholder='每行一条样本，行尾用 #标签 标注，例如：&#10;帮我识别合同金额 #实体抽取&#10;证明勾股定理 #数学推理'></textarea>
+        <div class="form-row">
+          <button type="submit" class="primary">检测并导入</button>
+          <button type="button" id="scan-btn">仅做隐私试扫</button>
+        </div>
+      </form>
+      <pre id="import-result" class="result hidden"></pre>
+    </section>
+
+    <section class="card">
+      <h2>新样本建议（本地 mock）</h2>
+      <button id="refresh-suggestions">刷新建议</button>
+      <ul id="suggestion-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>样本列表与撤回</h2>
+      <table>
+        <thead><tr><th>ID</th><th>内容</th><th>标签</th><th>来源/版本</th><th>去重键</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody id="sample-rows"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>评测快照版本链</h2>
+      <table>
+        <thead><tr><th>快照 ID</th><th>原因</th><th>锁定时间</th><th>样本数</th><th>覆盖率变化</th><th>父快照</th></tr></thead>
+        <tbody id="snapshot-rows"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>撤回记录</h2>
+      <table>
+        <thead><tr><th>记录 ID</th><th>样本</th><th>原因</th><th>受影响快照</th><th>派生快照</th></tr></thead>
+        <tbody id="withdrawal-rows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
