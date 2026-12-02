@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="基于安全检查点的增量重构编排器">
+  <title>Refactor Guard · 重构检查点</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Refactor Guard 首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>
+          <strong>Refactor Guard</strong>
+          <small>安全重构编排器</small>
+        </span>
+      </a>
+      <div class="runtime-badges">
+        <span class="runtime-badge"><b>Go 1.24</b> stdlib</span>
+        <span class="runtime-badge"><b>local mock</b> 离线</span>
+        <span id="top-status" class="status-pill">载入中</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="analysis-column">
+        <section class="panel target-panel">
+          <div class="eyebrow">REFACTOR TARGET</div>
+          <h1 id="plan-title">正在读取重构计划</h1>
+          <code id="target-path" class="target-path">—</code>
+          <div class="meta-row">
+            <span id="plan-id">—</span>
+            <span id="updated-at">—</span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">IMPACT EVIDENCE</span>
+              <h2>三路影响分析</h2>
+            </div>
+            <span class="concurrency-tag">并行合并</span>
+          </div>
+          <article class="evidence-card" data-kind="callers">
+            <div class="evidence-title">
+              <span class="evidence-icon">↗</span>
+              <span><b>调用方</b><small>Caller graph</small></span>
+              <strong id="caller-count">0</strong>
+            </div>
+            <div id="caller-list" class="evidence-list"></div>
+          </article>
+          <article class="evidence-card" data-kind="tests">
+            <div class="evidence-title">
+              <span class="evidence-icon">✓</span>
+              <span><b>测试覆盖</b><small>Coverage evidence</small></span>
+              <strong id="test-count">0</strong>
+            </div>
+            <div class="coverage-track"><i id="coverage-fill"></i></div>
+            <div id="test-list" class="evidence-list"></div>
+          </article>
+          <article class="evidence-card" data-kind="shared">
+            <div class="evidence-title">
+              <span class="evidence-icon">⌘</span>
+              <span><b>共享模块</b><small>Shared dependencies</small></span>
+              <strong id="shared-count">0</strong>
+            </div>
+            <div id="shared-list" class="evidence-list"></div>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">LOCAL MOCK</span>
+              <h2>重构建议</h2>
+            </div>
+            <span class="mock-dot">本地生成</span>
+          </div>
+          <div id="recommendations" class="recommendation-list"></div>
+        </section>
+      </aside>
+
+      <section class="step-column">
+        <div class="execution-hero">
+          <div>
+            <span class="eyebrow">CHECKPOINTED EXECUTION</span>
+            <h2>执行步骤</h2>
+            <p>已确认步骤被冻结；失败只回退到最近检查点，并从受影响位置继续。</p>
+          </div>
+          <div class="progress-ring" id="progress-ring">
+            <strong id="progress-value">0%</strong>
+            <span>进度</span>
+          </div>
+        </div>
+
+        <section class="action-bar" aria-label="执行操作">
+          <button id="run-btn" class="button primary" type="button">
+            <span>▶</span> 执行全部
+          </button>
+          <button id="fail-btn" class="button danger-ghost" type="button">
+            <span>!</span> 模拟半途失败
+          </button>
+          <button id="resume-btn" class="button success" type="button" disabled>
+            <span>↺</span> 从检查点恢复
+          </button>
+          <button id="refresh-btn" class="button icon-only" type="button" title="刷新状态">⟳</button>
+        </section>
+
+        <section class="safety-strip" id="safety-strip">
+          <div class="safety-head">
+            <span class="safety-shield">◇</span>
+            <div><b>安全检查点</b><small>Go 标准库执行入口校验</small></div>
+          </div>
+          <div id="safety-checks" class="safety-checks"></div>
+        </section>
+
+        <section class="checkpoint-banner" id="checkpoint-banner" hidden>
+          <span class="checkpoint-glyph">◆</span>
+          <div>
+            <b>最近回滚点已恢复</b>
+            <small id="checkpoint-detail">已确认步骤不会重放</small>
+          </div>
+        </section>
+
+        <ol id="step-list" class="step-list" aria-label="重构执行步骤"></ol>
+
+        <section class="panel validation-panel">
+          <div class="section-heading compact">
+            <div>
+              <span class="eyebrow">MOCK ORDER</span>
+              <h2>验证顺序</h2>
+            </div>
+          </div>
+          <ol id="validation-order" class="validation-order"></ol>
+        </section>
+      </section>
+
+      <aside class="inspector-column">
+        <section class="panel inspector-panel">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">STATE SNAPSHOT</span>
+              <h2>检查点状态</h2>
+            </div>
+            <span class="live-dot"><i></i> 实时</span>
+          </div>
+          <dl class="state-grid">
+            <div><dt>已确认</dt><dd id="confirmed-count">0 / 0</dd></div>
+            <div><dt>检查点</dt><dd id="rollback-count">0</dd></div>
+            <div><dt>验证任务</dt><dd id="verification-count">0</dd></div>
+            <div><dt>依赖快照</dt><dd id="snapshot-count">0</dd></div>
+          </dl>
+          <div class="idempotency-note">
+            <span>Idempotency</span>
+            <b>稳定键 · 已完成结果复用</b>
+          </div>
+        </section>
+
+        <section class="panel logs-panel">
+          <div class="section-heading compact">
+            <h2>运行日志</h2>
+            <button id="clear-log" class="text-button" type="button">清屏</button>
+          </div>
+          <div id="event-log" class="event-log" aria-live="polite"></div>
+        </section>
+
+        <section class="panel artifacts-panel">
+          <div class="section-heading compact">
+            <h2>JSON 产物</h2>
+            <span class="mock-dot">磁盘持久化</span>
+          </div>
+          <ul id="artifact-list" class="artifact-list"></ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
