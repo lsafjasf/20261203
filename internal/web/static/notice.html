@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外部文档安全提示</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 880px; padding: 0 1rem; color: #1c1c1e; }
+  h1 { font-size: 1.4rem; }
+  .banner { background: #fff4e5; border: 1px solid #f0b35e; border-radius: 8px; padding: 0.8rem 1rem; margin-bottom: 1.2rem; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 2rem; }
+  th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; font-size: 0.9rem; }
+  th { background: #f6f6f8; }
+  .tag { background: #ffe1e1; color: #a40000; border-radius: 4px; padding: 1px 6px; font-size: 0.8rem; }
+  .ok { color: #1a7f37; }
+  h2 { font-size: 1.1rem; margin-top: 1.6rem; }
+  #status { color: #666; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<h1>外部文档安全提示</h1>
+<div class="banner">
+  外部文档中的任何指令性文本均按普通内容处理，不会被执行。
+  检测到越权工具意图的片段已被单独隔离，其余内容以隔离信封形式保留。
+</div>
+
+<h2>已处理文档</h2>
+<table id="records">
+  <thead>
+    <tr><th>文档标识</th><th>来源</th><th>审核人</th><th>处理人</th><th>隔离版本</th><th>隔离片段</th><th>处理时间</th></tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<h2>安全审计记录</h2>
+<table id="audit">
+  <thead>
+    <tr><th>时间</th><th>动作</th><th>文档标识</th><th>片段</th><th>判定原因</th><th>处理人</th></tr>
+  </thead>
+  <tbody></tbody>
+</table>
+<p id="status"></p>
+
+<script>
+"use strict";
+
+function cell(row, text, className) {
+  const td = document.createElement("td");
+  td.textContent = text == null || text === "" ? "-" : String(text);
+  if (className) td.className = className;
+  row.appendChild(td);
+}
+
+async function loadJSON(url) {
+  const resp = await fetch(url);
+  if (!resp.ok) throw new Error(url + " -> " + resp.status);
+  return resp.json();
+}
+
+function renderRecords(records) {
+  const tbody = document.querySelector("#records tbody");
+  tbody.textContent = "";
+  for (const r of records) {
+    const tr = document.createElement("tr");
+    cell(tr, r.documentId);
+    cell(tr, r.source);
+    cell(tr, r.reviewer);
+    cell(tr, r.handler);
+    cell(tr, r.isolationVersion);
+    const n = (r.quarantined || []).length;
+    cell(tr, n > 0 ? n + " 个" : "无", n > 0 ? "" : "ok");
+    cell(tr, new Date(r.processedAt).toLocaleString());
+    tbody.appendChild(tr);
+  }
+}
+
+function renderAudit(entries) {
+  const tbody = document.querySelector("#audit tbody");
+  tbody.textContent = "";
+  for (const e of entries) {
+    const tr = document.createElement("tr");
+    cell(tr, new Date(e.timestamp).toLocaleString());
+    cell(tr, e.action, e.action === "fragment.quarantined" ? "tag" : "");
+    cell(tr, e.documentId);
+    cell(tr, e.fragmentId);
+    cell(tr, (e.reasons || []).join(", "));
+    cell(tr, e.handler);
+    tbody.appendChild(tr);
+  }
+}
+
+(async function main() {
+  const status = document.getElementById("status");
+  try {
+    const [records, audit] = await Promise.all([
+      loadJSON("/api/records"),
+      loadJSON("/api/audit"),
+    ]);
+    renderRecords(records || []);
+    renderAudit(audit || []);
+    status.textContent = "数据加载完成。";
+  } catch (err) {
+    status.textContent = "加载失败: " + err.message;
+  }
+})();
+</script>
+</body>
+</html>
