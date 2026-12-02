@@ -1,0 +1,140 @@
+{
+  "github.com/acme/agpl-queue": {
+    "id": "snap-github_com_acme_agpl-queue-v1.4.0",
+    "depName": "github.com/acme/agpl-queue",
+    "depVersion": "v1.4.0",
+    "license": {
+      "spdx": "AGPL-3.0",
+      "name": "GNU Affero GPL v3.0",
+      "version": "3.0"
+    },
+    "licenseTextSha256": "e963bbf614b6b3a05cb7a1aeddc38d434dd2579a56b35322e885865f2aed8e5f",
+    "source": "import:seed",
+    "capturedAt": "2026-12-02T17:45:10Z"
+  },
+  "github.com/acme/authx": {
+    "id": "snap-github_com_acme_authx-v0.9.4",
+    "depName": "github.com/acme/authx",
+    "depVersion": "v0.9.4",
+    "license": null,
+    "source": "import:seed",
+    "capturedAt": "2026-12-02T17:45:10Z"
+  },
+  "github.com/acme/cli-framework": {
+    "id": "snap-github_com_acme_cli-framework-v2.3.0",
+    "depName": "github.com/acme/cli-framework",
+    "depVersion": "v2.3.0",
+    "license": {
+      "spdx": "MIT",
+      "name": "MIT License",
+      "version": "1.0"
+    },
+    "licenseTextSha256": "d3a3046172c52a994caded9c7066166a5e42acee3a0fec8062207d928801b0aa",
+    "source": "import:seed",
+    "capturedAt": "2026-12-02T17:45:10Z"
+  },
+  "github.com/acme/config-yaml": {
+    "id": "snap-github_com_acme_config-yaml-v1.6.0",
+    "depName": "github.com/acme/config-yaml",
+    "depVersion": "v1.6.0",
+    "license": {
+      "spdx": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "version": "2.0"
+    },
+    "licenseTextSha256": "309519e40b82e8728d0dbbb1ea67205a7277bb874011e3752fbdff106a38aee8",
+    "source": "import:seed",
+    "capturedAt": "2026-12-02T17:45:10Z"
+  },
+  "github.com/acme/decimal": {
+    "id": "snap-github_com_acme_decimal-v2.1.0",
+    "depName": "github.com/acme/decimal",
+    "depVersion": "v2.1.0",
+    "license": {
+      "spdx": "BSD-3-Clause",
+      "name": "BSD 3-Clause License",
+      "version": "3"
+    },
+    "licenseTextSha256": "eec11722e81686220f9c5659eba8bad39b50da1a785e63e0c8b7e43ed0fa3a50",
+    "source": "import:seed",
+    "capturedAt": "2026-12-02T17:45:10Z"
+  },
+  "github.com/acme/gpl-widget": {
+    "id": "snap-github_com_acme_gpl-widget-v1.2.0",
+    "depName": "github.com/acme/gpl-widget",
+    "depVersion": "v1.2.0",
+    "license": {
+      "spdx": "GPL-3.0",
+      "name": "GNU General Public License v3.0",
+      "version": "3.0"
+    },
+    "licenseTextSha256": "0f416b2e46bc52d859aa5abdb0feb7afe9ad2fdfc1764a2eab5c863bcf65f613",
+    "source": "import:seed",
+    "capturedAt": "2026-12-02T17:45:10Z"
+  },
+  "github.com/acme/httpkit": {
+    "id": "snap-github_com_acme_httpkit-v1.8.2",
+    "depName": "github.com/acme/httpkit",
+    "depVersion": "v1.8.2",
+    "license": {
+      "spdx": "MIT",
+      "name": "MIT License",
+      "version": "1.0"
+    },
+    "licenseTextSha256": "d3a3046172c52a994caded9c7066166a5e42acee3a0fec8062207d928801b0aa",
+    "source": "import:seed",
+    "capturedAt": "2026-12-02T17:45:10Z"
+  },
+  "github.com/acme/jsoncodec": {
+    "id": "snap-github_com_acme_jsoncodec-v1.1.0",
+    "depName": "github.com/acme/jsoncodec",
+    "depVersion": "v1.1.0",
+    "license": {
+      "spdx": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "version": "2.0"
+    },
+    "licenseTextSha256": "309519e40b82e8728d0dbbb1ea67205a7277bb874011e3752fbdff106a38aee8",
+    "source": "import:seed",
+    "capturedAt": "2026-12-02T17:45:10Z"
+  },
+  "github.com/acme/legacy-crypto": {
+    "id": "snap-github_com_acme_legacy-crypto-v0.3.1",
+    "depName": "github.com/acme/legacy-crypto",
+    "depVersion": "v0.3.1",
+    "license": {
+      "spdx": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "version": "2.0"
+    },
+    "licenseTextSha256": "309519e40b82e8728d0dbbb1ea67205a7277bb874011e3752fbdff106a38aee8",
+    "source": "import:seed",
+    "capturedAt": "2026-12-02T17:45:10Z"
+  },
+  "github.com/acme/telemetry": {
+    "id": "snap-github_com_acme_telemetry-v0.5.0",
+    "depName": "github.com/acme/telemetry",
+    "depVersion": "v0.5.0",
+    "license": {
+      "spdx": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "version": "2.0"
+    },
+    "licenseTextSha256": "309519e40b82e8728d0dbbb1ea67205a7277bb874011e3752fbdff106a38aee8",
+    "source": "import:seed",
+    "capturedAt": "2026-12-02T17:45:10Z"
+  },
+  "github.com/acme/zipwrap": {
+    "id": "snap-github_com_acme_zipwrap-v0.7.1",
+    "depName": "github.com/acme/zipwrap",
+    "depVersion": "v0.7.1",
+    "license": {
+      "spdx": "MIT",
+      "name": "MIT License",
+      "version": "1.0"
+    },
+    "licenseTextSha256": "d3a3046172c52a994caded9c7066166a5e42acee3a0fec8062207d928801b0aa",
+    "source": "import:seed",
+    "capturedAt": "2026-12-02T17:45:10Z"
+  }
+}

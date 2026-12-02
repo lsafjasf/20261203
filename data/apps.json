@@ -1,0 +1,59 @@
+{
+  "app-billing": {
+    "id": "app-billing",
+    "name": "计费核心服务",
+    "owner": "林晓",
+    "language": "go",
+    "distribution": "commercial",
+    "directDeps": [
+      "github.com/acme/httpkit",
+      "github.com/acme/decimal",
+      "github.com/acme/authx"
+    ],
+    "createdAt": "2026-12-02T17:45:10Z",
+    "updatedAt": "2026-12-02T17:45:10Z",
+    "computedAt": "2026-12-02T17:45:10Z"
+  },
+  "app-cli": {
+    "id": "app-cli",
+    "name": "运维 CLI 工具",
+    "owner": "陈默",
+    "language": "go",
+    "distribution": "opensource",
+    "directDeps": [
+      "github.com/acme/cli-framework"
+    ],
+    "createdAt": "2026-12-02T17:45:10Z",
+    "updatedAt": "2026-12-02T17:45:10Z",
+    "computedAt": "2026-12-02T17:45:10Z"
+  },
+  "app-pipeline": {
+    "id": "app-pipeline",
+    "name": "数据同步管道",
+    "owner": "周航",
+    "language": "go",
+    "distribution": "internal",
+    "directDeps": [
+      "github.com/acme/jsoncodec",
+      "github.com/acme/agpl-queue",
+      "github.com/acme/legacy-crypto"
+    ],
+    "createdAt": "2026-12-02T17:45:10Z",
+    "updatedAt": "2026-12-02T17:45:10Z",
+    "computedAt": "2026-12-02T17:45:10Z"
+  },
+  "app-portal": {
+    "id": "app-portal",
+    "name": "门户接入 BFF",
+    "owner": "赵琦",
+    "language": "go",
+    "distribution": "internal",
+    "directDeps": [
+      "github.com/acme/httpkit",
+      "github.com/acme/telemetry"
+    ],
+    "createdAt": "2026-12-02T17:45:10Z",
+    "updatedAt": "2026-12-02T17:45:10Z",
+    "computedAt": "2026-12-02T17:45:10Z"
+  }
+}

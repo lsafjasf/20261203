@@ -1,0 +1,242 @@
+{
+  "manifestVersion": "1",
+  "source": "seed-demo",
+  "importedAt": "2026-12-03T01:00:00Z",
+  "apps": [
+    {
+      "id": "app-billing",
+      "name": "计费核心服务",
+      "owner": "林晓",
+      "language": "go",
+      "distribution": "commercial",
+      "direct": [
+        {
+          "name": "github.com/acme/httpkit",
+          "version": "v1.8.2",
+          "license": { "spdx": "MIT", "name": "MIT License", "version": "1.0" },
+          "usage": "HTTP 路由、中间件与统一响应封装"
+        },
+        {
+          "name": "github.com/acme/decimal",
+          "version": "v2.1.0",
+          "license": { "spdx": "BSD-3-Clause", "name": "BSD 3-Clause License", "version": "3" },
+          "usage": "金额与汇率的高精度十进制计算"
+        },
+        {
+          "name": "github.com/acme/authx",
+          "version": "v0.9.4",
+          "license": null,
+          "usage": "认证、令牌签发与校验"
+        }
+      ]
+    },
+    {
+      "id": "app-portal",
+      "name": "门户接入 BFF",
+      "owner": "赵琦",
+      "language": "go",
+      "distribution": "internal",
+      "direct": [
+        {
+          "name": "github.com/acme/httpkit",
+          "version": "v1.8.2",
+          "license": { "spdx": "MIT", "name": "MIT License", "version": "1.0" },
+          "usage": "门户 BFF 的 HTTP 框架"
+        },
+        {
+          "name": "github.com/acme/telemetry",
+          "version": "v0.5.0",
+          "license": { "spdx": "Apache-2.0", "name": "Apache License 2.0", "version": "2.0" },
+          "usage": "指标与链路追踪上报"
+        }
+      ]
+    },
+    {
+      "id": "app-pipeline",
+      "name": "数据同步管道",
+      "owner": "周航",
+      "language": "go",
+      "distribution": "internal",
+      "direct": [
+        {
+          "name": "github.com/acme/jsoncodec",
+          "version": "v1.1.0",
+          "license": { "spdx": "Apache-2.0", "name": "Apache License 2.0", "version": "2.0" },
+          "usage": "海量同步报文的 JSON 编解码"
+        },
+        {
+          "name": "github.com/acme/agpl-queue",
+          "version": "v1.4.0",
+          "license": { "spdx": "AGPL-3.0", "name": "GNU AGPL v3.0", "version": "3.0" },
+          "usage": "分布式任务队列与 worker 调度"
+        },
+        {
+          "name": "github.com/acme/legacy-crypto",
+          "version": "v0.3.1",
+          "license": { "spdx": "Apache-2.0", "name": "Apache License 2.0", "version": "2.0" },
+          "usage": "存量数据加解密适配"
+        }
+      ]
+    },
+    {
+      "id": "app-cli",
+      "name": "运维 CLI 工具",
+      "owner": "陈默",
+      "language": "go",
+      "distribution": "opensource",
+      "direct": [
+        {
+          "name": "github.com/acme/cli-framework",
+          "version": "v2.3.0",
+          "license": { "spdx": "MIT", "name": "MIT License", "version": "1.0" },
+          "usage": "命令树、参数解析与补全"
+        }
+      ]
+    }
+  ],
+  "libraries": [
+    {
+      "name": "github.com/acme/httpkit",
+      "version": "v1.8.2",
+      "license": { "spdx": "MIT", "name": "MIT License", "version": "1.0" },
+      "homepage": "https://example.com/acme/httpkit",
+      "requires": [
+        { "name": "github.com/acme/jsoncodec", "version": "v1.1.0" },
+        { "name": "github.com/acme/gpl-widget", "version": "v1.2.0" },
+        { "name": "github.com/acme/zipwrap", "version": "v0.7.1" }
+      ]
+    },
+    {
+      "name": "github.com/acme/jsoncodec",
+      "version": "v1.1.0",
+      "license": { "spdx": "Apache-2.0", "name": "Apache License 2.0", "version": "2.0" },
+      "homepage": "https://example.com/acme/jsoncodec",
+      "requires": [
+        { "name": "github.com/acme/zipwrap", "version": "v0.7.1" }
+      ]
+    },
+    {
+      "name": "github.com/acme/gpl-widget",
+      "version": "v1.2.0",
+      "license": { "spdx": "GPL-3.0", "name": "GNU General Public License v3.0", "version": "3.0" },
+      "homepage": "https://example.com/acme/gpl-widget",
+      "requires": []
+    },
+    {
+      "name": "github.com/acme/zipwrap",
+      "version": "v0.7.1",
+      "license": { "spdx": "MIT", "name": "MIT License", "version": "1.0" },
+      "homepage": "https://example.com/acme/zipwrap",
+      "requires": []
+    },
+    {
+      "name": "github.com/acme/decimal",
+      "version": "v2.1.0",
+      "license": { "spdx": "BSD-3-Clause", "name": "BSD 3-Clause License", "version": "3" },
+      "homepage": "https://example.com/acme/decimal",
+      "requires": []
+    },
+    {
+      "name": "github.com/acme/authx",
+      "version": "v0.9.4",
+      "license": null,
+      "homepage": "https://example.com/acme/authx",
+      "requires": []
+    },
+    {
+      "name": "github.com/acme/agpl-queue",
+      "version": "v1.4.0",
+      "license": { "spdx": "AGPL-3.0", "name": "GNU Affero GPL v3.0", "version": "3.0" },
+      "homepage": "https://example.com/acme/agpl-queue",
+      "requires": [
+        { "name": "github.com/acme/zipwrap", "version": "v0.7.1" }
+      ]
+    },
+    {
+      "name": "github.com/acme/legacy-crypto",
+      "version": "v0.3.1",
+      "license": { "spdx": "Apache-2.0", "name": "Apache License 2.0", "version": "2.0" },
+      "homepage": "https://example.com/acme/legacy-crypto",
+      "requires": []
+    },
+    {
+      "name": "github.com/acme/cli-framework",
+      "version": "v2.3.0",
+      "license": { "spdx": "MIT", "name": "MIT License", "version": "1.0" },
+      "homepage": "https://example.com/acme/cli-framework",
+      "requires": [
+        { "name": "github.com/acme/config-yaml", "version": "v1.6.0" }
+      ]
+    },
+    {
+      "name": "github.com/acme/config-yaml",
+      "version": "v1.6.0",
+      "license": { "spdx": "Apache-2.0", "name": "Apache License 2.0", "version": "2.0" },
+      "homepage": "https://example.com/acme/config-yaml",
+      "requires": [
+        { "name": "github.com/acme/zipwrap", "version": "v0.7.1" }
+      ]
+    },
+    {
+      "name": "github.com/acme/telemetry",
+      "version": "v0.5.0",
+      "license": { "spdx": "Apache-2.0", "name": "Apache License 2.0", "version": "2.0" },
+      "homepage": "https://example.com/acme/telemetry",
+      "requires": []
+    }
+  ],
+  "manualNotes": [
+    {
+      "appId": "app-billing",
+      "depName": "github.com/acme/authx",
+      "updatedBy": "林晓",
+      "text": "人工说明：authx 许可证仍在上游确认中，发布包暂不包含该依赖；已联系维护者，计划 2026-01 前跟进。此说明为人工维护，批量导入/同步不得覆盖。"
+    },
+    {
+      "appId": "app-cli",
+      "depName": "github.com/acme/cli-framework",
+      "updatedBy": "陈默",
+      "text": "人工说明：CLI 命令树与参数解析全部基于 cli-framework v2；升级 v3 需重写命令注册与补全逻辑，升级前先跑端到端命令快照测试。"
+    }
+  ],
+  "risks": [
+    {
+      "id": "risk-cve-2025-10086",
+      "depName": "github.com/acme/jsoncodec",
+      "severity": "high",
+      "type": "cve",
+      "title": "CVE-2025-10086：嵌套 JSON 解析拒绝服务",
+      "description": "jsoncodec v1.1.0 及之前版本未限制嵌套深度，构造的深层嵌套 JSON 可导致 CPU 耗尽与栈溢出。",
+      "affectedUpTo": "v1.1.0",
+      "fixedIn": "v1.2.0",
+      "status": "open",
+      "source": "local-mock",
+      "discoveredAt": "2025-11-20T09:30:00Z"
+    },
+    {
+      "id": "risk-lic-2025-052",
+      "depName": "github.com/acme/gpl-widget",
+      "severity": "medium",
+      "type": "license",
+      "title": "GPL-3.0 合规评估项未关闭",
+      "description": "法务尚未确认 gpl-widget 在计费服务商业分发中的使用方式，需在替换或取得豁免前持续跟踪。",
+      "status": "open",
+      "source": "local-mock",
+      "discoveredAt": "2025-12-01T03:00:00Z"
+    },
+    {
+      "id": "risk-cve-2024-31208",
+      "depName": "github.com/acme/legacy-crypto",
+      "severity": "medium",
+      "type": "cve",
+      "title": "CVE-2024-31208：旧密码套件弱协商",
+      "description": "legacy-crypto v0.3.1 之前默认允许 TLS 1.1 与 CBC 套件；v0.3.1 已修复并完成轮换。",
+      "affectedUpTo": "v0.3.0",
+      "fixedIn": "v0.3.1",
+      "status": "resolved",
+      "source": "local-mock",
+      "discoveredAt": "2024-07-12T08:00:00Z",
+      "resolvedAt": "2024-08-01T08:00:00Z"
+    }
+  ]
+}

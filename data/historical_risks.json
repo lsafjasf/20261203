@@ -1,0 +1,40 @@
+[
+  {
+    "id": "risk-cve-2025-10086",
+    "depName": "github.com/acme/jsoncodec",
+    "severity": "high",
+    "type": "cve",
+    "title": "CVE-2025-10086：嵌套 JSON 解析拒绝服务",
+    "description": "jsoncodec v1.1.0 及之前版本未限制嵌套深度，构造的深层嵌套 JSON 可导致 CPU 耗尽与栈溢出。",
+    "affectedUpTo": "v1.1.0",
+    "fixedIn": "v1.2.0",
+    "status": "open",
+    "source": "local-mock",
+    "discoveredAt": "2025-11-20T09:30:00Z"
+  },
+  {
+    "id": "risk-lic-2025-052",
+    "depName": "github.com/acme/gpl-widget",
+    "severity": "medium",
+    "type": "license",
+    "title": "GPL-3.0 合规评估项未关闭",
+    "description": "法务尚未确认 gpl-widget 在计费服务商业分发中的使用方式，需在替换或取得豁免前持续跟踪。",
+    "status": "open",
+    "source": "local-mock",
+    "discoveredAt": "2025-12-01T03:00:00Z"
+  },
+  {
+    "id": "risk-cve-2024-31208",
+    "depName": "github.com/acme/legacy-crypto",
+    "severity": "medium",
+    "type": "cve",
+    "title": "CVE-2024-31208：旧密码套件弱协商",
+    "description": "legacy-crypto v0.3.1 之前默认允许 TLS 1.1 与 CBC 套件；v0.3.1 已修复并完成轮换。",
+    "affectedUpTo": "v0.3.0",
+    "fixedIn": "v0.3.1",
+    "status": "resolved",
+    "source": "local-mock",
+    "discoveredAt": "2024-07-12T08:00:00Z",
+    "resolvedAt": "2024-08-01T08:00:00Z"
+  }
+]

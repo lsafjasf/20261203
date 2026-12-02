@@ -1,0 +1,83 @@
+{
+  "app-billing/github.com/acme/authx": {
+    "key": "app-billing/github.com/acme/authx",
+    "appId": "app-billing",
+    "depName": "github.com/acme/authx",
+    "text": "人工说明：authx 许可证仍在上游确认中，发布包暂不包含该依赖；已联系维护者，计划 2026-01 前跟进。此说明为人工维护，批量导入/同步不得覆盖。",
+    "source": "manual",
+    "updatedBy": "林晓",
+    "updatedAt": "2026-12-02T17:45:10Z"
+  },
+  "app-billing/github.com/acme/decimal": {
+    "key": "app-billing/github.com/acme/decimal",
+    "appId": "app-billing",
+    "depName": "github.com/acme/decimal",
+    "text": "金额与汇率的高精度十进制计算",
+    "source": "import",
+    "updatedBy": "manifest",
+    "updatedAt": "2026-12-02T17:45:10Z"
+  },
+  "app-billing/github.com/acme/httpkit": {
+    "key": "app-billing/github.com/acme/httpkit",
+    "appId": "app-billing",
+    "depName": "github.com/acme/httpkit",
+    "text": "HTTP 路由、中间件与统一响应封装",
+    "source": "import",
+    "updatedBy": "manifest",
+    "updatedAt": "2026-12-02T17:45:10Z"
+  },
+  "app-cli/github.com/acme/cli-framework": {
+    "key": "app-cli/github.com/acme/cli-framework",
+    "appId": "app-cli",
+    "depName": "github.com/acme/cli-framework",
+    "text": "人工说明：CLI 命令树与参数解析全部基于 cli-framework v2；升级 v3 需重写命令注册与补全逻辑，升级前先跑端到端命令快照测试。",
+    "source": "manual",
+    "updatedBy": "陈默",
+    "updatedAt": "2026-12-02T17:45:10Z"
+  },
+  "app-pipeline/github.com/acme/agpl-queue": {
+    "key": "app-pipeline/github.com/acme/agpl-queue",
+    "appId": "app-pipeline",
+    "depName": "github.com/acme/agpl-queue",
+    "text": "分布式任务队列与 worker 调度",
+    "source": "import",
+    "updatedBy": "manifest",
+    "updatedAt": "2026-12-02T17:45:10Z"
+  },
+  "app-pipeline/github.com/acme/jsoncodec": {
+    "key": "app-pipeline/github.com/acme/jsoncodec",
+    "appId": "app-pipeline",
+    "depName": "github.com/acme/jsoncodec",
+    "text": "海量同步报文的 JSON 编解码",
+    "source": "import",
+    "updatedBy": "manifest",
+    "updatedAt": "2026-12-02T17:45:10Z"
+  },
+  "app-pipeline/github.com/acme/legacy-crypto": {
+    "key": "app-pipeline/github.com/acme/legacy-crypto",
+    "appId": "app-pipeline",
+    "depName": "github.com/acme/legacy-crypto",
+    "text": "存量数据加解密适配",
+    "source": "import",
+    "updatedBy": "manifest",
+    "updatedAt": "2026-12-02T17:45:10Z"
+  },
+  "app-portal/github.com/acme/httpkit": {
+    "key": "app-portal/github.com/acme/httpkit",
+    "appId": "app-portal",
+    "depName": "github.com/acme/httpkit",
+    "text": "门户 BFF 的 HTTP 框架",
+    "source": "import",
+    "updatedBy": "manifest",
+    "updatedAt": "2026-12-02T17:45:10Z"
+  },
+  "app-portal/github.com/acme/telemetry": {
+    "key": "app-portal/github.com/acme/telemetry",
+    "appId": "app-portal",
+    "depName": "github.com/acme/telemetry",
+    "text": "指标与链路追踪上报",
+    "source": "import",
+    "updatedBy": "manifest",
+    "updatedAt": "2026-12-02T17:45:10Z"
+  }
+}

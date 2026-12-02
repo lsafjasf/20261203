@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>依赖清单与许可证治理台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📦</span>
+      <div>
+        <h1>依赖清单与许可证治理台</h1>
+        <p class="subtitle">直接 / 传递依赖 · 许可证版本 · 应用映射 · 增量重算 · 本地 Mock 合规建议</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="healthBadge" class="badge badge-unknown">连接中…</span>
+      <button class="btn btn-primary" id="btnImport">导入清单</button>
+      <button class="btn" id="btnRefresh">刷新</button>
+    </div>
+  </header>
+
+  <section class="stats" id="statsBar" aria-label="全局统计"></section>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="manifest">依赖清单</button>
+    <button class="tab" data-tab="apps">应用映射</button>
+    <button class="tab" data-tab="snapshots">许可证快照</button>
+    <button class="tab" data-tab="risks">历史风险</button>
+    <button class="tab" data-tab="mock">本地 Mock</button>
+    <button class="tab" data-tab="events">事件记录</button>
+  </nav>
+
+  <main>
+    <section class="panel active" id="panel-manifest">
+      <div class="filterbar">
+        <label>应用
+          <select id="filterApp"><option value="">全部应用</option></select>
+        </label>
+        <label>关系
+          <select id="filterRelation">
+            <option value="">全部关系</option>
+            <option value="direct">直接依赖</option>
+            <option value="transitive">传递依赖</option>
+          </select>
+        </label>
+        <label>状态
+          <select id="filterStatus">
+            <option value="">全部状态</option>
+            <option value="pass">通过</option>
+            <option value="unknown">未知（缺许可证）</option>
+            <option value="risk">风险/异常</option>
+          </select>
+        </label>
+        <label class="search">搜索
+          <input type="search" id="filterQuery" placeholder="依赖名 / 应用 / 用途说明" />
+        </label>
+        <span class="result-count" id="manifestCount"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="manifest-table">
+          <thead>
+            <tr>
+              <th>应用</th>
+              <th>依赖 / 版本</th>
+              <th>关系</th>
+              <th>许可证 / 版本</th>
+              <th>合规状态</th>
+              <th class="col-note">用途说明（人工维护）</th>
+              <th>历史风险</th>
+              <th>异常与建议</th>
+              <th>升级</th>
+            </tr>
+          </thead>
+          <tbody id="manifestBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-apps">
+      <div class="card-grid" id="appsGrid"></div>
+    </section>
+
+    <section class="panel" id="panel-snapshots">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>依赖</th><th>依赖版本</th><th>许可证</th><th>许可证版本</th><th>快照来源</th><th>捕获时间</th><th>文本哈希</th></tr></thead>
+          <tbody id="snapshotsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-risks">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>风险 ID</th><th>依赖</th><th>级别</th><th>类型</th><th>标题</th><th>修复版本</th><th>状态</th><th>发现时间</th></tr></thead>
+          <tbody id="risksBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-mock">
+      <div class="mock-grid">
+        <div class="card">
+          <h2>许可证异常规则（本地 Mock）</h2>
+          <div id="mockAnomalies"></div>
+        </div>
+        <div class="card">
+          <h2>兼容建议查询</h2>
+          <div class="mock-query">
+            <select id="sugApp"></select>
+            <select id="sugDep"></select>
+            <button class="btn btn-primary" id="btnSugQuery">查询建议</button>
+          </div>
+          <div id="mockSuggestions"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-events">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>时间</th><th>类型</th><th>摘要</th><th>受影响应用（重算范围）</th><th>未影响应用</th><th>人工说明保护</th></tr></thead>
+          <tbody id="eventsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- 导入清单弹窗 -->
+  <div class="modal-mask" id="importModal" hidden>
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <h2>导入依赖清单</h2>
+        <button class="icon-btn" data-close="importModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="hint">支持本服务清单 JSON 格式（apps / libraries / manualNotes / risks）。导入后由 Go 标准库服务建立应用映射；人工用途说明不会被批量覆盖。</p>
+        <div class="import-actions">
+          <label class="btn">选择 JSON 文件
+            <input type="file" id="importFile" accept=".json,application/json" hidden />
+          </label>
+          <button class="btn" id="btnLoadSeed">载入内置示例清单</button>
+          <span id="fileName" class="hint"></span>
+        </div>
+        <textarea id="importText" rows="14" placeholder='粘贴清单 JSON，或选择文件…'></textarea>
+        <div id="importResult" class="import-result" hidden></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" data-close="importModal">取消</button>
+        <button class="btn btn-primary" id="btnDoImport">执行导入并建立映射</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 详情弹窗：异常 / 建议 / 风险 -->
+  <div class="modal-mask" id="detailModal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="detailTitle">详情</h2>
+        <button class="icon-btn" data-close="detailModal">✕</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+      <div class="modal-foot">
+        <button class="btn btn-primary" data-close="detailModal">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 升级弹窗 -->
+  <div class="modal-mask" id="upgradeModal" hidden>
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <h2 id="upgradeTitle">升级依赖</h2>
+        <button class="icon-btn" data-close="upgradeModal">✕</button>
+      </div>
+      <div class="modal-body" id="upgradeBody"></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="upgradeModal">取消</button>
+        <button class="btn btn-primary" id="btnConfirmUpgrade">确认升级并重算受影响应用</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+  <script src="app.js"></script>
+</body>
+</html>

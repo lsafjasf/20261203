@@ -1,0 +1,28 @@
+[
+  {
+    "id": "evt-20261202T174510-d211e03b36cb",
+    "kind": "import",
+    "at": "2026-12-02T17:45:10Z",
+    "source": "import:seed",
+    "affectedAppIds": [
+      "app-billing",
+      "app-cli",
+      "app-pipeline",
+      "app-portal"
+    ],
+    "recomputedAppIds": [
+      "app-cli",
+      "app-billing",
+      "app-portal",
+      "app-pipeline"
+    ],
+    "untouchedAppIds": [],
+    "afterStatus": {
+      "app-billing": "risk",
+      "app-cli": "pass",
+      "app-pipeline": "risk",
+      "app-portal": "risk"
+    },
+    "summary": "导入清单：4 个应用、11 个依赖、18 条映射（直接 9 / 传递 9）"
+  }
+]

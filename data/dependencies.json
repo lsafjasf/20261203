@@ -1,0 +1,130 @@
+{
+  "github.com/acme/agpl-queue": {
+    "name": "github.com/acme/agpl-queue",
+    "version": "v1.4.0",
+    "kindHint": "",
+    "license": {
+      "spdx": "AGPL-3.0",
+      "name": "GNU Affero GPL v3.0",
+      "version": "3.0"
+    },
+    "homepage": "",
+    "updatedAt": "2026-12-02T17:45:10Z"
+  },
+  "github.com/acme/authx": {
+    "name": "github.com/acme/authx",
+    "version": "v0.9.4",
+    "kindHint": "",
+    "license": null,
+    "homepage": "",
+    "updatedAt": "2026-12-02T17:45:10Z"
+  },
+  "github.com/acme/cli-framework": {
+    "name": "github.com/acme/cli-framework",
+    "version": "v2.3.0",
+    "kindHint": "",
+    "license": {
+      "spdx": "MIT",
+      "name": "MIT License",
+      "version": "1.0"
+    },
+    "homepage": "",
+    "updatedAt": "2026-12-02T17:45:10Z"
+  },
+  "github.com/acme/config-yaml": {
+    "name": "github.com/acme/config-yaml",
+    "version": "v1.6.0",
+    "kindHint": "",
+    "license": {
+      "spdx": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "version": "2.0"
+    },
+    "homepage": "",
+    "updatedAt": "2026-12-02T17:45:10Z"
+  },
+  "github.com/acme/decimal": {
+    "name": "github.com/acme/decimal",
+    "version": "v2.1.0",
+    "kindHint": "",
+    "license": {
+      "spdx": "BSD-3-Clause",
+      "name": "BSD 3-Clause License",
+      "version": "3"
+    },
+    "homepage": "",
+    "updatedAt": "2026-12-02T17:45:10Z"
+  },
+  "github.com/acme/gpl-widget": {
+    "name": "github.com/acme/gpl-widget",
+    "version": "v1.2.0",
+    "kindHint": "",
+    "license": {
+      "spdx": "GPL-3.0",
+      "name": "GNU General Public License v3.0",
+      "version": "3.0"
+    },
+    "homepage": "",
+    "updatedAt": "2026-12-02T17:45:10Z"
+  },
+  "github.com/acme/httpkit": {
+    "name": "github.com/acme/httpkit",
+    "version": "v1.8.2",
+    "kindHint": "",
+    "license": {
+      "spdx": "MIT",
+      "name": "MIT License",
+      "version": "1.0"
+    },
+    "homepage": "",
+    "updatedAt": "2026-12-02T17:45:10Z"
+  },
+  "github.com/acme/jsoncodec": {
+    "name": "github.com/acme/jsoncodec",
+    "version": "v1.1.0",
+    "kindHint": "",
+    "license": {
+      "spdx": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "version": "2.0"
+    },
+    "homepage": "",
+    "updatedAt": "2026-12-02T17:45:10Z"
+  },
+  "github.com/acme/legacy-crypto": {
+    "name": "github.com/acme/legacy-crypto",
+    "version": "v0.3.1",
+    "kindHint": "",
+    "license": {
+      "spdx": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "version": "2.0"
+    },
+    "homepage": "",
+    "updatedAt": "2026-12-02T17:45:10Z"
+  },
+  "github.com/acme/telemetry": {
+    "name": "github.com/acme/telemetry",
+    "version": "v0.5.0",
+    "kindHint": "",
+    "license": {
+      "spdx": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "version": "2.0"
+    },
+    "homepage": "",
+    "updatedAt": "2026-12-02T17:45:10Z"
+  },
+  "github.com/acme/zipwrap": {
+    "name": "github.com/acme/zipwrap",
+    "version": "v0.7.1",
+    "kindHint": "",
+    "license": {
+      "spdx": "MIT",
+      "name": "MIT License",
+      "version": "1.0"
+    },
+    "homepage": "",
+    "updatedAt": "2026-12-02T17:45:10Z"
+  }
+}

@@ -1,0 +1,192 @@
+[
+  {
+    "appId": "app-billing",
+    "depName": "github.com/acme/httpkit",
+    "relation": "direct",
+    "path": [
+      "github.com/acme/httpkit"
+    ],
+    "depth": 0,
+    "computedAt": "2026-12-02T17:45:10Z"
+  },
+  {
+    "appId": "app-billing",
+    "depName": "github.com/acme/decimal",
+    "relation": "direct",
+    "path": [
+      "github.com/acme/decimal"
+    ],
+    "depth": 0,
+    "computedAt": "2026-12-02T17:45:10Z"
+  },
+  {
+    "appId": "app-billing",
+    "depName": "github.com/acme/authx",
+    "relation": "direct",
+    "path": [
+      "github.com/acme/authx"
+    ],
+    "depth": 0,
+    "computedAt": "2026-12-02T17:45:10Z"
+  },
+  {
+    "appId": "app-billing",
+    "depName": "github.com/acme/jsoncodec",
+    "relation": "transitive",
+    "path": [
+      "github.com/acme/httpkit",
+      "github.com/acme/jsoncodec"
+    ],
+    "depth": 1,
+    "computedAt": "2026-12-02T17:45:10Z"
+  },
+  {
+    "appId": "app-billing",
+    "depName": "github.com/acme/gpl-widget",
+    "relation": "transitive",
+    "path": [
+      "github.com/acme/httpkit",
+      "github.com/acme/gpl-widget"
+    ],
+    "depth": 1,
+    "computedAt": "2026-12-02T17:45:10Z"
+  },
+  {
+    "appId": "app-billing",
+    "depName": "github.com/acme/zipwrap",
+    "relation": "transitive",
+    "path": [
+      "github.com/acme/httpkit",
+      "github.com/acme/zipwrap"
+    ],
+    "depth": 1,
+    "computedAt": "2026-12-02T17:45:10Z"
+  },
+  {
+    "appId": "app-portal",
+    "depName": "github.com/acme/httpkit",
+    "relation": "direct",
+    "path": [
+      "github.com/acme/httpkit"
+    ],
+    "depth": 0,
+    "computedAt": "2026-12-02T17:45:10Z"
+  },
+  {
+    "appId": "app-portal",
+    "depName": "github.com/acme/telemetry",
+    "relation": "direct",
+    "path": [
+      "github.com/acme/telemetry"
+    ],
+    "depth": 0,
+    "computedAt": "2026-12-02T17:45:10Z"
+  },
+  {
+    "appId": "app-portal",
+    "depName": "github.com/acme/jsoncodec",
+    "relation": "transitive",
+    "path": [
+      "github.com/acme/httpkit",
+      "github.com/acme/jsoncodec"
+    ],
+    "depth": 1,
+    "computedAt": "2026-12-02T17:45:10Z"
+  },
+  {
+    "appId": "app-portal",
+    "depName": "github.com/acme/gpl-widget",
+    "relation": "transitive",
+    "path": [
+      "github.com/acme/httpkit",
+      "github.com/acme/gpl-widget"
+    ],
+    "depth": 1,
+    "computedAt": "2026-12-02T17:45:10Z"
+  },
+  {
+    "appId": "app-portal",
+    "depName": "github.com/acme/zipwrap",
+    "relation": "transitive",
+    "path": [
+      "github.com/acme/httpkit",
+      "github.com/acme/zipwrap"
+    ],
+    "depth": 1,
+    "computedAt": "2026-12-02T17:45:10Z"
+  },
+  {
+    "appId": "app-pipeline",
+    "depName": "github.com/acme/jsoncodec",
+    "relation": "direct",
+    "path": [
+      "github.com/acme/jsoncodec"
+    ],
+    "depth": 0,
+    "computedAt": "2026-12-02T17:45:10Z"
+  },
+  {
+    "appId": "app-pipeline",
+    "depName": "github.com/acme/agpl-queue",
+    "relation": "direct",
+    "path": [
+      "github.com/acme/agpl-queue"
+    ],
+    "depth": 0,
+    "computedAt": "2026-12-02T17:45:10Z"
+  },
+  {
+    "appId": "app-pipeline",
+    "depName": "github.com/acme/legacy-crypto",
+    "relation": "direct",
+    "path": [
+      "github.com/acme/legacy-crypto"
+    ],
+    "depth": 0,
+    "computedAt": "2026-12-02T17:45:10Z"
+  },
+  {
+    "appId": "app-pipeline",
+    "depName": "github.com/acme/zipwrap",
+    "relation": "transitive",
+    "path": [
+      "github.com/acme/jsoncodec",
+      "github.com/acme/zipwrap"
+    ],
+    "depth": 1,
+    "computedAt": "2026-12-02T17:45:10Z"
+  },
+  {
+    "appId": "app-cli",
+    "depName": "github.com/acme/cli-framework",
+    "relation": "direct",
+    "path": [
+      "github.com/acme/cli-framework"
+    ],
+    "depth": 0,
+    "computedAt": "2026-12-02T17:45:10Z"
+  },
+  {
+    "appId": "app-cli",
+    "depName": "github.com/acme/config-yaml",
+    "relation": "transitive",
+    "path": [
+      "github.com/acme/cli-framework",
+      "github.com/acme/config-yaml"
+    ],
+    "depth": 1,
+    "computedAt": "2026-12-02T17:45:10Z"
+  },
+  {
+    "appId": "app-cli",
+    "depName": "github.com/acme/zipwrap",
+    "relation": "transitive",
+    "path": [
+      "github.com/acme/cli-framework",
+      "github.com/acme/config-yaml",
+      "github.com/acme/zipwrap"
+    ],
+    "depth": 2,
+    "computedAt": "2026-12-02T17:45:10Z"
+  }
+]
