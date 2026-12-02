@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表连接合并预览</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>表连接合并预览</h1>
+  <span id="schema-badge" class="badge"></span>
+</header>
+
+<section class="card" id="tables-card">
+  <h2>1. 本地 Mock 表与主键候选</h2>
+  <div id="tables"></div>
+</section>
+
+<section class="card">
+  <h2>2. 连接键、唯一性与关系</h2>
+  <div class="grid">
+    <label>左表连接键
+      <select id="left-key"></select>
+    </label>
+    <label>右表连接键
+      <select id="right-key"></select>
+    </label>
+    <button id="analyze-btn">分析连接建议</button>
+  </div>
+  <div id="suggestion"></div>
+</section>
+
+<section class="card">
+  <h2>3. 连接类型与字段映射</h2>
+  <div class="grid">
+    <label>连接类型
+      <select id="join-type">
+        <option value="inner">inner（内连接）</option>
+        <option value="left" selected>left（左连接）</option>
+        <option value="right">right（右连接）</option>
+        <option value="full">full（全连接）</option>
+      </select>
+    </label>
+    <button id="create-btn">创建/获取配置</button>
+    <button id="recompute-btn">改键后重算预览</button>
+  </div>
+  <div id="mapping"></div>
+</section>
+
+<section class="card">
+  <h2>4. 合并预览（记录丢失 / 重复 / 字段覆盖）</h2>
+  <div id="preview-meta"></div>
+  <div class="table-wrap"><table id="preview-table"></table></div>
+</section>
+
+<section class="card">
+  <h2>5. 锁定、合并与整批回滚</h2>
+  <div class="grid">
+    <button id="lock-btn" class="primary">锁定表结构与行标识</button>
+    <button id="merge-btn" class="primary">执行合并</button>
+    <button id="rollback-btn" class="danger">整批回滚</button>
+    <button id="drift-btn" class="warn">模拟表结构漂移（演示）</button>
+  </div>
+  <div id="merge-status"></div>
+</section>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
