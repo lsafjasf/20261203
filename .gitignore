@@ -1,0 +1,10 @@
+# Runtime JSON data directory
+/data/
+
+# Built binaries
+/branchd
+*.exe
+
+# Editor/OS files
+.DS_Store
+*.tmp

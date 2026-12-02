@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>会话分支图 · branchd</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>会话分支图</h1>
+      <p class="subtitle">Go 1.24 标准库服务 · JSON 文件持久化 · 本地 mock 检索</p>
+    </div>
+    <div class="session-picker">
+      <label for="sessionSelect">会话</label>
+      <select id="sessionSelect"></select>
+      <button id="newSessionBtn" type="button">新建会话</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel graph-panel">
+      <div class="panel-head">
+        <h2>分支有向图</h2>
+        <div class="actions">
+          <button id="forkBtn" type="button">从当前消息分叉</button>
+          <button id="mergeBtn" type="button">发起合并</button>
+          <button id="exportBtn" type="button">导出当前分支</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="dot fork-dot"></span>分叉边
+        <span class="dot merge-dot"></span>合并边
+        <span class="dot active-dot"></span>当前分支
+      </div>
+      <svg id="branchGraph" viewBox="0 0 760 320" role="img" aria-label="分支图"></svg>
+      <p id="graphHint" class="hint">点击节点切换分支；旧分支保持只读可比较。</p>
+    </section>
+
+    <section class="panel conversation-panel">
+      <div class="panel-head">
+        <h2 id="branchTitle">分支消息</h2>
+        <span id="configBadge" class="badge"></span>
+      </div>
+      <div id="replayBanner" class="banner hidden">
+        切换分支时检测到历史工具副作用，已按快照恢复，未重复执行。
+        <span id="replayCount"></span>
+      </div>
+      <div id="messageList" class="messages"></div>
+      <form id="messageForm" class="composer">
+        <input id="messageInput" type="text" placeholder="输入消息，自动生成 mock 检索与副作用" autocomplete="off" />
+        <label class="target-toggle">
+          强制副作用 target
+          <input id="effectTarget" type="text" placeholder="可选，如 review/action-items.md" />
+        </label>
+        <button type="submit">发送</button>
+      </form>
+    </section>
+
+    <section class="panel compare-panel">
+      <div class="panel-head">
+        <h2>分支比较</h2>
+      </div>
+      <div class="compare-controls">
+        <select id="compareSource"></select>
+        <span>→</span>
+        <select id="compareTarget"></select>
+        <button id="compareBtn" type="button">比较</button>
+      </div>
+      <div id="compareResult"></div>
+    </section>
+
+    <section class="panel conflict-panel">
+      <div class="panel-head">
+        <h2>合并冲突（共享工具副作用）</h2>
+      </div>
+      <div id="conflictList"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
