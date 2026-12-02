@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>反馈候选评测与样本审核台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>反馈候选评测与样本审核台</h1>
+      <p>采纳 / 修改 / 拒绝反馈 → 去标识化 · 去重 · 来源校验 → 人工提升 → 快照 Mock 回归</p>
+    </div>
+    <div class="health" id="health">检查服务状态…</div>
+  </header>
+
+  <main class="layout">
+    <section class="card span-2">
+      <div class="card-title">
+        <h2>1. 录入用户反馈</h2>
+        <button class="ghost" id="btn-fill-demo" type="button">填入含 PII 的演示</button>
+      </div>
+      <form id="feedback-form" class="form-grid">
+        <label>来源
+          <select id="source" name="source" required>
+            <option value="web_feedback">web_feedback · 样本审核页</option>
+            <option value="mobile_app">mobile_app · 移动客户端</option>
+            <option value="api_gateway">api_gateway · API 网关</option>
+            <option value="support_ticket">support_ticket · 客服工单</option>
+            <option value="internal_review">internal_review · 内部审核</option>
+          </select>
+        </label>
+        <label>反馈类型
+          <select id="action" name="action" required>
+            <option value="accepted">accepted · 采纳回答</option>
+            <option value="modified">modified · 修改回答</option>
+            <option value="rejected">rejected · 拒绝回答</option>
+          </select>
+        </label>
+        <label>来源事件 ID <input id="event_id" name="event_id" placeholder="可选，如 evt-001"></label>
+        <label>来源引用 <input id="source_ref" name="source_ref" placeholder="可选，工单/页面引用"></label>
+        <label>用户标识 <input id="subject_id" name="subject_id" placeholder="可选；提交后仅保留 HMAC 假名"></label>
+        <label>审核/撤回操作人 <input id="reviewer-name" value="reviewer-01" required></label>
+        <label class="full">用户问题 Prompt <textarea id="prompt" rows="3" required placeholder="用户向模型提出的问题"></textarea></label>
+        <label class="full">模型回答 Answer <textarea id="answer" rows="4" placeholder="被反馈的原始回答；采纳/拒绝时必填"></textarea></label>
+        <label class="full">修改后答案 Revised Answer <textarea id="revised_answer" rows="4" placeholder="类型为“修改”时必填"></textarea></label>
+        <label class="full">反馈备注 Comment <textarea id="comment" rows="2" placeholder="用户说明或审核线索，会同步脱敏"></textarea></label>
+        <div class="form-actions full">
+          <button type="submit" class="primary">提交到候选评测集</button>
+          <button type="button" id="btn-reset-form" class="ghost">清空</button>
+        </div>
+      </form>
+      <pre id="ingest-result" class="result-box" hidden></pre>
+    </section>
+
+    <section class="card">
+      <h2>来源分布</h2>
+      <div class="table-wrap">
+        <table id="distribution-table">
+          <thead><tr><th>来源</th><th>接收</th><th>入集</th><th>重复</th><th>非法</th><th>状态计数</th><th>动作</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <button class="ghost small" id="btn-refresh-distribution" type="button">刷新来源分布</button>
+    </section>
+
+    <section class="card span-2">
+      <div class="card-title">
+        <h2>2. 审核候选样本</h2>
+        <div class="filters">
+          <select id="filter-status">
+            <option value="all">全部状态</option>
+            <option value="pending">待审核</option>
+            <option value="approved">已提升</option>
+            <option value="review_rejected">审核驳回</option>
+            <option value="withdrawn">已撤回</option>
+          </select>
+          <select id="filter-source"><option value="all">全部来源</option></select>
+          <input id="filter-q" placeholder="搜索 ID / 文本">
+          <button id="btn-refresh-candidates" type="button">刷新</button>
+        </div>
+      </div>
+      <div id="stats" class="stats"></div>
+      <div id="candidate-list" class="sample-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. 评测快照与撤回</h2>
+      <div id="snapshot-info" class="snapshot-info"></div>
+      <label class="block-label">撤回原因（用于列表中的撤回按钮）
+        <input id="withdraw-reason" value="用户请求撤回并停止用于评测">
+      </label>
+      <button id="btn-run-all" class="primary" type="button">运行快照全部 Mock 回归</button>
+      <div id="regression-report" class="regression-report"></div>
+      <h3>撤回记录</h3>
+      <div class="table-wrap">
+        <table id="withdrawals-table">
+          <thead><tr><th>撤回 ID</th><th>样本</th><th>来源</th><th>操作人</th><th>原因</th><th>时间</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <button class="ghost small" id="btn-refresh-withdrawals" type="button">刷新撤回记录</button>
+    </section>
+  </main>
+
+  <footer>Go 1.24 标准库 · 无第三方依赖 · 页面为原生 HTML/JavaScript · 数据写入 `data/*.json`</footer>
+  <script src="app.js"></script>
+</body>
+</html>
