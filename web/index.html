@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>缺陷整理与复核台</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">DEFECT REVIEW</p>
+        <h1>缺陷整理与复核台</h1>
+      </div>
+      <div class="top-side">
+        <div id="stats" class="stats" aria-label="统计"></div>
+        <div class="top-actions">
+          <label class="actor">操作人<input id="actor" value="reviewer" maxlength="40" autocomplete="nickname"></label>
+          <button id="open-intake" type="button">模拟收件</button>
+        </div>
+      </div>
+    </header>
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="panel-heading">
+          <h2>报告队列</h2>
+          <button id="refresh-list" class="ghost" type="button">刷新</button>
+        </div>
+        <div class="filters">
+          <input id="search" type="search" placeholder="搜索标题、模块、来源…" autocomplete="off">
+          <select id="status-filter">
+            <option value="">全部状态</option>
+            <option value="needs_review">待确认</option>
+            <option value="conflict">有冲突</option>
+            <option value="confirmed">已确认</option>
+            <option value="withdrawn">已撤回</option>
+          </select>
+        </div>
+        <div id="report-list" class="report-list" aria-live="polite"></div>
+      </aside>
+      <section id="detail" class="detail" aria-live="polite">
+        <div class="empty-state">
+          <h2>选择一份报告开始复核</h2>
+          <p>系统会合并重复邮件、标记字段冲突，并给出本地 mock 补全建议。</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="intake-dialog">
+    <form id="intake-form" method="dialog">
+      <div class="panel-heading">
+        <h2>模拟收件</h2>
+        <button class="ghost" type="button" data-close-dialog>关闭</button>
+      </div>
+      <p class="hint">投递一封缺陷邮件。匹配键、重复识别和冲突均由 Go 服务计算。</p>
+      <div class="form-grid">
+        <label>发件人<input name="from" value="qa@example.com"></label>
+        <label>主题<input name="subject" placeholder="例如：导出报表一直转圈" required></label>
+      </div>
+      <label>正文<textarea name="body" rows="5" placeholder="描述现象、环境和复现过程…"></textarea></label>
+      <label>结构化字段（JSON，可选）
+        <textarea name="fields" rows="3" placeholder='{"component":"报表中心","severity":"高"}'></textarea>
+      </label>
+      <div class="preview-box" id="intake-preview" hidden></div>
+      <div class="dialog-actions">
+        <button type="button" class="ghost" id="preview-intake">预检匹配键</button>
+        <button type="button" class="ghost" data-close-dialog>取消</button>
+        <button type="submit">投递邮件</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="edit-dialog">
+    <form id="edit-form">
+      <div class="panel-heading">
+        <h2>编辑字段：<span id="edit-field-label"></span></h2>
+        <button class="ghost" type="button" data-close-dialog>关闭</button>
+      </div>
+      <input id="edit-field" type="hidden">
+      <label>字段值<textarea id="edit-value" rows="5" required></textarea></label>
+      <label class="inline-check"><input id="edit-lock" type="checkbox"> 保存后锁定，后续邮件不得覆盖</label>
+      <div class="dialog-actions">
+        <button type="button" class="ghost" data-close-dialog>取消</button>
+        <button type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="message-dialog">
+    <div class="panel-heading">
+      <h2 id="message-title">提示</h2>
+      <button class="ghost" type="button" data-close-dialog>关闭</button>
+    </div>
+    <div id="message-body" class="message-body"></div>
+    <div class="dialog-actions"><button type="button" data-close-dialog>知道了</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
