@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>事故复盘台</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="事故复盘台首页">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span>
+        <strong>事故复盘台</strong>
+        <small>证据优先 · 显式批准</small>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <span class="revision-chip" id="revision-chip">修订 #—</span>
+      <button class="button button-quiet" id="mock-button" type="button">生成 mock 摘要</button>
+      <button class="button button-primary" id="add-evidence-button" type="button">新增证据</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero" aria-labelledby="incident-title">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="severity" id="incident-severity">SEV—</span>
+          <span id="incident-meta">加载中</span>
+        </div>
+        <h1 id="incident-title">正在载入事故复盘…</h1>
+        <p id="incident-summary"></p>
+        <div class="hero-owner">
+          <span class="avatar" id="review-owner-avatar">林</span>
+          <span>复盘负责人 <strong id="review-owner">—</strong></span>
+        </div>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>时间点</dt><dd id="stat-timeline">—</dd></div>
+        <div><dt>原因假设</dt><dd id="stat-hypotheses">—</dd></div>
+        <div><dt>证据</dt><dd id="stat-evidence">—</dd></div>
+        <div><dt>待跟进</dt><dd id="stat-actions">—</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel source-panel" aria-labelledby="impact-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">SOURCE VERSIONS</p>
+          <h2 id="impact-title">按来源版本重算影响节点</h2>
+        </div>
+        <p class="panel-note">只采用每个来源的最新版本；旧版本证据存档但不参与图传播。</p>
+      </div>
+      <div class="source-grid">
+        <div class="source-claims" id="source-claims" aria-label="来源版本声明"></div>
+        <div class="impact-map">
+          <div class="impact-map-heading">
+            <span>受影响节点</span>
+            <small>沿依赖反向传播</small>
+          </div>
+          <div class="node-list" id="affected-nodes"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="board" aria-label="事故复盘并列视图">
+      <article class="column column-timeline" aria-labelledby="timeline-heading">
+        <header class="column-heading">
+          <div>
+            <p class="eyebrow">01 · TIMELINE</p>
+            <h2 id="timeline-heading">时间线</h2>
+          </div>
+          <span class="count-badge" id="timeline-count">0</span>
+        </header>
+        <p class="column-intro">按发生顺序保留事实，不因结论变化而删改；重开仅标记待复核。</p>
+        <div class="stack" id="timeline-list"></div>
+      </article>
+
+      <article class="column column-hypotheses" aria-labelledby="hypotheses-heading">
+        <header class="column-heading">
+          <div>
+            <p class="eyebrow">02 · HYPOTHESES</p>
+            <h2 id="hypotheses-heading">原因假设</h2>
+          </div>
+          <span class="count-badge" id="hypothesis-count">0</span>
+        </header>
+        <p class="column-intro">支持与反驳证据同时可见；批准只冻结该段内容，不删除其他假设。</p>
+        <div class="stack" id="hypothesis-list"></div>
+      </article>
+
+      <article class="column column-evidence" aria-labelledby="evidence-heading">
+        <header class="column-heading">
+          <div>
+            <p class="eyebrow">03 · EVIDENCE</p>
+            <h2 id="evidence-heading">冲突证据</h2>
+          </div>
+          <span class="count-badge" id="evidence-count">0</span>
+        </header>
+        <p class="column-intro">证据按来源及版本留存；红色反证与支持证据并列，不合并成单一叙述。</p>
+        <div class="conflict-focus" id="conflict-focus"></div>
+        <div class="stack" id="evidence-list"></div>
+      </article>
+    </section>
+
+    <section class="lower-grid">
+      <article class="panel mock-panel" aria-labelledby="mock-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">LOCAL MOCK</p>
+            <h2 id="mock-heading">过程摘要与待跟进</h2>
+          </div>
+          <span class="mock-chip">无外部模型</span>
+        </div>
+        <div id="mock-content" class="mock-content">
+          <p class="empty-state">点击“生成 mock 摘要”，由本地规则生成摘要和建议动作。</p>
+        </div>
+      </article>
+
+      <article class="panel actions-panel" aria-labelledby="actions-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">FOLLOW-UP</p>
+            <h2 id="actions-heading">行动项</h2>
+          </div>
+          <button class="button button-small" id="add-action-button" type="button">新增行动项</button>
+        </div>
+        <div class="action-list" id="action-list"></div>
+      </article>
+
+      <article class="panel approval-panel" aria-labelledby="approvals-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">APPROVAL LOG</p>
+            <h2 id="approvals-heading">批准快照</h2>
+          </div>
+          <span class="count-badge" id="approval-count">0</span>
+        </div>
+        <p class="panel-note">每次批准保存内容哈希，后续重开不会覆盖历史批准文本。</p>
+        <div class="approval-list" id="approval-list"></div>
+      </article>
+    </section>
+
+    <section class="panel conflict-panel" id="conflict-panel" hidden aria-live="assertive">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">CONFLICT DETAIL</p>
+          <h2>逐项冲突</h2>
+        </div>
+        <button class="button button-small button-quiet" id="dismiss-conflicts" type="button">关闭</button>
+      </div>
+      <p class="panel-note">当前修改未写入。以下列出每个冲突条目及其字段级最新值。</p>
+      <div id="conflict-list"></div>
+    </section>
+  </main>
+
+  <dialog id="evidence-dialog" class="dialog dialog-wide">
+    <form id="evidence-form" method="dialog">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">NEW EVIDENCE</p><h2>新增证据</h2></div>
+        <button class="icon-button" type="button" data-close="evidence-dialog" aria-label="关闭">×</button>
+      </div>
+      <div class="form-grid">
+        <label class="field field-span-2">标题<input name="title" maxlength="160" required></label>
+        <label class="field">来源<input name="source" list="source-options" maxlength="80" required></label>
+        <label class="field">来源版本<input name="sourceVersion" type="number" min="1" step="1" required></label>
+        <label class="field field-span-2">观察时间<input name="observedAt" type="datetime-local" required></label>
+        <label class="field field-span-2">证据内容<textarea name="detail" rows="4" maxlength="2000" required></textarea></label>
+        <fieldset class="check-field field-span-2"><legend>支持的假设</legend><div class="check-grid" id="evidence-supports"></div></fieldset>
+        <fieldset class="check-field field-span-2"><legend>反驳的假设</legend><div class="check-grid" id="evidence-contradicts"></div></fieldset>
+        <fieldset class="check-field field-span-2"><legend>关联时间点</legend><div class="check-grid" id="evidence-timeline"></div></fieldset>
+        <fieldset class="check-field field-span-2"><legend>来源版本影响节点</legend><div class="check-grid" id="evidence-nodes"></div></fieldset>
+      </div>
+      <p class="form-note">若版本低于该来源当前版本，证据会存档并标记为 stale，但不会触发影响节点重算。</p>
+      <div class="dialog-actions">
+        <button class="button button-quiet" type="button" data-close="evidence-dialog">取消</button>
+        <button class="button button-primary" type="submit">提交并重算</button>
+      </div>
+    </form>
+    <datalist id="source-options"></datalist>
+  </dialog>
+
+  <dialog id="edit-dialog" class="dialog">
+    <form id="edit-form" method="dialog">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">EDIT ITEM</p><h2 id="edit-title">编辑条目</h2></div>
+        <button class="icon-button" type="button" data-close="edit-dialog" aria-label="关闭">×</button>
+      </div>
+      <p class="form-note" id="edit-version-note"></p>
+      <div class="form-grid" id="edit-fields"></div>
+      <div class="dialog-actions">
+        <button class="button button-quiet" type="button" data-close="edit-dialog">取消</button>
+        <button class="button button-primary" type="submit">保存修改</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="review-dialog" class="dialog">
+    <form id="review-form" method="dialog">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">EXPLICIT REVIEW</p><h2 id="review-title">批准条目</h2></div>
+        <button class="icon-button" type="button" data-close="review-dialog" aria-label="关闭">×</button>
+      </div>
+      <p class="review-target" id="review-target"></p>
+      <div class="form-grid">
+        <label class="field field-approve-only">批准人<input name="approvedBy" value="林澜" maxlength="80"></label>
+        <label class="field field-span-2">说明<textarea name="note" rows="4" maxlength="500"></textarea></label>
+        <label class="field field-span-2 field-reopen-only">重开原因<textarea name="reason" rows="4" maxlength="500"></textarea></label>
+      </div>
+      <div class="dialog-actions">
+        <button class="button button-quiet" type="button" data-close="review-dialog">取消</button>
+        <button class="button button-primary" id="review-submit" type="submit">确认批准</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="owner-dialog" class="dialog">
+    <form id="owner-form" method="dialog">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">OWNER</p><h2 id="owner-title">指派负责人</h2></div>
+        <button class="icon-button" type="button" data-close="owner-dialog" aria-label="关闭">×</button>
+      </div>
+      <div class="form-grid">
+        <label class="field">姓名<input name="name" maxlength="80" required></label>
+        <label class="field">职责<input name="role" maxlength="120" required></label>
+      </div>
+      <div class="dialog-actions">
+        <button class="button button-quiet" type="button" data-close="owner-dialog">取消</button>
+        <button class="button button-primary" type="submit">保存负责人</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="action-dialog" class="dialog">
+    <form id="action-form" method="dialog">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">ACTION ITEM</p><h2>新增行动项</h2></div>
+        <button class="icon-button" type="button" data-close="action-dialog" aria-label="关闭">×</button>
+      </div>
+      <div class="form-grid">
+        <label class="field field-span-2">标题<input name="title" maxlength="160" required></label>
+        <label class="field field-span-2">说明<textarea name="detail" rows="3" maxlength="1000"></textarea></label>
+        <label class="field">负责人<input name="owner" maxlength="80"></label>
+        <label class="field">截止日期<input name="dueDate" type="date"></label>
+        <label class="field field-span-2">关联假设<select name="hypothesisId" id="action-hypothesis"></select></label>
+      </div>
+      <div class="dialog-actions">
+        <button class="button button-quiet" type="button" data-close="action-dialog">取消</button>
+        <button class="button button-primary" type="submit">创建行动项</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

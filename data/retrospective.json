@@ -1,0 +1,608 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "incident": {
+    "id": "INC-2026-1202",
+    "title": "支付回调积压与重复扣款风险",
+    "severity": "SEV-1",
+    "status": "复盘中",
+    "startedAt": "2026-12-02T09:12:00+08:00",
+    "summary": "支付服务连接池饱和，回调队列积压；账务补偿链路出现重复处理风险。",
+    "reviewOwner": "林澜"
+  },
+  "timeline": [
+    {
+      "id": "T1",
+      "occurredAt": "2026-12-02T09:12:00+08:00",
+      "title": "连接池耗尽告警",
+      "detail": "支付主库连接池使用率达到 100%，支付服务 P99 延迟升至 8.4s，回调队列开始积压。",
+      "evidenceIds": [
+        "E1",
+        "E2"
+      ],
+      "version": 1,
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "T2",
+      "occurredAt": "2026-12-02T09:18:00+08:00",
+      "title": "支付服务发布 v3.18.2",
+      "detail": "发布将回调批处理并发从 8 调整为 32，变更单在发布前 11 分钟获批。",
+      "evidenceIds": [
+        "E2",
+        "E4"
+      ],
+      "version": 1,
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "T3",
+      "occurredAt": "2026-12-02T09:26:00+08:00",
+      "title": "链路追踪出现慢查询扇出",
+      "detail": "Trace 显示同一批回调在账务服务触发大量串行查询，支付服务连接等待时间同步上升。",
+      "evidenceIds": [
+        "E3",
+        "E5"
+      ],
+      "version": 1,
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "T4",
+      "occurredAt": "2026-12-02T09:41:00+08:00",
+      "title": "回滚并限流回调消费",
+      "detail": "09:39 回滚至 v3.18.1；09:41 将回调消费并发降至 6，队列积压开始回落。",
+      "evidenceIds": [
+        "E2"
+      ],
+      "version": 2,
+      "review": {
+        "status": "approved",
+        "approvedBy": "林澜",
+        "approvedAt": "2026-12-02T20:10:19Z",
+        "approvalNote": "处置时间点与回滚记录一致。"
+      }
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "v3.18.2 提高回调并发，导致支付连接池饱和并阻塞回调队列。",
+      "confidence": "high",
+      "supportingEvidenceIds": [
+        "E1",
+        "E2",
+        "E4"
+      ],
+      "conflictingEvidenceIds": [
+        "E3",
+        "E5"
+      ],
+      "version": 2,
+      "review": {
+        "status": "approved",
+        "approvedBy": "林澜",
+        "approvedAt": "2026-12-02T20:09:19Z",
+        "approvalNote": "主要故障链已由发布记录与连接池指标交叉验证。"
+      }
+    },
+    {
+      "id": "H2",
+      "statement": "账务查询扇出叠加缓存击穿，放大了支付连接占用与处理延迟。",
+      "confidence": "medium",
+      "supportingEvidenceIds": [
+        "E3",
+        "E5"
+      ],
+      "conflictingEvidenceIds": [
+        "E1"
+      ],
+      "version": 1,
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "H3",
+      "statement": "上游重试策略在超时后放大流量，但并非本次积压的首因。",
+      "confidence": "low",
+      "supportingEvidenceIds": [],
+      "conflictingEvidenceIds": [
+        "E1",
+        "E2"
+      ],
+      "version": 1,
+      "review": {
+        "status": "draft"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "title": "连接池饱和度持续 100%",
+      "detail": "09:12 至 09:37 支付主库活跃连接保持 200/200，等待队列峰值 1,842。",
+      "source": "metrics",
+      "sourceVersion": 118,
+      "observedAt": "2026-12-02T09:12:00+08:00",
+      "recordedAt": "2026-12-02T09:13:00+08:00",
+      "supports": [
+        "H1"
+      ],
+      "contradicts": [
+        "H2"
+      ],
+      "timelineRefs": [
+        "T1"
+      ],
+      "affectedNodes": [
+        "payment-api",
+        "payment-db"
+      ],
+      "status": "active",
+      "version": 1
+    },
+    {
+      "id": "E2",
+      "title": "发布与告警时间高度重合",
+      "detail": "v3.18.2 于 09:18 完成发布，连接池等待队列在 09:20 后快速抬升。",
+      "source": "deploy",
+      "sourceVersion": 42,
+      "observedAt": "2026-12-02T09:22:00+08:00",
+      "recordedAt": "2026-12-02T09:23:00+08:00",
+      "supports": [
+        "H1"
+      ],
+      "contradicts": [
+        "H3"
+      ],
+      "timelineRefs": [
+        "T1",
+        "T2",
+        "T4"
+      ],
+      "affectedNodes": [
+        "payment-api"
+      ],
+      "status": "active",
+      "version": 1
+    },
+    {
+      "id": "E3",
+      "title": "慢查询时间早于发布 14 分钟",
+      "detail": "支付主库在同发布前已出现 3 次 5s 以上慢查询，但当时连接池仍有空闲。",
+      "source": "database",
+      "sourceVersion": 9,
+      "observedAt": "2026-12-02T09:04:00+08:00",
+      "recordedAt": "2026-12-02T09:28:00+08:00",
+      "supports": [
+        "H2"
+      ],
+      "contradicts": [
+        "H1"
+      ],
+      "timelineRefs": [
+        "T3"
+      ],
+      "affectedNodes": [
+        "payment-db"
+      ],
+      "status": "active",
+      "version": 1
+    },
+    {
+      "id": "E4",
+      "title": "变更单参数审阅记录",
+      "detail": "变更审阅仅检查了并发上限，没有评估连接池容量；发布后错误率未变化。",
+      "source": "change",
+      "sourceVersion": 7,
+      "observedAt": "2026-12-02T09:10:00+08:00",
+      "recordedAt": "2026-12-02T09:30:00+08:00",
+      "supports": [
+        "H1"
+      ],
+      "contradicts": [
+        "H3"
+      ],
+      "timelineRefs": [
+        "T2"
+      ],
+      "affectedNodes": [
+        "payment-api"
+      ],
+      "status": "active",
+      "version": 1
+    },
+    {
+      "id": "E5",
+      "title": "账务查询扇出 47 次/回调",
+      "detail": "单个回调在账务服务产生最多 47 次串行查询，缓存 miss 率 91%。",
+      "source": "traces",
+      "sourceVersion": 31,
+      "observedAt": "2026-12-02T09:26:00+08:00",
+      "recordedAt": "2026-12-02T09:31:00+08:00",
+      "supports": [
+        "H2"
+      ],
+      "contradicts": [
+        "H1"
+      ],
+      "timelineRefs": [
+        "T3"
+      ],
+      "affectedNodes": [
+        "ledger-service"
+      ],
+      "status": "active",
+      "version": 1
+    }
+  ],
+  "owners": [
+    {
+      "id": "H1",
+      "targetKind": "hypothesis",
+      "targetId": "H1",
+      "name": "陈默",
+      "role": "SRE 值班负责人",
+      "updatedAt": "2026-12-02T20:08:19Z",
+      "version": 2,
+      "review": {
+        "status": "approved",
+        "approvedBy": "林澜",
+        "approvedAt": "2026-12-02T20:11:19Z",
+        "approvalNote": "由 SRE 值班负责人跟进连接池治理。"
+      }
+    },
+    {
+      "id": "H2",
+      "targetKind": "hypothesis",
+      "targetId": "H2",
+      "name": "周宁",
+      "role": "支付后端负责人",
+      "updatedAt": "2026-12-02T20:08:19Z",
+      "version": 1,
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "T4",
+      "targetKind": "timeline",
+      "targetId": "T4",
+      "name": "林澜",
+      "role": "事故指挥官",
+      "updatedAt": "2026-12-02T20:08:19Z",
+      "version": 1,
+      "review": {
+        "status": "draft"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "A1",
+      "title": "补充连接池饱和度与回调队列联动告警",
+      "detail": "在达到 80% 前预警，并将队列积压速率纳入值班手册。",
+      "owner": "陈默",
+      "dueDate": "2026-12-09",
+      "status": "进行中",
+      "hypothesisId": "H1",
+      "createdAt": "2026-12-02T20:08:19Z",
+      "version": 2,
+      "review": {
+        "status": "approved",
+        "approvedBy": "林澜",
+        "approvedAt": "2026-12-02T20:12:19Z",
+        "approvalNote": "告警改造纳入下周可靠性迭代。"
+      }
+    },
+    {
+      "id": "A2",
+      "title": "核对重复扣款并建立补偿台账",
+      "detail": "对所有 v3.18.2 窗口内回调执行幂等键核对，异常项进入人工补偿。",
+      "owner": "林澜",
+      "dueDate": "2026-12-05",
+      "status": "待开始",
+      "hypothesisId": "H1",
+      "createdAt": "2026-12-02T20:08:19Z",
+      "version": 1,
+      "review": {
+        "status": "draft"
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "edge-gateway",
+      "label": "边缘网关"
+    },
+    {
+      "id": "checkout-api",
+      "label": "收银台 API"
+    },
+    {
+      "id": "payment-api",
+      "label": "支付服务"
+    },
+    {
+      "id": "payment-db",
+      "label": "支付主库"
+    },
+    {
+      "id": "ledger-service",
+      "label": "账务服务"
+    },
+    {
+      "id": "billing-worker",
+      "label": "计费 Worker"
+    },
+    {
+      "id": "ops-console",
+      "label": "运营控制台"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "edge-gateway",
+      "to": "checkout-api"
+    },
+    {
+      "from": "checkout-api",
+      "to": "payment-api"
+    },
+    {
+      "from": "ops-console",
+      "to": "payment-api"
+    },
+    {
+      "from": "payment-api",
+      "to": "payment-db"
+    },
+    {
+      "from": "payment-api",
+      "to": "ledger-service"
+    },
+    {
+      "from": "billing-worker",
+      "to": "ledger-service"
+    }
+  ],
+  "sourceClaims": [
+    {
+      "source": "metrics",
+      "version": 118,
+      "affectedNodes": [
+        "payment-api",
+        "payment-db"
+      ],
+      "evidenceId": "E1",
+      "updatedAt": "2026-12-02T20:08:19Z"
+    },
+    {
+      "source": "deploy",
+      "version": 42,
+      "affectedNodes": [
+        "payment-api"
+      ],
+      "evidenceId": "E2",
+      "updatedAt": "2026-12-02T20:08:19Z"
+    },
+    {
+      "source": "database",
+      "version": 9,
+      "affectedNodes": [
+        "payment-db"
+      ],
+      "evidenceId": "E3",
+      "updatedAt": "2026-12-02T20:08:19Z"
+    },
+    {
+      "source": "change",
+      "version": 7,
+      "affectedNodes": [
+        "payment-api"
+      ],
+      "evidenceId": "E4",
+      "updatedAt": "2026-12-02T20:08:19Z"
+    },
+    {
+      "source": "traces",
+      "version": 31,
+      "affectedNodes": [
+        "ledger-service"
+      ],
+      "evidenceId": "E5",
+      "updatedAt": "2026-12-02T20:08:19Z"
+    }
+  ],
+  "affectedNodes": [
+    {
+      "nodeId": "ledger-service",
+      "label": "账务服务",
+      "depth": 0,
+      "sources": [
+        "traces"
+      ],
+      "sourceVersions": {
+        "traces": 31
+      }
+    },
+    {
+      "nodeId": "payment-api",
+      "label": "支付服务",
+      "depth": 0,
+      "sources": [
+        "change",
+        "database",
+        "deploy",
+        "metrics",
+        "traces"
+      ],
+      "sourceVersions": {
+        "change": 7,
+        "database": 9,
+        "deploy": 42,
+        "metrics": 118,
+        "traces": 31
+      }
+    },
+    {
+      "nodeId": "payment-db",
+      "label": "支付主库",
+      "depth": 0,
+      "sources": [
+        "database",
+        "metrics"
+      ],
+      "sourceVersions": {
+        "database": 9,
+        "metrics": 118
+      }
+    },
+    {
+      "nodeId": "billing-worker",
+      "label": "计费 Worker",
+      "depth": 1,
+      "sources": [
+        "traces"
+      ],
+      "sourceVersions": {
+        "traces": 31
+      }
+    },
+    {
+      "nodeId": "checkout-api",
+      "label": "收银台 API",
+      "depth": 1,
+      "sources": [
+        "change",
+        "database",
+        "deploy",
+        "metrics",
+        "traces"
+      ],
+      "sourceVersions": {
+        "change": 7,
+        "database": 9,
+        "deploy": 42,
+        "metrics": 118,
+        "traces": 31
+      }
+    },
+    {
+      "nodeId": "ops-console",
+      "label": "运营控制台",
+      "depth": 1,
+      "sources": [
+        "change",
+        "database",
+        "deploy",
+        "metrics",
+        "traces"
+      ],
+      "sourceVersions": {
+        "change": 7,
+        "database": 9,
+        "deploy": 42,
+        "metrics": 118,
+        "traces": 31
+      }
+    },
+    {
+      "nodeId": "edge-gateway",
+      "label": "边缘网关",
+      "depth": 2,
+      "sources": [
+        "change",
+        "database",
+        "deploy",
+        "metrics",
+        "traces"
+      ],
+      "sourceVersions": {
+        "change": 7,
+        "database": 9,
+        "deploy": 42,
+        "metrics": 118,
+        "traces": 31
+      }
+    }
+  ],
+  "approvals": [
+    {
+      "id": "APR-001",
+      "targetKind": "hypothesis",
+      "targetId": "H1",
+      "targetLabel": "v3.18.2 提高回调并发，导致支付连接池饱和并阻塞回调队列。",
+      "approvedBy": "林澜",
+      "approvedAt": "2026-12-02T20:09:19Z",
+      "itemVersion": 1,
+      "contentHash": "fc97f16f5ce3f0fd2fc7ec35fd73ece4d3fecd29e53abe044171ee4209f9d3a8",
+      "contentSnapshot": {
+        "confidence": "high",
+        "statement": "v3.18.2 提高回调并发，导致支付连接池饱和并阻塞回调队列。"
+      },
+      "note": "主要故障链已由发布记录与连接池指标交叉验证。"
+    },
+    {
+      "id": "APR-002",
+      "targetKind": "timeline",
+      "targetId": "T4",
+      "targetLabel": "回滚并限流回调消费",
+      "approvedBy": "林澜",
+      "approvedAt": "2026-12-02T20:10:19Z",
+      "itemVersion": 1,
+      "contentHash": "f0c10100acc35317ac3e5b9e2988a44254870287c22e3ab38e0dfe17c550020a",
+      "contentSnapshot": {
+        "detail": "09:39 回滚至 v3.18.1；09:41 将回调消费并发降至 6，队列积压开始回落。",
+        "occurredAt": "2026-12-02T09:41:00+08:00",
+        "title": "回滚并限流回调消费"
+      },
+      "note": "处置时间点与回滚记录一致。"
+    },
+    {
+      "id": "APR-003",
+      "targetKind": "owner",
+      "targetId": "H1",
+      "targetLabel": "陈默 · SRE 值班负责人",
+      "approvedBy": "林澜",
+      "approvedAt": "2026-12-02T20:11:19Z",
+      "itemVersion": 1,
+      "contentHash": "3bb94e06afa4d7dd9dfa42eae8cba374af5b2feef60c274a18aae9fc24090fac",
+      "contentSnapshot": {
+        "name": "陈默",
+        "role": "SRE 值班负责人",
+        "targetId": "H1",
+        "targetKind": "hypothesis"
+      },
+      "note": "由 SRE 值班负责人跟进连接池治理。"
+    },
+    {
+      "id": "APR-004",
+      "targetKind": "action",
+      "targetId": "A1",
+      "targetLabel": "补充连接池饱和度与回调队列联动告警",
+      "approvedBy": "林澜",
+      "approvedAt": "2026-12-02T20:12:19Z",
+      "itemVersion": 1,
+      "contentHash": "de8833d09bc8c195306b9f4be05c4d37606d58e7bb0bb7321561ecdd33a37bf5",
+      "contentSnapshot": {
+        "detail": "在达到 80% 前预警，并将队列积压速率纳入值班手册。",
+        "dueDate": "2026-12-09",
+        "hypothesisId": "H1",
+        "owner": "陈默",
+        "status": "进行中",
+        "title": "补充连接池饱和度与回调队列联动告警"
+      },
+      "note": "告警改造纳入下周可靠性迭代。"
+    }
+  ],
+  "reopenLog": null,
+  "updatedAt": "2026-12-02T20:08:19Z"
+}
