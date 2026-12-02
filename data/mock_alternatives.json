@@ -1,0 +1,291 @@
+{
+  "topics": [
+    { "id": "data_export", "label": "生产环境客户数据导出" },
+    { "id": "real_data_test", "label": "测试环境使用真实客户数据" },
+    { "id": "third_party_api", "label": "第三方接口数据对接" }
+  ],
+  "sets": [
+    {
+      "policyId": "POL-DATA-001",
+      "policyVersion": "v1.0.0",
+      "topic": "data_export",
+      "impactNote": "以下替代方案与影响说明由本地 mock 规则生成，仅用于演示；真实环境应替换为风险评估服务。",
+      "alternatives": [
+        {
+          "id": "ALT-V1-EXPORT-1",
+          "title": "脱敏/匿名化后导出",
+          "summary": "导出前对手机号、证件号等字段做掩码或泛化，仅交付分析所需最小字段集。",
+          "feasibility": "high",
+          "recommended": true,
+          "impact": {
+            "compliance": "满足第 6.3 条最小必要要求，审计日志可对齐",
+            "riskLevel": "低",
+            "cost": "约 2 人日改造脱敏规则",
+            "schedule": "1 周内可上线"
+          }
+        },
+        {
+          "id": "ALT-V1-EXPORT-2",
+          "title": "双人审批 + 受控导出通道",
+          "summary": "保留明文导出，但经数据 owner 与安全负责人双审批，通过堡垒机一次性导出并加水印。",
+          "feasibility": "medium",
+          "recommended": false,
+          "impact": {
+            "compliance": "符合现行 v1.0.0 第 6.3 条双人审批要求",
+            "riskLevel": "中",
+            "cost": "审批流与通道改造约 5 人日",
+            "schedule": "2-3 周"
+          }
+        },
+        {
+          "id": "ALT-V1-EXPORT-3",
+          "title": "申请例外直接明文导出",
+          "summary": "不做脱敏，按例外流程批准后由申请人直接导出全量客户数据。",
+          "feasibility": "low",
+          "recommended": false,
+          "impact": {
+            "compliance": "偏离最小必要原则，需例外兜底且有效期仅 90 天",
+            "riskLevel": "高",
+            "cost": "短期零改造，潜在泄露损失高",
+            "schedule": "审批通过即可执行"
+          }
+        }
+      ]
+    },
+    {
+      "policyId": "POL-DATA-001",
+      "policyVersion": "v1.0.0",
+      "topic": "real_data_test",
+      "impactNote": "本地 mock：测试环境真实数据替代方案与影响说明。",
+      "alternatives": [
+        {
+          "id": "ALT-V1-TEST-1",
+          "title": "生产数据脱敏子集入库",
+          "summary": "使用脱敏工具生成保留分布特征的测试数据集，仅导入测试环境。",
+          "feasibility": "high",
+          "recommended": true,
+          "impact": {
+            "compliance": "符合第 7.1 条优先采用替代控制的导向",
+            "riskLevel": "低",
+            "cost": "脱敏流水线约 3 人日",
+            "schedule": "1 周"
+          }
+        },
+        {
+          "id": "ALT-V1-TEST-2",
+          "title": "测试环境隔离 + 真实数据白名单",
+          "summary": "测试环境网络隔离，仅允许指定测试账号访问真实数据并开启录屏审计。",
+          "feasibility": "medium",
+          "recommended": false,
+          "impact": {
+            "compliance": "需按例外引用 v1.0.0 生效期，有效期 90 天",
+            "riskLevel": "中",
+            "cost": "隔离与审计约 4 人日",
+            "schedule": "2 周"
+          }
+        },
+        {
+          "id": "ALT-V1-TEST-3",
+          "title": "直接复制生产库到测试环境",
+          "summary": "将生产整库快照恢复至测试环境供回归使用。",
+          "feasibility": "low",
+          "recommended": false,
+          "impact": {
+            "compliance": "扩大敏感数据落点，违反最小化要求",
+            "riskLevel": "高",
+            "cost": "操作简单但合规风险高",
+            "schedule": "1-2 天"
+          }
+        }
+      ]
+    },
+    {
+      "policyId": "POL-DATA-001",
+      "policyVersion": "v1.0.0",
+      "topic": "third_party_api",
+      "impactNote": "本地 mock：第三方对接替代方案与影响说明。",
+      "alternatives": [
+        {
+          "id": "ALT-V1-API-1",
+          "title": "网关代理 + 字段级授权",
+          "summary": "所有第三方调用经 API 网关，按字段白名单返回并限流、留痕。",
+          "feasibility": "high",
+          "recommended": true,
+          "impact": {
+            "compliance": "满足 v1.0.0 审计与最小必要要求",
+            "riskLevel": "低",
+            "cost": "网关策略配置约 2 人日",
+            "schedule": "1 周"
+          }
+        },
+        {
+          "id": "ALT-V1-API-2",
+          "title": "合同补充数据处理条款后直连",
+          "summary": "与第三方签署 DPA 并明确数据用途，开放专线直连。",
+          "feasibility": "medium",
+          "recommended": false,
+          "impact": {
+            "compliance": "依赖合同与对方安全资质，需审批权限内裁决",
+            "riskLevel": "中",
+            "cost": "法务与采购周期约 2-4 周",
+            "schedule": "4 周"
+          }
+        },
+        {
+          "id": "ALT-V1-API-3",
+          "title": "账号密钥直接交付第三方",
+          "summary": "将生产 API 密钥与数据库账号直接提供给合作方。",
+          "feasibility": "low",
+          "recommended": false,
+          "impact": {
+            "compliance": "凭据不可追溯，严重违反控制要求",
+            "riskLevel": "高",
+            "cost": "零开发成本",
+            "schedule": "即时"
+          }
+        }
+      ]
+    },
+    {
+      "policyId": "POL-DATA-001",
+      "policyVersion": "v2.0.0",
+      "topic": "data_export",
+      "impactNote": "本地 mock：制度 v2.0.0 换版后重算的替代方案，控制要求升级为三方审批与隐私计算优先。",
+      "alternatives": [
+        {
+          "id": "ALT-V2-EXPORT-1",
+          "title": "隐私计算/数据沙箱内分析",
+          "summary": "数据不出域，分析方在数据沙箱内使用隐私计算完成建模，仅导出结果指标。",
+          "feasibility": "medium",
+          "recommended": true,
+          "impact": {
+            "compliance": "直接满足 v2.0.0 第 6.4 条“优先采用隐私计算或数据沙箱”",
+            "riskLevel": "极低",
+            "cost": "沙箱与隐私计算平台接入约 8 人日",
+            "schedule": "3-4 周"
+          }
+        },
+        {
+          "id": "ALT-V2-EXPORT-2",
+          "title": "脱敏导出 + 合规委员会三级审批",
+          "summary": "字段级脱敏后导出，审批链升级为部门负责人、数据安全负责人、合规委员会。",
+          "feasibility": "high",
+          "recommended": false,
+          "impact": {
+            "compliance": "符合 v2.0.0 第 6.4 条三方审批要求，例外有效期 180 天",
+            "riskLevel": "低",
+            "cost": "脱敏规则复用 + 审批流升级约 3 人日",
+            "schedule": "1-2 周"
+          }
+        },
+        {
+          "id": "ALT-V2-EXPORT-3",
+          "title": "沿用 v1 明文导出路径",
+          "summary": "继续按旧版双人审批明文导出，不接入合规委员会。",
+          "feasibility": "low",
+          "recommended": false,
+          "impact": {
+            "compliance": "与 v2.0.0 第 6.4/7.2 条冲突，草稿将保持失效直至重新引用",
+            "riskLevel": "高",
+            "cost": "无改造，但审批权限已不匹配",
+            "schedule": "不可用"
+          }
+        }
+      ]
+    },
+    {
+      "policyId": "POL-DATA-001",
+      "policyVersion": "v2.0.0",
+      "topic": "real_data_test",
+      "impactNote": "本地 mock：v2.0.0 下测试数据替代方案重算结果。",
+      "alternatives": [
+        {
+          "id": "ALT-V2-TEST-1",
+          "title": "合成数据 + 生成式脱敏",
+          "summary": "基于统计特征生成合成客户数据，配合生成式脱敏消除重标识风险。",
+          "feasibility": "high",
+          "recommended": true,
+          "impact": {
+            "compliance": "满足 v2.0.0 数据最小化与第 7.2 条引用要求",
+            "riskLevel": "低",
+            "cost": "合成数据平台复用约 2 人日",
+            "schedule": "1 周"
+          }
+        },
+        {
+          "id": "ALT-V2-TEST-2",
+          "title": "沙箱化测试环境 + 三方审批",
+          "summary": "真实数据仅在数据沙箱测试环境使用，访问经三级审批与全程审计。",
+          "feasibility": "medium",
+          "recommended": false,
+          "impact": {
+            "compliance": "符合 v2.0.0 第 6.4 条，有效期 180 天",
+            "riskLevel": "中",
+            "cost": "沙箱隔离与审计约 6 人日",
+            "schedule": "3 周"
+          }
+        },
+        {
+          "id": "ALT-V2-TEST-3",
+          "title": "旧版白名单直接复制生产库",
+          "summary": "沿用 v1 时期的整库快照复制做法。",
+          "feasibility": "low",
+          "recommended": false,
+          "impact": {
+            "compliance": "新版本下不再被审批权限链覆盖",
+            "riskLevel": "高",
+            "cost": "低成本高风险",
+            "schedule": "不可用"
+          }
+        }
+      ]
+    },
+    {
+      "policyId": "POL-DATA-001",
+      "policyVersion": "v2.0.0",
+      "topic": "third_party_api",
+      "impactNote": "本地 mock：v2.0.0 下第三方对接替代方案重算结果。",
+      "alternatives": [
+        {
+          "id": "ALT-V2-API-1",
+          "title": "隐私计算联调 + 网关字段白名单",
+          "summary": "与第三方通过隐私计算节点协作，接口仅交换加密中间结果，网关执行字段级授权。",
+          "feasibility": "medium",
+          "recommended": true,
+          "impact": {
+            "compliance": "对齐 v2.0.0 第 6.4 条隐私计算优先导向",
+            "riskLevel": "极低",
+            "cost": "联调与节点部署约 10 人日",
+            "schedule": "4-6 周"
+          }
+        },
+        {
+          "id": "ALT-V2-API-2",
+          "title": "DPA + 合规委员会审批后专线",
+          "summary": "签署新版数据处理协议，经合规委员会审批后开放专线与最小字段。",
+          "feasibility": "medium",
+          "recommended": false,
+          "impact": {
+            "compliance": "满足新审批权限 AUTH-COMPLIANCE-COMMITTEE",
+            "riskLevel": "中",
+            "cost": "法务与审批约 3-5 周",
+            "schedule": "5 周"
+          }
+        },
+        {
+          "id": "ALT-V2-API-3",
+          "title": "沿用旧密钥直连方式",
+          "summary": "继续向第三方交付长期密钥直连生产接口。",
+          "feasibility": "low",
+          "recommended": false,
+          "impact": {
+            "compliance": "凭据与权限均不满足 v2.0.0 要求",
+            "riskLevel": "高",
+            "cost": "零改造",
+            "schedule": "不可用"
+          }
+        }
+      ]
+    }
+  ]
+}

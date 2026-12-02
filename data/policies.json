@@ -1,0 +1,79 @@
+{
+  "current": {
+    "policyId": "POL-DATA-001",
+    "policyVersion": "v1.0.0",
+    "approvalAuthorityId": "AUTH-DATA-LEAD"
+  },
+  "policies": [
+    {
+      "id": "POL-DATA-001",
+      "code": "DATA-SEC-001",
+      "title": "客户数据安全与例外管理办法",
+      "version": "v1.0.0",
+      "revision": 1,
+      "status": "active",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": "2026-12-31",
+      "exceptionValidityDays": 90,
+      "changeNote": "现行版本：例外申请须引用本版本号与完整生效期，批准后有效期 90 天。",
+      "clauseReferences": [
+        {
+          "clause": "第 6.3 条",
+          "text": "生产环境客户数据导出须经数据 owner 与数据安全负责人双人审批，并留存导出日志。"
+        },
+        {
+          "clause": "第 7.1 条",
+          "text": "任何偏离本办法控制要求的操作须提交例外申请，申请必须引用所依据的制度版本与生效期。"
+        }
+      ],
+      "approvalAuthorityId": "AUTH-DATA-LEAD"
+    },
+    {
+      "id": "POL-DATA-001",
+      "code": "DATA-SEC-001",
+      "title": "客户数据安全与例外管理办法",
+      "version": "v2.0.0",
+      "revision": 2,
+      "status": "scheduled",
+      "effectiveFrom": "2027-01-01",
+      "effectiveTo": "2027-12-31",
+      "exceptionValidityDays": 180,
+      "changeNote": "换版草案：新增合规委员会三级审批；制度换版或审批权限调整后，存量草稿自动失效并重算替代方案，原引用保留。",
+      "clauseReferences": [
+        {
+          "clause": "第 6.4 条",
+          "text": "生产环境客户数据导出须经数据 owner、数据安全负责人与合规委员会三方审批，优先采用隐私计算或数据沙箱。"
+        },
+        {
+          "clause": "第 7.2 条",
+          "text": "例外申请必须引用制度版本号与完整生效期；审批通过后条件变化触发复审，复审通过前例外中止有效。"
+        }
+      ],
+      "approvalAuthorityId": "AUTH-COMPLIANCE-COMMITTEE"
+    }
+  ],
+  "approvalAuthorities": [
+    {
+      "id": "AUTH-DATA-LEAD",
+      "name": "数据安全负责人审批权",
+      "code": "AUTH-DATA-LEAD-2026",
+      "approverRole": "data_security_lead",
+      "levels": ["department_manager", "data_security_lead"],
+      "status": "active",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31",
+      "description": "两级审批链：部门负责人初审，数据安全负责人终审。"
+    },
+    {
+      "id": "AUTH-COMPLIANCE-COMMITTEE",
+      "name": "合规委员会审批权",
+      "code": "AUTH-COMP-COMM-2027",
+      "approverRole": "compliance_committee",
+      "levels": ["department_manager", "data_security_lead", "compliance_committee"],
+      "status": "active",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "description": "三级审批链：部门负责人、数据安全负责人、合规委员会集体审议。"
+    }
+  ]
+}

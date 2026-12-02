@@ -1,0 +1,52 @@
+{
+  "conditions": [
+    {
+      "id": "RC-POLICY-VERSION",
+      "trigger": "policy_version_changed",
+      "name": "制度版本换版",
+      "description": "例外所引用的制度发布新版本时，未提交草稿失效并重算替代方案；已批准例外须按新版本触发复审，复审通过前中止有效。",
+      "appliesTo": ["draft", "approved_exception"],
+      "action": "rereview",
+      "enabled": true
+    },
+    {
+      "id": "RC-AUTHORITY-CHANGE",
+      "trigger": "approval_authority_changed",
+      "name": "审批权限调整",
+      "description": "审批权限主体或审批层级发生变化时，草稿继承的审批有效期与权限快照失效，需重新引用；已批准例外由新权限主体复审确认。",
+      "appliesTo": ["draft", "approved_exception"],
+      "action": "rereview",
+      "enabled": true
+    },
+    {
+      "id": "RC-RISK-THRESHOLD",
+      "trigger": "risk_threshold",
+      "name": "风险指标越限",
+      "description": "例外运行期间风险监测指标达到阈值（如月度异常访问次数 ≥ 3）时，自动触发复审，不再继续有效。",
+      "appliesTo": ["approved_exception"],
+      "action": "rereview",
+      "enabled": true,
+      "metric": "monthly_abnormal_access",
+      "threshold": 3
+    },
+    {
+      "id": "RC-SCOPE-CHANGE",
+      "trigger": "scope_expanded",
+      "name": "例外范围扩大",
+      "description": "例外涉及的人员、数据范围或操作类型超出原批准范围时，必须重新提交并触发复审。",
+      "appliesTo": ["approved_exception"],
+      "action": "rereview",
+      "enabled": true
+    },
+    {
+      "id": "RC-PERIODIC",
+      "trigger": "scheduled_review",
+      "name": "定期复审到期",
+      "description": "按制度要求对持续有效的例外每 30 天开展一次定期复审，确认控制措施仍然有效。",
+      "appliesTo": ["approved_exception"],
+      "action": "rereview",
+      "enabled": true,
+      "intervalDays": 30
+    }
+  ]
+}

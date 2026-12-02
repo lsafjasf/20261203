@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>例外申请与复审工作台 · 制度版本继承</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">例</div>
+    <div>
+      <h1>例外申请与复审工作台</h1>
+      <p class="subtitle">草稿继承制度版本与审批有效期 · 政策/权限变化自动失效并重算替代方案 · 条件变化触发复审</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span id="healthBadge" class="badge badge-muted">后端检测中…</span>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="主导航">
+  <button class="tab active" data-tab="policy">制度引用与情景模拟</button>
+  <button class="tab" data-tab="drafts">例外草稿</button>
+  <button class="tab" data-tab="applications">申请审批</button>
+  <button class="tab" data-tab="reviews">批准与复审</button>
+  <button class="tab" data-tab="events">审计日志</button>
+</nav>
+
+<main>
+  <section class="tab-panel active" id="tab-policy">
+    <div class="grid-2">
+      <div class="panel">
+        <h2>政策引用 <code>data/policies.json</code></h2>
+        <p class="hint">例外申请必须引用制度版本与生效期；草稿创建时继承当前版本、审批权限与审批有效期。</p>
+        <div id="policyCards" class="card-list"></div>
+      </div>
+      <div class="panel">
+        <h2>复审条件 <code>data/review_conditions.json</code></h2>
+        <div id="conditionList" class="condition-list"></div>
+        <h2 class="mt">情景模拟（本地事件）</h2>
+        <div class="control-box">
+          <p class="hint">模拟外部政策或审批权限变化：相关草稿失效、按新引用重算替代方案并保留原引用；匹配的已批准例外开立复审。</p>
+          <div class="btn-row">
+            <button class="btn btn-warn" id="btnPolicyChange">模拟制度换版（发布下一版本）</button>
+            <button class="btn btn-warn" id="btnAuthorityChange">模拟审批权限变更</button>
+            <button class="btn btn-ghost" id="btnReset">重置演示数据</button>
+          </div>
+          <div id="controlResult" class="control-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>推荐演示路径</h2>
+      <ol class="steps">
+        <li>在「例外草稿」新建草稿，查看自动继承的制度版本、生效期、审批有效期，以及本地 mock 的替代方案与影响说明。</li>
+        <li>回到本页点击「模拟制度换版」：草稿标记为已失效，原引用保留，替代方案按新版本重算。</li>
+        <li>在草稿详情点击「重新引用最新版本」，然后提交申请；在「申请审批」填写审批人并通过。</li>
+        <li>在「批准与复审」对生效例外模拟风险越限 / 范围扩大 / 定期复审，或再次模拟审批权限变更。</li>
+        <li>复审裁决通过则按当前制度重设审批有效期并恢复有效；驳回则例外撤销。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-drafts">
+    <div class="grid-2">
+      <div class="panel">
+        <h2>新建例外草稿</h2>
+        <form id="draftForm" class="form">
+          <label>例外标题
+            <input name="title" required maxlength="120" placeholder="例：生产环境客户数据导出至分析团队">
+          </label>
+          <div class="form-row">
+            <label>申请人
+              <input name="applicant" required maxlength="40" placeholder="张三">
+            </label>
+            <label>申请部门
+              <input name="department" required maxlength="60" placeholder="数据分析部">
+            </label>
+          </div>
+          <label>业务主题（mock 替代方案键）
+            <select name="topic" id="topicSelect" required></select>
+          </label>
+          <label>例外理由
+            <textarea name="reason" rows="3" required maxlength="500" placeholder="说明业务必要性，以及常规控制无法满足的原因"></textarea>
+          </label>
+          <label>例外范围
+            <textarea name="scope" rows="2" required maxlength="500" placeholder="涉及人员、数据字段、时间窗口与操作类型"></textarea>
+          </label>
+          <div class="inherit-preview" id="inheritPreview">正在加载继承引用…</div>
+          <button class="btn btn-primary" type="submit">创建草稿（继承制度版本与审批有效期）</button>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>草稿列表 <span class="hint" id="draftCount"></span></h2>
+        <div class="filter-row" id="draftFilters">
+          <button type="button" class="chip active" data-draft-filter="">全部</button>
+          <button type="button" class="chip" data-draft-filter="draft">草稿</button>
+          <button type="button" class="chip" data-draft-filter="stale">已失效</button>
+          <button type="button" class="chip" data-draft-filter="rebased">已重新引用</button>
+          <button type="button" class="chip" data-draft-filter="submitted">已提交</button>
+        </div>
+        <div id="draftList" class="card-list"></div>
+      </div>
+    </div>
+    <div class="panel" id="draftDetailPanel" hidden></div>
+  </section>
+
+  <section class="tab-panel" id="tab-applications">
+    <div class="panel">
+      <h2>例外申请与审批</h2>
+      <p class="hint">每份申请冻结提交时引用的制度版本与生效期；审批通过后生成带审批有效期的例外。</p>
+      <div id="applicationList" class="card-list"></div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-reviews">
+    <div class="panel">
+      <h2>已批准例外（审批有效期）</h2>
+      <div id="exceptionList" class="card-list"></div>
+    </div>
+    <div class="panel">
+      <h2>复审任务（条件变化触发）</h2>
+      <p class="hint">复审未裁决前例外状态为“复审中”，不继续有效。</p>
+      <div id="reviewList" class="card-list"></div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-events">
+    <div class="panel">
+      <h2>审计日志</h2>
+      <div id="eventList" class="timeline"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden role="status"></div>
+<script src="app.js" defer></script>
+<script src="views-drafts.js" defer></script>
+<script src="views-flow.js" defer></script>
+<script src="app-init.js" defer></script>
+</body>
+</html>
