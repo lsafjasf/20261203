@@ -1,0 +1,4 @@
+example.com/audit v2.3.0 h1:mockAuditSnapshot230
+example.com/audit v2.3.0/go.mod h1:mockAuditMod230
+example.com/money v1.0.0 h1:mockMoneySnapshot100
+example.com/money v1.0.0/go.mod h1:mockMoneyMod100

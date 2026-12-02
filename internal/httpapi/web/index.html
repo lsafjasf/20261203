@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Codexplain · 符号绑定解释</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="page-grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span>{</span><span>}</span></div>
+      <div>
+        <p class="eyebrow">CODE INTELLIGENCE</p>
+        <h1>Codexplain</h1>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <div class="snapshot-chip" id="snapshot-chip">
+        <span class="pulse"></span>
+        <span id="snapshot-label">正在读取快照…</span>
+      </div>
+      <a class="ghost-button" href="/api/state" target="_blank" rel="noreferrer">状态 JSON</a>
+      <button class="ghost-button" id="reindex-button" type="button">重新索引</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar" aria-label="符号列表">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">SYMBOL GRAPH</p>
+          <h2>符号图</h2>
+        </div>
+        <span class="count-badge" id="symbol-count">0</span>
+      </div>
+      <label class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="symbol-search" type="search" placeholder="搜索函数、文件或 ID" autocomplete="off">
+      </label>
+      <div class="filter-row" role="group" aria-label="解释状态筛选">
+        <button class="filter-chip active" type="button" data-filter="all">全部</button>
+        <button class="filter-chip" type="button" data-filter="fresh">最新</button>
+        <button class="filter-chip" type="button" data-filter="stale">受影响</button>
+        <button class="filter-chip" type="button" data-filter="missing">待生成</button>
+      </div>
+      <div class="symbol-list" id="symbol-list"></div>
+      <div class="sidebar-foot">
+        <div class="stat-row"><span>最新缓存</span><strong id="stat-fresh">0</strong></div>
+        <div class="stat-row"><span>受影响</span><strong id="stat-stale">0</strong></div>
+        <div class="stat-row"><span>人工补充</span><strong id="stat-notes">0</strong></div>
+      </div>
+    </aside>
+
+    <section class="detail-pane" id="detail-pane" aria-live="polite">
+      <div class="empty-state">
+        <div class="empty-glyph">{ }</div>
+        <h2>选择符号查看解释</h2>
+        <p>每份解释都绑定符号标识、文件版本和依赖快照。</p>
+      </div>
+    </section>
+
+    <aside class="inspector" aria-label="依赖与影响分析">
+      <section class="inspector-card dependency-card">
+        <div class="panel-heading compact">
+          <div>
+            <p class="eyebrow">DEPENDENCY SNAPSHOT</p>
+            <h2>依赖快照</h2>
+          </div>
+          <span class="mini-tag" id="dependency-digest">—</span>
+        </div>
+        <div id="dependency-list" class="dependency-list"></div>
+        <form id="upgrade-form" class="upgrade-form">
+          <label>
+            <span>模拟依赖升级</span>
+            <select id="upgrade-name" required></select>
+          </label>
+          <div class="inline-field">
+            <input id="upgrade-version" type="text" placeholder="v1.1.0" required>
+            <button class="primary-button small" type="submit">升级</button>
+          </div>
+          <p class="field-hint">升级只改变快照并标出受影响解释，不重写源码。</p>
+        </form>
+      </section>
+
+      <section class="inspector-card affected-card">
+        <div class="panel-heading compact">
+          <div>
+            <p class="eyebrow">IMPACT ANALYSIS</p>
+            <h2>受影响解释</h2>
+          </div>
+          <span class="count-badge coral" id="affected-count">0</span>
+        </div>
+        <div id="affected-list" class="affected-list"></div>
+        <button class="primary-button wide" id="regenerate-button" type="button" disabled>
+          重算受影响说明
+        </button>
+      </section>
+
+      <section class="inspector-card event-card">
+        <div class="panel-heading compact">
+          <div>
+            <p class="eyebrow">AUDIT TRAIL</p>
+            <h2>最近事件</h2>
+          </div>
+        </div>
+        <div id="event-list" class="event-list"></div>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
