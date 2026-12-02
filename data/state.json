@@ -1,0 +1,475 @@
+{
+  "tasks": {
+    "t-13b56086": {
+      "id": "t-13b56086",
+      "name": "崩溃恢复",
+      "total_shards": 6,
+      "fail_rate": 0,
+      "status": "succeeded",
+      "done_shards": 6,
+      "failed_shards": 0,
+      "canceled_shards": 0,
+      "total_tokens": 15405,
+      "total_cost_milli": 30810,
+      "created_at": "2026-12-03T03:36:40.639668332+08:00",
+      "finished_at": "2026-12-03T03:37:05.304244999+08:00",
+      "shards": [
+        {
+          "index": 0,
+          "status": "done",
+          "attempts": 1,
+          "tokens": 1899,
+          "cost_milli": 3798,
+          "finished_at": "2026-12-03T03:36:41.820688816+08:00"
+        },
+        {
+          "index": 1,
+          "status": "done",
+          "attempts": 1,
+          "tokens": 2553,
+          "cost_milli": 5106,
+          "finished_at": "2026-12-03T03:36:43.609885811+08:00"
+        },
+        {
+          "index": 2,
+          "status": "done",
+          "attempts": 2,
+          "tokens": 3402,
+          "cost_milli": 6804,
+          "finished_at": "2026-12-03T03:37:00.747120843+08:00"
+        },
+        {
+          "index": 3,
+          "status": "done",
+          "attempts": 1,
+          "tokens": 1986,
+          "cost_milli": 3972,
+          "finished_at": "2026-12-03T03:37:02.683440321+08:00"
+        },
+        {
+          "index": 4,
+          "status": "done",
+          "attempts": 1,
+          "tokens": 3292,
+          "cost_milli": 6584,
+          "finished_at": "2026-12-03T03:37:03.528008192+08:00"
+        },
+        {
+          "index": 5,
+          "status": "done",
+          "attempts": 1,
+          "tokens": 2273,
+          "cost_milli": 4546,
+          "finished_at": "2026-12-03T03:37:05.304234485+08:00"
+        }
+      ]
+    },
+    "t-1741405d": {
+      "id": "t-1741405d",
+      "name": "高失败率",
+      "total_shards": 6,
+      "fail_rate": 70,
+      "status": "partial",
+      "done_shards": 4,
+      "failed_shards": 2,
+      "canceled_shards": 0,
+      "total_tokens": 12387,
+      "total_cost_milli": 24774,
+      "fail_reason": "部分分片失败",
+      "fail_advice": "可点击“重试失败分片”仅补跑失败分片",
+      "created_at": "2026-12-03T03:35:16.364466174+08:00",
+      "finished_at": "2026-12-03T03:36:04.932125936+08:00",
+      "shards": [
+        {
+          "index": 0,
+          "status": "done",
+          "attempts": 2,
+          "tokens": 3063,
+          "cost_milli": 6126,
+          "finished_at": "2026-12-03T03:35:19.836076347+08:00"
+        },
+        {
+          "index": 1,
+          "status": "done",
+          "attempts": 2,
+          "tokens": 2557,
+          "cost_milli": 5114,
+          "finished_at": "2026-12-03T03:35:22.698019448+08:00"
+        },
+        {
+          "index": 2,
+          "status": "done",
+          "attempts": 3,
+          "tokens": 3003,
+          "cost_milli": 6006,
+          "finished_at": "2026-12-03T03:35:56.310012399+08:00"
+        },
+        {
+          "index": 3,
+          "status": "failed",
+          "attempts": 3,
+          "fail_reason": "上下文窗口溢出：分片 token 超出模型上限",
+          "fail_advice": "建议调小分片大小后重试该分片",
+          "finished_at": "2026-12-03T03:36:00.47824594+08:00"
+        },
+        {
+          "index": 4,
+          "status": "done",
+          "attempts": 1,
+          "tokens": 3764,
+          "cost_milli": 7528,
+          "finished_at": "2026-12-03T03:35:33.195586496+08:00"
+        },
+        {
+          "index": 5,
+          "status": "failed",
+          "attempts": 3,
+          "fail_reason": "上游超时：模型推理超过 30s 未返回（mock 504）",
+          "fail_advice": "建议重试；若反复出现请拆分该分片",
+          "finished_at": "2026-12-03T03:36:04.93212332+08:00"
+        }
+      ]
+    },
+    "t-3f694f85": {
+      "id": "t-3f694f85",
+      "name": "取消测试",
+      "total_shards": 20,
+      "fail_rate": 0,
+      "status": "canceled",
+      "cancel_requested": true,
+      "done_shards": 4,
+      "failed_shards": 0,
+      "canceled_shards": 16,
+      "total_tokens": 10390,
+      "total_cost_milli": 20780,
+      "created_at": "2026-12-03T03:36:21.315684973+08:00",
+      "finished_at": "2026-12-03T03:36:27.051854688+08:00",
+      "shards": [
+        {
+          "index": 0,
+          "status": "done",
+          "attempts": 1,
+          "tokens": 3377,
+          "cost_milli": 6754,
+          "finished_at": "2026-12-03T03:36:22.62098488+08:00"
+        },
+        {
+          "index": 1,
+          "status": "done",
+          "attempts": 1,
+          "tokens": 2678,
+          "cost_milli": 5356,
+          "finished_at": "2026-12-03T03:36:24.413168829+08:00"
+        },
+        {
+          "index": 2,
+          "status": "done",
+          "attempts": 1,
+          "tokens": 2142,
+          "cost_milli": 4284,
+          "finished_at": "2026-12-03T03:36:25.944181818+08:00"
+        },
+        {
+          "index": 3,
+          "status": "done",
+          "attempts": 1,
+          "tokens": 2193,
+          "cost_milli": 4386,
+          "finished_at": "2026-12-03T03:36:27.051842181+08:00"
+        },
+        {
+          "index": 4,
+          "status": "canceled",
+          "attempts": 0
+        },
+        {
+          "index": 5,
+          "status": "canceled",
+          "attempts": 0
+        },
+        {
+          "index": 6,
+          "status": "canceled",
+          "attempts": 0
+        },
+        {
+          "index": 7,
+          "status": "canceled",
+          "attempts": 0
+        },
+        {
+          "index": 8,
+          "status": "canceled",
+          "attempts": 0
+        },
+        {
+          "index": 9,
+          "status": "canceled",
+          "attempts": 0
+        },
+        {
+          "index": 10,
+          "status": "canceled",
+          "attempts": 0
+        },
+        {
+          "index": 11,
+          "status": "canceled",
+          "attempts": 0
+        },
+        {
+          "index": 12,
+          "status": "canceled",
+          "attempts": 0
+        },
+        {
+          "index": 13,
+          "status": "canceled",
+          "attempts": 0
+        },
+        {
+          "index": 14,
+          "status": "canceled",
+          "attempts": 0
+        },
+        {
+          "index": 15,
+          "status": "canceled",
+          "attempts": 0
+        },
+        {
+          "index": 16,
+          "status": "canceled",
+          "attempts": 0
+        },
+        {
+          "index": 17,
+          "status": "canceled",
+          "attempts": 0
+        },
+        {
+          "index": 18,
+          "status": "canceled",
+          "attempts": 0
+        },
+        {
+          "index": 19,
+          "status": "canceled",
+          "attempts": 0
+        }
+      ]
+    },
+    "t-b8f6820f": {
+      "id": "t-b8f6820f",
+      "name": "全量成功",
+      "total_shards": 4,
+      "fail_rate": 0,
+      "status": "succeeded",
+      "done_shards": 4,
+      "failed_shards": 0,
+      "canceled_shards": 0,
+      "total_tokens": 10396,
+      "total_cost_milli": 20792,
+      "created_at": "2026-12-03T03:34:12.087526439+08:00",
+      "finished_at": "2026-12-03T03:34:51.779493384+08:00",
+      "shards": [
+        {
+          "index": 0,
+          "status": "done",
+          "attempts": 1,
+          "tokens": 2819,
+          "cost_milli": 5638,
+          "finished_at": "2026-12-03T03:34:48.460802248+08:00"
+        },
+        {
+          "index": 1,
+          "status": "done",
+          "attempts": 1,
+          "tokens": 2761,
+          "cost_milli": 5522,
+          "finished_at": "2026-12-03T03:34:49.418393963+08:00"
+        },
+        {
+          "index": 2,
+          "status": "done",
+          "attempts": 1,
+          "tokens": 3045,
+          "cost_milli": 6090,
+          "finished_at": "2026-12-03T03:34:50.225469586+08:00"
+        },
+        {
+          "index": 3,
+          "status": "done",
+          "attempts": 1,
+          "tokens": 1771,
+          "cost_milli": 3542,
+          "finished_at": "2026-12-03T03:34:51.779475237+08:00"
+        }
+      ]
+    }
+  },
+  "billing": [
+    {
+      "key": "t-b8f6820f#0",
+      "task_id": "t-b8f6820f",
+      "task_name": "全量成功",
+      "shard": 0,
+      "tokens": 2819,
+      "cost_milli": 5638,
+      "billed_at": "2026-12-03T03:34:48.460812017+08:00"
+    },
+    {
+      "key": "t-b8f6820f#1",
+      "task_id": "t-b8f6820f",
+      "task_name": "全量成功",
+      "shard": 1,
+      "tokens": 2761,
+      "cost_milli": 5522,
+      "billed_at": "2026-12-03T03:34:49.418428808+08:00"
+    },
+    {
+      "key": "t-b8f6820f#2",
+      "task_id": "t-b8f6820f",
+      "task_name": "全量成功",
+      "shard": 2,
+      "tokens": 3045,
+      "cost_milli": 6090,
+      "billed_at": "2026-12-03T03:34:50.225495358+08:00"
+    },
+    {
+      "key": "t-b8f6820f#3",
+      "task_id": "t-b8f6820f",
+      "task_name": "全量成功",
+      "shard": 3,
+      "tokens": 1771,
+      "cost_milli": 3542,
+      "billed_at": "2026-12-03T03:34:51.779493052+08:00"
+    },
+    {
+      "key": "t-1741405d#0",
+      "task_id": "t-1741405d",
+      "task_name": "高失败率",
+      "shard": 0,
+      "tokens": 3063,
+      "cost_milli": 6126,
+      "billed_at": "2026-12-03T03:35:19.836086542+08:00"
+    },
+    {
+      "key": "t-1741405d#1",
+      "task_id": "t-1741405d",
+      "task_name": "高失败率",
+      "shard": 1,
+      "tokens": 2557,
+      "cost_milli": 5114,
+      "billed_at": "2026-12-03T03:35:22.698029681+08:00"
+    },
+    {
+      "key": "t-1741405d#4",
+      "task_id": "t-1741405d",
+      "task_name": "高失败率",
+      "shard": 4,
+      "tokens": 3764,
+      "cost_milli": 7528,
+      "billed_at": "2026-12-03T03:35:33.19559836+08:00"
+    },
+    {
+      "key": "t-1741405d#2",
+      "task_id": "t-1741405d",
+      "task_name": "高失败率",
+      "shard": 2,
+      "tokens": 3003,
+      "cost_milli": 6006,
+      "billed_at": "2026-12-03T03:35:56.310022101+08:00"
+    },
+    {
+      "key": "t-3f694f85#0",
+      "task_id": "t-3f694f85",
+      "task_name": "取消测试",
+      "shard": 0,
+      "tokens": 3377,
+      "cost_milli": 6754,
+      "billed_at": "2026-12-03T03:36:22.62100114+08:00"
+    },
+    {
+      "key": "t-3f694f85#1",
+      "task_id": "t-3f694f85",
+      "task_name": "取消测试",
+      "shard": 1,
+      "tokens": 2678,
+      "cost_milli": 5356,
+      "billed_at": "2026-12-03T03:36:24.413180453+08:00"
+    },
+    {
+      "key": "t-3f694f85#2",
+      "task_id": "t-3f694f85",
+      "task_name": "取消测试",
+      "shard": 2,
+      "tokens": 2142,
+      "cost_milli": 4284,
+      "billed_at": "2026-12-03T03:36:25.944191695+08:00"
+    },
+    {
+      "key": "t-3f694f85#3",
+      "task_id": "t-3f694f85",
+      "task_name": "取消测试",
+      "shard": 3,
+      "tokens": 2193,
+      "cost_milli": 4386,
+      "billed_at": "2026-12-03T03:36:27.051853934+08:00"
+    },
+    {
+      "key": "t-13b56086#0",
+      "task_id": "t-13b56086",
+      "task_name": "崩溃恢复",
+      "shard": 0,
+      "tokens": 1899,
+      "cost_milli": 3798,
+      "billed_at": "2026-12-03T03:36:41.820698589+08:00"
+    },
+    {
+      "key": "t-13b56086#1",
+      "task_id": "t-13b56086",
+      "task_name": "崩溃恢复",
+      "shard": 1,
+      "tokens": 2553,
+      "cost_milli": 5106,
+      "billed_at": "2026-12-03T03:36:43.609895636+08:00"
+    },
+    {
+      "key": "t-13b56086#2",
+      "task_id": "t-13b56086",
+      "task_name": "崩溃恢复",
+      "shard": 2,
+      "tokens": 3402,
+      "cost_milli": 6804,
+      "billed_at": "2026-12-03T03:37:00.74715595+08:00"
+    },
+    {
+      "key": "t-13b56086#3",
+      "task_id": "t-13b56086",
+      "task_name": "崩溃恢复",
+      "shard": 3,
+      "tokens": 1986,
+      "cost_milli": 3972,
+      "billed_at": "2026-12-03T03:37:02.683450164+08:00"
+    },
+    {
+      "key": "t-13b56086#4",
+      "task_id": "t-13b56086",
+      "task_name": "崩溃恢复",
+      "shard": 4,
+      "tokens": 3292,
+      "cost_milli": 6584,
+      "billed_at": "2026-12-03T03:37:03.528028119+08:00"
+    },
+    {
+      "key": "t-13b56086#5",
+      "task_id": "t-13b56086",
+      "task_name": "崩溃恢复",
+      "shard": 5,
+      "tokens": 2273,
+      "cost_milli": 4546,
+      "billed_at": "2026-12-03T03:37:05.30424473+08:00"
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>长上下文批处理队列</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+         background: #f4f6f8; color: #1f2933; padding: 24px; }
+  h1 { font-size: 20px; margin-bottom: 16px; }
+  h2 { font-size: 15px; margin: 20px 0 10px; color: #52606d; }
+  .card { background: #fff; border: 1px solid #e4e7eb; border-radius: 8px;
+          padding: 16px; margin-bottom: 16px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  input, button { font-size: 13px; padding: 6px 10px; border: 1px solid #cbd2d9;
+                  border-radius: 6px; }
+  button { background: #2680c2; color: #fff; border-color: #2680c2; cursor: pointer; }
+  button.ghost { background: #fff; color: #52606d; }
+  button.danger { background: #fff; color: #cf1124; border-color: #cf1124; }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #eef1f4; }
+  th { color: #7b8794; font-weight: 600; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px;
+           font-size: 12px; white-space: nowrap; }
+  .st-queued    { background: #e4e7eb; color: #52606d; }
+  .st-running   { background: #b3d7ff; color: #035388; }
+  .st-partial   { background: #ffe3c0; color: #8a4b08; }
+  .st-failed    { background: #ffcfcc; color: #ab091e; }
+  .st-succeeded { background: #c6f7e2; color: #014d40; }
+  .st-canceled  { background: #e4e7eb; color: #7b8794; }
+  .bar { width: 140px; height: 8px; background: #eef1f4; border-radius: 4px;
+         overflow: hidden; display: inline-block; vertical-align: middle; }
+  .bar > i { display: block; height: 100%; background: #2680c2; }
+  .bar > i.partial { background: #f0a35e; }
+  .bar > i.failed  { background: #e12d39; }
+  .bar > i.succeeded { background: #27ab83; }
+  .shards { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+            gap: 4px; margin-top: 8px; }
+  .shard { height: 26px; border-radius: 4px; font-size: 11px; display: flex;
+           align-items: center; justify-content: center; cursor: default;
+           background: #e4e7eb; color: #52606d; }
+  .shard.leased  { background: #b3d7ff; color: #035388; animation: pulse 1s infinite; }
+  .shard.done    { background: #c6f7e2; color: #014d40; }
+  .shard.failed  { background: #ffcfcc; color: #ab091e; }
+  .shard.canceled { background: #f0f1f3; color: #9aa5b1; text-decoration: line-through; }
+  @keyframes pulse { 50% { opacity: .55; } }
+  .muted { color: #7b8794; font-size: 12px; }
+  .fail-info { font-size: 12px; color: #ab091e; margin-top: 6px; }
+  .advice { color: #8a4b08; }
+  #detail:empty { display: none; }
+</style>
+</head>
+<body>
+<h1>长上下文批处理队列</h1>
+
+<div class="card">
+  <div class="row">
+    <input id="name" placeholder="任务名称" style="width:180px">
+    <label class="muted">分片数 <input id="shards" type="number" value="8" min="1" max="200" style="width:70px"></label>
+    <label class="muted">mock 失败率% <input id="failRate" type="number" value="0" min="0" max="100" style="width:60px"></label>
+    <button onclick="createTask()">提交任务</button>
+    <span class="muted">状态保存在服务端，刷新页面自动恢复进度</span>
+  </div>
+</div>
+
+<h2>任务队列</h2>
+<div class="card">
+  <table>
+    <thead><tr>
+      <th>任务</th><th>状态</th><th>进度</th><th>分片(成/败/取消)</th>
+      <th>Tokens</th><th>费用(元)</th><th>操作</th>
+    </tr></thead>
+    <tbody id="tasks"></tbody>
+  </table>
+</div>
+
+<div id="detail" class="card"></div>
+
+<h2>计费留档（billing）</h2>
+<div class="card">
+  <table>
+    <thead><tr><th>时间</th><th>任务</th><th>分片</th><th>Tokens</th><th>费用(元)</th></tr></thead>
+    <tbody id="billing"></tbody>
+  </table>
+</div>
+
+<script>
+const STATUS_TEXT = {
+  queued: "排队中", running: "处理中", partial: "部分完成",
+  failed: "失败", succeeded: "已完成", canceled: "已取消"
+};
+let selectedTask = localStorage.getItem("selectedTask") || null;
+
+async function api(path, opts) {
+  const res = await fetch(path, opts);
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
+async function createTask() {
+  const body = {
+    name: document.getElementById("name").value,
+    shards: parseInt(document.getElementById("shards").value, 10),
+    fail_rate: parseInt(document.getElementById("failRate").value, 10) || 0
+  };
+  await api("/api/tasks", { method: "POST", body: JSON.stringify(body) });
+  refresh();
+}
+
+async function cancelTask(id) {
+  await api("/api/tasks/" + id + "/cancel", { method: "POST" });
+  refresh();
+}
+
+async function retryTask(id) {
+  await api("/api/tasks/" + id + "/retry", { method: "POST" });
+  refresh();
+}
+
+function selectTask(id) {
+  selectedTask = (selectedTask === id) ? null : id;
+  if (selectedTask) localStorage.setItem("selectedTask", selectedTask);
+  else localStorage.removeItem("selectedTask");
+  refresh();
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function renderTasks(tasks) {
+  const tbody = document.getElementById("tasks");
+  if (!tasks.length) {
+    tbody.innerHTML = '<tr><td colspan="7" class="muted">暂无任务</td></tr>';
+    return;
+  }
+  tbody.innerHTML = tasks.map(t => {
+    const pct = t.total_shards
+      ? Math.round(100 * (t.done_shards + t.failed_shards + t.canceled_shards) / t.total_shards)
+      : 0;
+    const active = t.status === "queued" || t.status === "running";
+    const retryable = t.status === "partial" || t.status === "failed";
+    let failHtml = "";
+    if (t.fail_reason) {
+      failHtml = `<div class="fail-info">${esc(t.fail_reason)}` +
+        (t.fail_advice ? ` · <span class="advice">${esc(t.fail_advice)}</span>` : "") + `</div>`;
+    }
+    return `<tr>
+      <td><a href="javascript:selectTask('${t.id}')">${esc(t.name)}</a>
+        <div class="muted">${t.id}</div>${failHtml}</td>
+      <td><span class="badge st-${t.status}">${STATUS_TEXT[t.status] || t.status}</span></td>
+      <td><span class="bar"><i class="${t.status}" style="width:${pct}%"></i></span> ${pct}%</td>
+      <td>${t.done_shards} / ${t.failed_shards} / ${t.canceled_shards}（共 ${t.total_shards}）</td>
+      <td>${t.total_tokens}</td>
+      <td>${(t.total_cost_milli / 1000).toFixed(3)}</td>
+      <td>
+        <button class="danger" ${active ? "" : "disabled"} onclick="cancelTask('${t.id}')">取消</button>
+        <button class="ghost" ${retryable ? "" : "disabled"} onclick="retryTask('${t.id}')">重试失败分片</button>
+      </td>
+    </tr>`;
+  }).join("");
+}
+
+function renderDetail(t) {
+  const box = document.getElementById("detail");
+  if (!t) { box.innerHTML = ""; return; }
+  const cells = t.shards.map(sh => {
+    let title = `分片 #${sh.index} · ${sh.status} · 尝试 ${sh.attempts} 次`;
+    if (sh.status === "done") title += ` · ${sh.tokens} tokens`;
+    if (sh.fail_reason) title += `\n失败原因：${sh.fail_reason}\n恢复建议：${sh.fail_advice}`;
+    return `<div class="shard ${sh.status}" title="${esc(title)}">${sh.index}</div>`;
+  }).join("");
+  const fails = t.shards.filter(sh => sh.status === "failed").map(sh =>
+    `<div class="fail-info">分片 #${sh.index}：${esc(sh.fail_reason)}` +
+    ` · <span class="advice">${esc(sh.fail_advice)}</span></div>`).join("");
+  box.innerHTML = `<h2>任务详情：${esc(t.name)}（${t.id}）</h2>
+    <div class="muted">悬停分片查看状态；执行中分片带呼吸动画（租约 + 心跳续约）</div>
+    <div class="shards">${cells}</div>${fails}`;
+}
+
+function renderBilling(entries) {
+  const tbody = document.getElementById("billing");
+  if (!entries.length) {
+    tbody.innerHTML = '<tr><td colspan="5" class="muted">暂无计费记录</td></tr>';
+    return;
+  }
+  tbody.innerHTML = entries.slice().reverse().map(e => `<tr>
+    <td>${new Date(e.billed_at).toLocaleString()}</td>
+    <td>${esc(e.task_name)} <span class="muted">${e.task_id}</span></td>
+    <td>#${e.shard}</td><td>${e.tokens}</td>
+    <td>${(e.cost_milli / 1000).toFixed(3)}</td>
+  </tr>`).join("");
+}
+
+async function refresh() {
+  try {
+    const [tasks, billing] = await Promise.all([
+      api("/api/tasks"), api("/api/billing")
+    ]);
+    renderTasks(tasks);
+    renderBilling(billing);
+    if (selectedTask) {
+      const t = tasks.find(x => x.id === selectedTask);
+      renderDetail(t || null);
+      if (!t) { selectedTask = null; localStorage.removeItem("selectedTask"); }
+    } else {
+      renderDetail(null);
+    }
+  } catch (e) {
+    console.error("刷新失败", e);
+  }
+}
+
+refresh();
+setInterval(refresh, 1000);
+</script>
+</body>
+</html>
