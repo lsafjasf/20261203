@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Summary</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>代码摘要</h1>
+    <div id="stats" class="stats"></div>
+  </header>
+  <main class="layout">
+    <section class="panel">
+      <h2>提交与基线</h2>
+      <ul id="commits" class="commit-list"></ul>
+    </section>
+    <section class="panel wide">
+      <h2>文件摘要</h2>
+      <table id="files" class="file-table">
+        <thead>
+          <tr>
+            <th>稳定标识</th>
+            <th>路径</th>
+            <th>语言</th>
+            <th>修订</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+  <section id="detail" class="panel detail hidden"></section>
+  <script src="/app.js"></script>
+</body>
+</html>
