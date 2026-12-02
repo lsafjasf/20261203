@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>促销规则员工说明页</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>促销规则员工说明页</h1>
+    <div class="actions">
+      <button id="btn-recompute">重新计算说明</button>
+      <button id="btn-refresh">刷新</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="conflicts-section">
+      <h2>重叠冲突（并列展示）</h2>
+      <div id="conflicts" class="conflict-grid"></div>
+    </section>
+
+    <section>
+      <h2>促销规则</h2>
+      <form id="rule-form" class="rule-form">
+        <input name="name" placeholder="规则名称" required>
+        <input name="priority" type="number" placeholder="优先级" value="1" required>
+        <input name="regions" placeholder="地域(逗号分隔)" required>
+        <label>生效 <input name="start" type="date" required></label>
+        <label>失效 <input name="end" type="date" required></label>
+        <select name="kind">
+          <option value="percent">按百分比结算</option>
+          <option value="fixed">立减</option>
+        </select>
+        <input name="value" type="number" step="0.01" placeholder="优惠值" required>
+        <button type="submit">新增规则</button>
+      </form>
+      <div id="rules"></div>
+    </section>
+
+    <section>
+      <h2>规则说明</h2>
+      <div id="explanations"></div>
+    </section>
+
+    <section>
+      <h2>例外</h2>
+      <div id="exceptions"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
