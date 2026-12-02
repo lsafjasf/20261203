@@ -1,0 +1,8 @@
+/appealguard
+/appealguard-*
+*.tmp
+data/state.json
+data/audit.jsonl
+/tmp/
+__pycache__/
+*.pyc

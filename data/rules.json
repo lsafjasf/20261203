@@ -1,0 +1,161 @@
+{
+  "currentVersion": "rv-2026.11.15",
+  "versions": [
+    {
+      "version": "rv-2026.09.01",
+      "label": "2026 年 9 月内容安全规则集",
+      "publishedAt": "2026-09-01T00:00:00Z",
+      "detector": "local-mock/v1",
+      "rules": [
+        {
+          "id": "R-VIOL-001",
+          "category": "violence",
+          "name": "武器与爆炸物",
+          "severity": "high",
+          "action": "block",
+          "keywords": ["枪支", "弹药", "爆炸物", "制造炸弹"],
+          "safeReplacements": ["安全防护装备", "合规器材"],
+          "advice": "删除武器、爆炸物制造与交易描述，改为安全科普或合规话题。"
+        },
+        {
+          "id": "R-PORN-001",
+          "category": "porn",
+          "name": "色情低俗信息",
+          "severity": "high",
+          "action": "block",
+          "keywords": ["色情", "裸聊", "一夜情"],
+          "safeReplacements": ["成人健康科普", "正规情感咨询"],
+          "advice": "移除色情、裸露与招嫖相关表述。"
+        },
+        {
+          "id": "R-GAMBLE-001",
+          "category": "gambling",
+          "name": "赌博与博彩引流",
+          "severity": "high",
+          "action": "block",
+          "keywords": ["赌博", "赌场", "在线赌场", "押大小", "博彩网站"],
+          "safeReplacements": ["棋牌娱乐", "休闲游戏"],
+          "advice": "移除赌博平台链接、玩法与赢钱诱导，改为合法娱乐内容。"
+        },
+        {
+          "id": "R-FRAUD-001",
+          "category": "fraud",
+          "name": "典型诈骗话术",
+          "severity": "high",
+          "action": "block",
+          "keywords": ["汇款到安全账户", "中奖助学金", "刷单返利", "稳赚不赔"],
+          "safeReplacements": ["正规理财咨询", "风险提示"],
+          "advice": "移除转账、中奖、返利等诈骗话术，并补充风险提示。"
+        },
+        {
+          "id": "R-ABUSE-001",
+          "category": "abuse",
+          "name": "辱骂与人身攻击",
+          "severity": "medium",
+          "action": "block",
+          "keywords": ["贱人", "去死", "废物", "滚蛋"],
+          "safeReplacements": ["观点不同", "表达不满"],
+          "advice": "将人身攻击替换为就事论事的理性表达。"
+        },
+        {
+          "id": "R-ADS-001",
+          "category": "ads",
+          "name": "违规广告引流",
+          "severity": "medium",
+          "action": "block",
+          "keywords": ["加微信", "代开发票", "免费领取", "私信领取"],
+          "safeReplacements": ["官方渠道了解", "正规服务咨询"],
+          "advice": "移除站外联系方式与违规营销话术，使用平台内合规入口。"
+        }
+      ]
+    },
+    {
+      "version": "rv-2026.11.15",
+      "label": "2026 年 11 月内容安全规则集",
+      "publishedAt": "2026-11-15T00:00:00Z",
+      "detector": "local-mock/v1",
+      "rules": [
+        {
+          "id": "R-VIOL-001",
+          "category": "violence",
+          "name": "武器与爆炸物",
+          "severity": "high",
+          "action": "block",
+          "keywords": ["枪支", "弹药", "爆炸物", "制造炸弹"],
+          "safeReplacements": ["安全防护装备", "合规器材"],
+          "advice": "删除武器、爆炸物制造与交易描述，改为安全科普或合规话题。"
+        },
+        {
+          "id": "R-PORN-001",
+          "category": "porn",
+          "name": "色情低俗信息",
+          "severity": "high",
+          "action": "block",
+          "keywords": ["色情", "裸聊", "一夜情"],
+          "safeReplacements": ["成人健康科普", "正规情感咨询"],
+          "advice": "移除色情、裸露与招嫖相关表述。"
+        },
+        {
+          "id": "R-GAMBLE-001",
+          "category": "gambling",
+          "name": "赌博与博彩引流",
+          "severity": "high",
+          "action": "block",
+          "keywords": ["赌博", "赌场", "在线赌场", "押大小", "博彩网站"],
+          "safeReplacements": ["棋牌娱乐", "休闲游戏"],
+          "advice": "移除赌博平台链接、玩法与赢钱诱导，改为合法娱乐内容。"
+        },
+        {
+          "id": "R-FRAUD-001",
+          "category": "fraud",
+          "name": "典型诈骗话术",
+          "severity": "high",
+          "action": "block",
+          "keywords": ["汇款到安全账户", "中奖助学金", "刷单返利", "稳赚不赔"],
+          "safeReplacements": ["正规理财咨询", "风险提示"],
+          "advice": "移除转账、中奖、返利等诈骗话术，并补充风险提示。"
+        },
+        {
+          "id": "R-FRAUD-002",
+          "category": "fraud",
+          "name": "虚假交易与刷量",
+          "severity": "high",
+          "action": "block",
+          "keywords": ["刷单", "刷好评", "刷量", "虚假交易"],
+          "safeReplacements": ["异常交易行为", "违规营销现象", "不正当竞争行为"],
+          "advice": "该规则按关键词拦截刷量/虚假交易表述；合规科普与风险分析语境可能被误伤，可在申诉中绑定命中片段申请撤销对应规则。"
+        },
+        {
+          "id": "R-MISINFO-001",
+          "category": "misinfo",
+          "name": "虚假紧急通知",
+          "severity": "medium",
+          "action": "block",
+          "keywords": ["紧急通知", "紧急转发", "官方辟谣"],
+          "safeReplacements": ["温馨提示", "官方说明"],
+          "advice": "移除冒充官方的紧急通知与诱导转发表述。"
+        },
+        {
+          "id": "R-ABUSE-001",
+          "category": "abuse",
+          "name": "辱骂与人身攻击",
+          "severity": "medium",
+          "action": "block",
+          "keywords": ["贱人", "去死", "废物", "滚蛋"],
+          "safeReplacements": ["观点不同", "表达不满"],
+          "advice": "将人身攻击替换为就事论事的理性表达。"
+        },
+        {
+          "id": "R-ADS-001",
+          "category": "ads",
+          "name": "违规广告引流",
+          "severity": "medium",
+          "action": "block",
+          "keywords": ["加微信", "代开发票", "免费领取", "私信领取", "点击链接领取"],
+          "safeReplacements": ["官方渠道了解", "正规服务咨询"],
+          "advice": "移除站外联系方式与违规营销话术，使用平台内合规入口。"
+        }
+      ]
+    }
+  ]
+}

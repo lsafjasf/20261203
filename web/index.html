@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>内容安全申诉工作台 · AppealGuard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🛡️</span>
+      <div>
+        <h1>内容安全申诉工作台</h1>
+        <p class="subtitle">绑定原输出 · 规则版本 · 命中片段 ｜ Go 1.24 标准库 · 原生 HTML/JS · JSON 落盘</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span id="health-dot" class="dot dot-unknown" title="服务状态"></span>
+      <span id="health-text" class="muted">连接中…</span>
+      <label class="actor-box">操作人
+        <input id="actor-name" type="text" placeholder="审核人/申诉人" autocomplete="off">
+      </label>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="appeal">① 提交申诉（修改受影响片段）</button>
+    <button class="tab" data-tab="review">② 审核决定（并发唯一终裁）</button>
+    <button class="tab" data-tab="rules">③ 规则版本与回滚</button>
+    <button class="tab" data-tab="audit">④ 操作与决定历史</button>
+  </nav>
+
+  <main>
+    <section id="tab-appeal" class="panel active">
+      <div class="layout-two">
+        <div class="card">
+          <h2>被拦截的原输出</h2>
+          <p class="hint">选择一条拦截记录；申诉会自动绑定其原输出、规则版本与全部命中片段。</p>
+          <div id="output-list" class="item-list"><div class="loading">加载中…</div></div>
+        </div>
+        <div class="card" id="output-detail-card">
+          <h2>原输出与受影响片段编辑</h2>
+          <div id="output-detail"><div class="loading">请选择左侧记录</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-review" class="panel">
+      <div class="layout-two review-layout">
+        <div class="card">
+          <h2>申诉队列</h2>
+          <div class="row-actions">
+            <button class="btn btn-ghost" id="btn-refresh-appeals">刷新</button>
+          </div>
+          <div id="appeal-list" class="item-list"><div class="loading">加载中…</div></div>
+        </div>
+        <div class="card">
+          <h2>申诉详情与决定</h2>
+          <div id="appeal-detail"><div class="loading">请选择左侧申诉</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-rules" class="panel">
+      <div class="card">
+        <h2>规则版本目录（不可变快照）</h2>
+        <div id="rules-view"><div class="loading">加载中…</div></div>
+      </div>
+      <div class="card">
+        <h2>规则回滚</h2>
+        <p class="hint">回滚只切换当前生效的规则版本指针，并追加回滚记录；<strong>不会改写</strong>任何申诉绑定的规则版本、原输出或决定历史。</p>
+        <div id="rollback-form" class="form-row"></div>
+        <div id="rollback-history"></div>
+      </div>
+    </section>
+
+    <section id="tab-audit" class="panel">
+      <div class="card">
+        <h2>操作人与决定历史（audit.jsonl）</h2>
+        <div class="row-actions">
+          <button class="btn btn-ghost" id="btn-refresh-audit">刷新</button>
+          <label class="check"><input type="checkbox" id="audit-auto"> 5 秒自动刷新</label>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="audit-table">
+            <thead><tr><th>时间(UTC)</th><th>操作</th><th>操作人</th><th>详情</th></tr></thead>
+            <tbody><tr><td colspan="4" class="loading">加载中…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
