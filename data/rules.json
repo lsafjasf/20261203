@@ -1,0 +1,148 @@
+[
+  {
+    "id": "rule-order-vip",
+    "name": "大额 VIP 订单优先跟进",
+    "description": "当订单金额超过 1000 元且客户等级为 VIP 时，通知客服主管优先跟进",
+    "status": "enabled",
+    "priority": 80,
+    "trigger": {
+      "event": "order.created",
+      "eventLabel": "订单创建",
+      "conditions": [
+        {
+          "field": "amount",
+          "label": "订单金额",
+          "operator": "gt",
+          "value": "1000",
+          "unit": "元"
+        },
+        {
+          "field": "customer_tier",
+          "label": "客户等级",
+          "operator": "eq",
+          "value": "VIP"
+        }
+      ]
+    },
+    "action": {
+      "type": "notify",
+      "target": "客服主管",
+      "detail": "通知客服主管优先跟进"
+    },
+    "version": 1,
+    "createdAt": "2026-12-02T20:35:47.414671413Z",
+    "updatedAt": "2026-12-02T20:35:47.414671413Z"
+  },
+  {
+    "id": "rule-payment-fail",
+    "name": "支付多次失败升级",
+    "description": "当支付连续 3 次失败时，升级为 P1 高优先级工单",
+    "status": "enabled",
+    "priority": 90,
+    "trigger": {
+      "event": "payment.failed",
+      "eventLabel": "支付失败",
+      "conditions": [
+        {
+          "field": "failure_count",
+          "label": "连续失败次数",
+          "operator": "gte",
+          "value": "3",
+          "unit": "次"
+        }
+      ]
+    },
+    "action": {
+      "type": "escalate",
+      "target": "P1 高优先级工单",
+      "detail": "升级为 P1 高优先级工单"
+    },
+    "version": 1,
+    "createdAt": "2026-12-02T20:35:47.414671413Z",
+    "updatedAt": "2026-12-02T20:35:47.414671413Z"
+  },
+  {
+    "id": "rule-ticket-sla",
+    "name": "工单超时转售后",
+    "description": "当工单超过 24 小时未响应时，分配给售后组",
+    "status": "enabled",
+    "priority": 70,
+    "trigger": {
+      "event": "ticket.no_response",
+      "eventLabel": "工单超时未响应",
+      "conditions": [
+        {
+          "field": "waiting_hours",
+          "label": "未响应时长",
+          "operator": "gte",
+          "value": "24",
+          "unit": "小时"
+        }
+      ]
+    },
+    "action": {
+      "type": "assign",
+      "target": "售后组",
+      "detail": "分配给售后组"
+    },
+    "version": 1,
+    "createdAt": "2026-12-02T20:35:47.414671413Z",
+    "updatedAt": "2026-12-02T20:35:47.414671413Z"
+  },
+  {
+    "id": "rule-stock-low",
+    "name": "库存低于安全线预警",
+    "description": "当库存低于 10 件时，通知采购组补货",
+    "status": "enabled",
+    "priority": 60,
+    "trigger": {
+      "event": "inventory.low",
+      "eventLabel": "库存不足",
+      "conditions": [
+        {
+          "field": "stock",
+          "label": "可售库存",
+          "operator": "lt",
+          "value": "10",
+          "unit": "件"
+        }
+      ]
+    },
+    "action": {
+      "type": "notify",
+      "target": "采购组",
+      "detail": "通知采购组补货"
+    },
+    "version": 1,
+    "createdAt": "2026-12-02T20:35:47.414671413Z",
+    "updatedAt": "2026-12-02T20:35:47.414671413Z"
+  },
+  {
+    "id": "rule-refund-review",
+    "name": "退款财务复核",
+    "description": "当退款金额超过 500 元时，通知财务组复核",
+    "status": "staged",
+    "priority": 60,
+    "trigger": {
+      "event": "order.refunded",
+      "eventLabel": "订单退款",
+      "conditions": [
+        {
+          "field": "amount",
+          "label": "订单金额",
+          "operator": "gt",
+          "value": "500",
+          "unit": "元"
+        }
+      ]
+    },
+    "action": {
+      "type": "notify",
+      "target": "财务组",
+      "detail": "通知财务组复核"
+    },
+    "version": 0,
+    "createdAt": "2026-12-02T20:35:47.414671413Z",
+    "updatedAt": "2026-12-02T20:35:47.414671413Z"
+  }
+]

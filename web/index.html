@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Rulecraft · 自动化规则工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <strong>Rulecraft</strong>
+          <small>自动化规则工作台</small>
+        </div>
+      </div>
+      <div class="topbar-center">
+        <span class="env-badge"><i></i> 本地环境</span>
+        <span class="topbar-note">自然语言 → 可审计规则</span>
+      </div>
+      <button class="archive-chip" id="archiveButton" type="button">
+        <span class="archive-icon" aria-hidden="true">↗</span>
+        <span><b id="versionCount">0</b> 个版本</span>
+        <span class="divider"></span>
+        <span><b id="hitCount">0</b> 条命中</span>
+      </button>
+    </header>
+
+    <div class="workspace">
+      <aside class="library">
+        <div class="library-head">
+          <div>
+            <p class="eyebrow">RULE LIBRARY</p>
+            <h1>规则库</h1>
+          </div>
+          <button class="new-rule" id="newRuleButton" type="button" aria-label="新建规则">＋</button>
+        </div>
+        <div class="filter-tabs" role="tablist" aria-label="规则状态筛选">
+          <button class="filter-tab active" data-filter="all" type="button">全部</button>
+          <button class="filter-tab" data-filter="enabled" type="button">已启用</button>
+          <button class="filter-tab" data-filter="staged" type="button">待启用</button>
+          <button class="filter-tab" data-filter="draft" type="button">草稿</button>
+        </div>
+        <div class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input id="ruleSearch" type="search" placeholder="搜索规则名称或动作" autocomplete="off">
+        </div>
+        <div class="rule-list" id="ruleList" aria-live="polite"></div>
+        <div class="library-foot">
+          <span class="pulse-dot"></span>
+          <span>JSON 归档已连接</span>
+          <code>./data</code>
+        </div>
+      </aside>
+
+      <main class="editor">
+        <div class="editor-scroll">
+          <div class="editor-head">
+            <div class="breadcrumb"><span>规则库</span><b>/</span><span id="breadcrumbName">编辑器</span></div>
+            <div class="editor-title-row">
+              <div class="title-fields">
+                <input class="rule-title" id="ruleTitle" aria-label="规则名称" placeholder="规则名称">
+                <p id="ruleSubline">用自然语言描述业务意图，或直接调整结构。</p>
+              </div>
+              <div class="editor-status">
+                <span class="dirty-flag" id="dirtyFlag" hidden>未保存</span>
+                <span class="status-pill" id="editorStatus">草稿</span>
+              </div>
+            </div>
+          </div>
+
+          <section class="composer-card">
+            <div class="card-kicker">
+              <div><span class="step-index">01</span><span>自然语言规则</span></div>
+              <span class="engine-tag">Go stdlib parser</span>
+            </div>
+            <label class="sr-only" for="nlInput">自然语言规则描述</label>
+            <textarea id="nlInput" rows="3" placeholder="例如：当订单金额超过 1000 元且客户等级为 VIP 时，通知客服主管优先跟进"></textarea>
+            <div class="sample-row" id="sampleRow">
+              <span>试试：</span>
+              <button class="sample-chip" type="button" data-sample="当订单金额超过 1000 元且客户等级为 VIP 时，通知客服主管优先跟进">大额 VIP 订单</button>
+              <button class="sample-chip" type="button" data-sample="当支付连续 3 次失败时，升级为 P1 高优先级工单">连续支付失败</button>
+              <button class="sample-chip" type="button" data-sample="当工单超过 24 小时未响应时，分配给售后组">工单 SLA 超时</button>
+              <button class="sample-chip" type="button" data-sample="当高额订单的客户为部分会员时，尽快通知客服处理">模糊规则示例</button>
+            </div>
+            <div class="composer-actions">
+              <p><span class="keyboard-hint">⌘ ↵</span> 解析后仍可逐项修改</p>
+              <button class="parse-button" id="parseButton" type="button">
+                <span class="spark" aria-hidden="true">✦</span> 解析为规则
+              </button>
+            </div>
+            <div class="parse-trace" id="parseTrace" hidden>
+              <div class="trace-head">
+                <div><span class="trace-dot"></span>解析轨迹</div>
+                <div class="confidence"><span id="confidenceLabel">置信度 0%</span><div class="confidence-track"><i id="confidenceBar"></i></div></div>
+              </div>
+              <div class="trace-steps" id="traceSteps"></div>
+            </div>
+          </section>
+
+          <section class="structure-card">
+            <div class="card-kicker">
+              <div><span class="step-index">02</span><span>结构化规则</span></div>
+              <span class="muted-note">可直接编辑字段</span>
+            </div>
+
+            <div class="structure-block">
+              <div class="block-title">
+                <div class="block-icon trigger-icon">↯</div>
+                <div><h2>何时触发</h2><p>选择业务事件并收窄命中范围</p></div>
+              </div>
+              <div class="field-grid">
+                <label class="field">
+                  <span>触发事件</span>
+                  <select id="eventSelect"></select>
+                </label>
+                <label class="field">
+                  <span>规则优先级</span>
+                  <div class="priority-control">
+                    <input id="priorityRange" type="range" min="10" max="100" step="5">
+                    <input id="priorityNumber" type="number" min="1" max="100">
+                    <span class="priority-word" id="priorityWord">标准</span>
+                  </div>
+                </label>
+              </div>
+              <div class="conditions-head">
+                <span>满足条件</span>
+                <button class="text-button" id="addCondition" type="button">＋ 添加条件</button>
+              </div>
+              <div class="condition-list" id="conditionList"></div>
+              <div class="condition-empty" id="conditionEmpty">
+                <span>!</span> 当前没有条件，将命中该事件下的所有数据
+              </div>
+            </div>
+
+            <div class="structure-block action-block">
+              <div class="block-title">
+                <div class="block-icon action-icon">→</div>
+                <div><h2>执行什么</h2><p>定义命中后的单一确定性动作</p></div>
+              </div>
+              <div class="field-grid action-grid">
+                <label class="field">
+                  <span>动作类型</span>
+                  <select id="actionType">
+                    <option value="notify">通知</option>
+                    <option value="assign">分配</option>
+                    <option value="escalate">升级</option>
+                    <option value="tag">打标签</option>
+                    <option value="create_ticket">创建工单</option>
+                    <option value="email">发送邮件</option>
+                    <option value="webhook">调用 Webhook</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>执行目标</span>
+                  <input id="actionTarget" type="text" placeholder="例如：客服主管 / 售后组">
+                </label>
+              </div>
+              <label class="field detail-field">
+                <span>动作说明</span>
+                <input id="actionDetail" type="text" placeholder="给执行者更多上下文">
+              </label>
+            </div>
+          </section>
+
+          <div class="editor-actions">
+            <div class="save-note"><span id="saveNote">修改会自动重新体检</span><span class="autosave-dot"></span></div>
+            <div class="action-buttons">
+              <button class="ghost-button" id="saveDraft" type="button">保存草稿</button>
+              <button class="secondary-button" id="saveStaged" type="button">暂存待启用</button>
+              <button class="primary-button" id="enableRule" type="button"><span>启用规则</span><b>→</b></button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="inspector">
+        <div class="inspector-head">
+          <div>
+            <p class="eyebrow">RULE CHECK</p>
+            <h2>上线前检查</h2>
+          </div>
+          <button class="icon-button" id="recheckButton" type="button" title="重新检查">↻</button>
+        </div>
+        <div class="inspector-tabs" role="tablist" aria-label="检查器面板">
+          <button class="inspector-tab active" data-tab="analysis" type="button">体检 <i id="issueBadge">0</i></button>
+          <button class="inspector-tab" data-tab="preview" type="button">模拟命中</button>
+          <button class="inspector-tab" data-tab="versions" type="button">版本</button>
+        </div>
+
+        <div class="inspector-body">
+          <div class="inspector-panel active" id="panel-analysis">
+            <div class="health-card" id="healthCard">
+              <div class="health-ring"><span id="healthScore">—</span><small>/100</small></div>
+              <div><b id="healthTitle">检查中</b><p id="healthSummary">正在比对已有规则…</p></div>
+            </div>
+            <div class="section-label"><span>发现</span><span id="issueCountLabel">0 项</span></div>
+            <div class="issue-list" id="issueList"></div>
+            <div class="scope-note">
+              <span class="scope-icon">◎</span>
+              <div><b>范围提示</b><p>系统会检查同一事件下金额、等级、次数等条件区间是否重叠，并标出模糊时间或阈值。</p></div>
+            </div>
+          </div>
+
+          <div class="inspector-panel" id="panel-preview">
+            <div class="mock-banner"><span>LOCAL MOCK</span><p>以下示例来自本地 mock，不调用外部服务。</p></div>
+            <div class="preview-toolbar">
+              <span class="section-label"><span>示例事件</span><span id="selectedEventCount">0 / 0</span></span>
+              <button class="text-button" id="toggleAllEvents" type="button">全选</button>
+            </div>
+            <div class="event-picker" id="eventPicker"></div>
+            <button class="preview-button" id="previewButton" type="button"><span>▶</span> 用所选事件预览</button>
+            <div class="preview-summary" id="previewSummary" hidden></div>
+            <div class="preview-results" id="previewResults"></div>
+          </div>
+
+          <div class="inspector-panel" id="panel-versions">
+            <div class="version-hero">
+              <span class="version-big" id="currentVersion">v0</span>
+              <div><b id="versionStatus">尚未启用</b><p>每次启用都会归档完整快照。</p></div>
+            </div>
+            <div class="section-label"><span>版本时间线</span><span id="versionListCount">0 条</span></div>
+            <div class="version-list" id="versionList"></div>
+            <div class="section-label archive-label"><span>最近命中归档</span><span>hits.json</span></div>
+            <div class="hit-list" id="hitList"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="archive-dialog" id="archiveDialog">
+    <div class="dialog-head">
+      <div><p class="eyebrow">LOCAL ARCHIVE</p><h2>JSON 归档</h2></div>
+      <button class="icon-button" id="closeArchive" type="button">×</button>
+    </div>
+    <p class="dialog-copy">规则、启用版本与预览命中均以原子写入方式保存，可在 <code>./data</code> 中审计。</p>
+    <div class="archive-files" id="archiveFiles"></div>
+    <div class="archive-stats" id="archiveStats"></div>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
