@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>缺陷反馈合并审核台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>缺陷反馈合并审核台</h1>
+    <nav>
+      <button class="tab active" data-tab="candidates">候选匹配</button>
+      <button class="tab" data-tab="clusters">合并簇</button>
+      <button class="tab" data-tab="reports">反馈报告</button>
+      <button class="tab" data-tab="snapshots">拆分快照</button>
+      <button class="tab" data-tab="audit">操作审计</button>
+    </nav>
+    <div class="toolbar">
+      <button id="btn-scan">运行增量扫描</button>
+      <span id="scan-status" class="muted"></span>
+    </div>
+  </header>
+
+  <main>
+    <section id="tab-candidates" class="panel active"></section>
+    <section id="tab-clusters" class="panel"></section>
+    <section id="tab-reports" class="panel"></section>
+    <section id="tab-snapshots" class="panel"></section>
+    <section id="tab-audit" class="panel"></section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
