@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多智能体交接面板</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>多智能体交接面板</h1>
+    <p>目标 · 约束 · 证据 · 待确认项 — Go 标准库校验服务</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. 规划代理：生成计划（本地 mock）</h2>
+      <label>目标 <input id="goal" placeholder="要达成的目标"></label>
+      <label>约束（逗号分隔） <input id="constraints" placeholder="仅标准库, 原生 HTML/JS"></label>
+      <button id="btn-plan">请求 mock 规划</button>
+      <pre id="plan-out"></pre>
+    </section>
+
+    <section class="card">
+      <h2>2. 创建交接</h2>
+      <label>负责人 <input id="owner" placeholder="planner-agent"></label>
+      <label>证据（逗号分隔） <input id="evidence" placeholder="日志链接, 测试结果"></label>
+      <label>待确认项（逗号分隔） <input id="pending" placeholder="上线窗口, 回滚方案"></label>
+      <button id="btn-create">创建交接</button>
+      <pre id="create-out"></pre>
+    </section>
+
+    <section class="card">
+      <h2>3. 租约与检查点</h2>
+      <label>交接 ID <input id="hid" placeholder="创建后自动填入"></label>
+      <label>租约持有人 <input id="holder" placeholder="planner-agent"></label>
+      <button id="btn-lease">获取租约</button>
+      <button id="btn-release">释放租约</button>
+      <label>检查点说明 <input id="note" placeholder="已完成约束校验"></label>
+      <button id="btn-checkpoint">提交检查点</button>
+      <button id="btn-perms">写入权限快照</button>
+      <pre id="lease-out"></pre>
+    </section>
+
+    <section class="card">
+      <h2>4. 审阅补充（保留版本）</h2>
+      <label>审阅人 <input id="reviewer" placeholder="reviewer-agent"></label>
+      <label>补充内容 <input id="review-body" placeholder="建议补充回滚证据"></label>
+      <button id="btn-mock-review">请求 mock 审阅</button>
+      <button id="btn-review">追加审阅版本</button>
+      <pre id="review-out"></pre>
+    </section>
+
+    <section class="card">
+      <h2>5. 执行代理（Schema 不兼容则退回）</h2>
+      <button id="btn-execute">执行当前交接</button>
+      <button id="btn-execute-bad">执行伪造 Schema（应退回）</button>
+      <pre id="exec-out"></pre>
+    </section>
+
+    <section class="card">
+      <h2>交接列表</h2>
+      <button id="btn-refresh">刷新</button>
+      <div id="list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
