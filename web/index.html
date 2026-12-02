@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>失败诊断台 · Trace Ledger</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">TL</span>
+      <div>
+        <h1>Trace Ledger</h1>
+        <p>失败诊断 · 环境证据 · 重试差异</p>
+      </div>
+    </div>
+    <form id="code-form" class="code-form" autocomplete="off">
+      <div class="code-form-fields">
+        <label>代码版本
+          <input id="code-revision" name="revision" placeholder="commit / revision" required>
+        </label>
+        <label>分支
+          <input id="code-branch" name="branch" placeholder="branch">
+        </label>
+        <label class="check-label">
+          <input id="code-dirty" name="dirty" type="checkbox">
+          工作区有改动
+        </label>
+      </div>
+      <button class="button secondary" type="submit">切代码版本</button>
+    </form>
+  </header>
+
+  <div class="page">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div>
+          <h2>诊断案例</h2>
+          <p id="meta-line">正在加载服务信息…</p>
+        </div>
+        <button id="new-case-btn" class="button primary" type="button">记录失败</button>
+      </div>
+      <nav id="case-list" class="case-list" aria-label="诊断案例列表"></nav>
+      <div class="sidebar-foot">
+        <span id="meta-engine">stdlib aligner</span>
+        <span id="meta-analyzer">local mock</span>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section id="empty-state" class="empty-state">
+        <div class="empty-icon" aria-hidden="true">⌁</div>
+        <h2>还没有诊断记录</h2>
+        <p>记录一次失败，再追加不同环境或不同代码版本的重试。服务会把堆栈、相关源码段落、证据和修复状态写入 JSON 文件。</p>
+        <button id="empty-new-case" class="button primary" type="button">记录第一次失败</button>
+      </section>
+      <section id="case-view" class="case-view" hidden>
+        <div class="case-head">
+          <div class="case-title">
+            <div id="case-badges" class="badges"></div>
+            <h2 id="case-message"></h2>
+            <p id="case-meta" class="muted"></p>
+          </div>
+          <div class="case-actions">
+            <button id="reanalyze-btn" class="button secondary" type="button">重新分析</button>
+            <button id="download-btn" class="button ghost" type="button">下载 JSON</button>
+          </div>
+        </div>
+
+        <div id="stale-banner" class="stale-banner" hidden>
+          <strong>旧结论已过期</strong>
+          <span id="stale-reason"></span>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="main-column">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>本地 mock 断言</h3>
+                  <p id="analysis-summary" class="muted"></p>
+                </div>
+                <span class="tag mono">local-mock</span>
+              </div>
+              <p id="analysis-reason" class="analysis-reason"></p>
+              <div id="assertions" class="assertion-list"></div>
+              <h4 class="subhead">排查建议</h4>
+              <div id="suggestions" class="suggestion-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>尝试步骤与重试差异</h3>
+                  <p class="muted">每次尝试独立保存环境、代码版本和与上一次重试的差异。</p>
+                </div>
+                <button id="add-attempt-btn" class="button secondary" type="button">追加尝试</button>
+              </div>
+              <div id="attempts" class="timeline"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>复现证据</h3>
+                  <p class="muted">证据只追加，部分重试失败不会覆盖已有记录。</p>
+                </div>
+                <button id="add-evidence-btn" class="button secondary" type="button">追加证据</button>
+              </div>
+              <div id="evidence" class="evidence-grid"></div>
+            </section>
+          </div>
+
+          <div class="side-column">
+            <section class="panel">
+              <div class="panel-head">
+                <h3>修复状态</h3>
+              </div>
+              <form id="repair-form" class="stack-form">
+                <label>状态
+                  <select id="repair-status">
+                    <option value="open">待排查</option>
+                    <option value="investigating">排查中</option>
+                    <option value="fixed">已修复，待验证</option>
+                    <option value="verified">已验证</option>
+                    <option value="needs-reverify">需重新验证</option>
+                  </select>
+                </label>
+                <label>说明
+                  <textarea id="repair-summary" rows="3" placeholder="修复动作、验证方式或阻塞原因"></textarea>
+                </label>
+                <button class="button primary" type="submit">保存修复状态</button>
+              </form>
+              <div id="repair-history" class="repair-history"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h3>环境快照</h3>
+              </div>
+              <div id="environments" class="environment-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h3>出现记录与源码</h3>
+              </div>
+              <div id="occurrences" class="occurrence-list"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="case-dialog" class="dialog">
+    <form id="case-form" method="dialog" class="dialog-form">
+      <div class="dialog-head">
+        <div>
+          <h2>记录失败</h2>
+          <p>错误文本和顶层栈帧共同构成错误指纹；同指纹会归入同一案例。</p>
+        </div>
+        <button class="icon-button" type="button" data-close="case-dialog" aria-label="关闭">×</button>
+      </div>
+      <div class="form-grid">
+        <label class="span-2">错误信息
+          <textarea id="report-message" rows="2" required placeholder="panic: runtime error: invalid memory address or nil pointer dereference"></textarea>
+        </label>
+        <label>错误类型
+          <input id="report-error-type" placeholder="自动从首行推导">
+        </label>
+        <label>错误指纹（可选）
+          <input id="report-signature" placeholder="自定义时需要保持稳定">
+        </label>
+        <label class="span-2">完整堆栈
+          <textarea id="report-stack" rows="8" class="mono-input" placeholder="main.main()&#10;    /path/to/main.go:42 +0x1a"></textarea>
+        </label>
+      </div>
+      <fieldset>
+        <legend>环境</legend>
+        <div class="form-grid compact">
+          <label>环境 ID<input id="env-id" placeholder="prod-linux"></label>
+          <label>OS<input id="env-os" placeholder="linux"></label>
+          <label>架构<input id="env-arch" placeholder="amd64"></label>
+          <label>Go 版本<input id="env-go" placeholder="go1.24.4"></label>
+          <label>服务版本<input id="env-service" placeholder="1.8.2"></label>
+          <label>主机<input id="env-host" placeholder="prod-app-01"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>代码版本</legend>
+        <div class="form-grid compact">
+          <label>Revision<input id="report-revision" placeholder="留空使用当前版本"></label>
+          <label>分支<input id="report-branch" placeholder="main"></label>
+          <label class="check-label fieldset-check">
+            <input id="report-dirty" type="checkbox">
+            工作区有改动
+          </label>
+        </div>
+      </fieldset>
+      <div class="dialog-actions">
+        <button class="button ghost" type="button" data-close="case-dialog">取消</button>
+        <button class="button primary" type="submit">保存失败记录</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="attempt-dialog" class="dialog">
+    <form id="attempt-form" method="dialog" class="dialog-form">
+      <div class="dialog-head">
+        <div>
+          <h2>追加尝试</h2>
+          <p>失败、部分失败、通过和阻塞都会保留；与基线的差异自动计算。</p>
+        </div>
+        <button class="icon-button" type="button" data-close="attempt-dialog" aria-label="关闭">×</button>
+      </div>
+      <div class="form-grid">
+        <label>名称<input id="attempt-name" placeholder="例如：prod 重试 2"></label>
+        <label>结果
+          <select id="attempt-outcome">
+            <option value="failed">失败</option>
+            <option value="partial">部分失败</option>
+            <option value="passed">通过</option>
+            <option value="blocked">阻塞</option>
+          </select>
+        </label>
+        <label class="span-2">步骤 / 命令
+          <textarea id="attempt-step" rows="2" class="mono-input" placeholder="go test ./internal/... -run TestCheckout"></textarea>
+        </label>
+        <label class="span-2">错误输出
+          <textarea id="attempt-error" rows="4" class="mono-input" placeholder="失败时可直接形成一条 log 证据"></textarea>
+        </label>
+        <label>耗时（毫秒）<input id="attempt-duration" type="number" min="0" placeholder="1200"></label>
+        <label>对比基线
+          <select id="attempt-retry"></select>
+        </label>
+        <label>环境
+          <select id="attempt-env"></select>
+        </label>
+        <label>证据类型
+          <select id="attempt-evidence-kind">
+            <option value="log">日志</option>
+            <option value="command">命令输出</option>
+            <option value="snippet">代码片段</option>
+            <option value="metric">指标</option>
+            <option value="note">备注</option>
+          </select>
+        </label>
+        <label class="span-2">额外证据
+          <textarea id="attempt-evidence-content" rows="3" class="mono-input" placeholder="可粘贴关键日志；留空时自动保存错误输出"></textarea>
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button class="button ghost" type="button" data-close="attempt-dialog">取消</button>
+        <button class="button primary" type="submit">保存尝试</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="evidence-dialog" class="dialog narrow">
+    <form id="evidence-form" method="dialog" class="dialog-form">
+      <div class="dialog-head">
+        <div>
+          <h2>追加复现证据</h2>
+          <p>旧证据不可修改，新证据独立记录环境与代码版本。</p>
+        </div>
+        <button class="icon-button" type="button" data-close="evidence-dialog" aria-label="关闭">×</button>
+      </div>
+      <div class="form-grid">
+        <label>关联尝试
+          <select id="evidence-attempt"></select>
+        </label>
+        <label>类型
+          <select id="evidence-kind">
+            <option value="log">日志</option>
+            <option value="command">命令输出</option>
+            <option value="snippet">代码片段</option>
+            <option value="metric">指标</option>
+            <option value="note">备注</option>
+          </select>
+        </label>
+        <label class="span-2">摘要<input id="evidence-summary" placeholder="例如：staging 连接拒绝日志"></label>
+        <label class="span-2">内容
+          <textarea id="evidence-content" rows="8" class="mono-input" required></textarea>
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button class="button ghost" type="button" data-close="evidence-dialog">取消</button>
+        <button class="button primary" type="submit">保存证据</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
