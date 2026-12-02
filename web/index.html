@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>行程方案台 · 交通 / 住宿 / 日程</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>行程方案台</h1>
+    <div class="clock">
+      <span>Mock 当前时间：<b id="mock-now">—</b></span>
+      <button id="btn-advance" type="button">推进 6 小时</button>
+      <button id="btn-refresh" type="button">刷新过期状态</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel plan-panel">
+      <div class="panel-head">
+        <h2 id="plan-name">加载中…</h2>
+        <div id="plan-meta" class="plan-meta"></div>
+      </div>
+
+      <div id="budget-bar" class="budget-bar"></div>
+
+      <div id="validation" class="validation hidden"></div>
+      <div id="conflicts" class="conflicts hidden"></div>
+
+      <table class="items">
+        <thead>
+          <tr>
+            <th>类型</th><th>方案项</th><th>时段</th><th>价格 / 有效期</th>
+            <th>状态</th><th>依赖</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="items-body"></tbody>
+      </table>
+
+      <div class="panel-actions">
+        <button id="btn-validate" type="button">执行预算 / 可用性 / 取消规则校验</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <h3>Mock 控制台（可用性 / 价格 / 时段变化）</h3>
+        <div id="mock-controls" class="mock-controls"></div>
+      </section>
+
+      <section class="panel">
+        <h3>订单（已确认订单保留，含过期与取消记录）</h3>
+        <div id="orders" class="orders"></div>
+      </section>
+
+      <section class="panel">
+        <h3>过期项留痕（expired.json）</h3>
+        <div id="expired" class="expired"></div>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="reschedule-dialog">
+    <form method="dialog">
+      <h3 id="reschedule-title">改期</h3>
+      <p id="reschedule-desc" class="muted"></p>
+      <label>选择新时段
+        <select id="reschedule-slots"></select>
+      </label>
+      <p class="hint">改期会沿依赖关系重算全部冲突；已确认订单不会被改动。</p>
+      <menu>
+        <button value="cancel">取消</button>
+        <button id="reschedule-ok" value="ok" class="primary">确认改期并重算</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
