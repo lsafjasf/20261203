@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>径界 · 资料筛选台</title>
+  <meta name="description" content="可核对、可追溯的自然语言资料筛选">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="径界首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" role="img">
+          <path d="M8 25.5 15.5 9l5 9L26 7l3 11.5L10 30z"></path>
+          <circle cx="25.5" cy="25.5" r="3.2"></circle>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <strong>径界</strong>
+        <small>FILTER ATLAS</small>
+      </span>
+    </a>
+
+    <nav class="view-switch" aria-label="主导航">
+      <button class="nav-tab is-active" data-view="composer" type="button">
+        新建筛选
+      </button>
+      <button class="nav-tab" data-view="results" type="button">
+        结果与快照
+        <span class="nav-count" id="savedCount">0</span>
+      </button>
+    </nav>
+
+    <div class="header-actions">
+      <div class="source-pill" title="当前资料来源版本">
+        <span class="status-dot"></span>
+        <span>资料库</span>
+        <strong id="sourceRevision">v1</strong>
+      </div>
+      <button class="button button-ghost demo-trigger" id="demoToggle" type="button">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M10 2.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15Zm0 3v4.8l3.2 1.9M3 3l2.2.6M17 3l-2.2.6"></path>
+        </svg>
+        演示控制
+      </button>
+      <div class="viewer" title="当前登录账号">
+        <span class="viewer-avatar" id="viewerInitials">LR</span>
+        <span class="viewer-copy">
+          <strong id="viewerName">林然</strong>
+          <small id="viewerRole">客户分析员</small>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="view composer-view" id="composerView">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> 先核对，再执行</p>
+          <h1>把一句话，变成<br><em>可核对的筛选条件。</em></h1>
+          <p class="hero-description">
+            自然语言只负责起草。执行前，你会看到完整的条件树、预计命中范围和每一条本地解释。
+          </p>
+        </div>
+        <ol class="workflow" aria-label="筛选流程">
+          <li class="workflow-step is-current">
+            <span>01</span>
+            <div><strong>描述</strong><small>自然语言起草</small></div>
+          </li>
+          <li class="workflow-step">
+            <span>02</span>
+            <div><strong>核对</strong><small>编辑条件与范围</small></div>
+          </li>
+          <li class="workflow-step">
+            <span>03</span>
+            <div><strong>确认</strong><small>生成可追溯快照</small></div>
+          </li>
+        </ol>
+      </div>
+
+      <section class="query-card" aria-labelledby="queryLabel">
+        <div class="query-head">
+          <label id="queryLabel" for="queryInput">自然语言筛选</label>
+          <span class="mock-badge">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M6.5 4.5h7v3h3v8h-13v-8h3zM8 4.5V2.8h4v1.7M6 10h8M10 8v5"></path>
+            </svg>
+            本地 mock 解释
+          </span>
+        </div>
+        <textarea id="queryInput" rows="3" maxlength="240"
+          placeholder="例如：华东地区，员工超过 500 人，最近 30 天未活跃的重点客户"></textarea>
+        <div class="query-footer">
+          <div class="example-list" id="exampleList" aria-label="示例问法">
+            <span>试试</span>
+          </div>
+          <div class="query-actions">
+            <span class="shortcut-hint"><kbd>⌘</kbd><kbd>↵</kbd> 解析</span>
+            <button class="button button-primary" id="interpretBtn" type="button">
+              <span>解析为条件</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="workbench" id="workbench" hidden aria-label="条件核对工作台">
+        <div class="condition-panel">
+          <header class="panel-head">
+            <div>
+              <p class="eyebrow"><span></span> STEP 02 · REVIEW</p>
+              <h2>可编辑条件树</h2>
+              <p id="interpretSummary">本地 mock 已生成条件，请核对后再执行。</p>
+            </div>
+            <div class="panel-actions">
+              <button class="button button-quiet" id="addConditionBtn" type="button">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"></path></svg>
+                条件
+              </button>
+              <button class="button button-quiet" id="addGroupBtn" type="button">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5h12M4 10h12M4 14.5h7"></path></svg>
+                分组
+              </button>
+            </div>
+          </header>
+
+          <div class="validation-box" id="validationBox" role="alert" hidden></div>
+          <div class="tree-root" id="treeRoot"></div>
+
+          <section class="ambiguity-panel" id="ambiguitySection" hidden>
+            <div class="ambiguity-head">
+              <div class="ambiguity-icon" aria-hidden="true">?</div>
+              <div>
+                <h3>一处表达需要确认</h3>
+                <p>以下解释来自本地 mock，不会发起外部请求。</p>
+              </div>
+            </div>
+            <div id="ambiguityList"></div>
+          </section>
+
+          <footer class="condition-footer">
+            <span class="lock-note">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <rect x="4.5" y="8.5" width="11" height="8" rx="2"></rect>
+                <path d="M7 8.5V6.8a3 3 0 0 1 6 0v1.7"></path>
+              </svg>
+              字段、权限与资料版本将在执行时再次校验
+            </span>
+            <button class="text-button" id="resetTreeBtn" type="button">恢复解释结果</button>
+          </footer>
+        </div>
+
+        <aside class="scope-panel" aria-labelledby="scopeTitle">
+          <div class="scope-topline">
+            <p class="eyebrow" id="scopeTitle">预计范围</p>
+            <span class="live-label"><i></i> 实时预览</span>
+          </div>
+          <div class="scope-number">
+            <strong id="estimateMatched">—</strong>
+            <span>份 / <span id="estimateTotal">—</span> 份资料</span>
+          </div>
+          <div class="scope-track" aria-hidden="true">
+            <span id="scopeBar"></span>
+          </div>
+          <div class="scope-meta">
+            <span id="estimatePercent">预计命中率 —</span>
+            <span id="estimateRevision">资料版本 —</span>
+          </div>
+
+          <div class="scope-breakdown">
+            <div class="breakdown-head">
+              <span>条件命中</span>
+              <small>单条件预览</small>
+            </div>
+            <div id="conditionBreakdown" class="breakdown-list"></div>
+          </div>
+
+          <div class="scope-checks" id="scopeChecks">
+            <span><i></i> 条件树结构有效</span>
+            <span><i></i> 字段权限可用</span>
+            <span><i></i> 基于当前资料版本</span>
+          </div>
+
+          <div class="confirm-block">
+            <div class="confirm-note">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M10 2.8 16 5v4.5c0 3.6-2.3 6.2-6 7.7-3.7-1.5-6-4.1-6-7.7V5l6-2.2Z"></path>
+                <path d="m7.2 9.8 1.9 1.9 3.9-4"></path>
+              </svg>
+              <p>执行会保存条件与结果快照，并记录资料版本。</p>
+            </div>
+            <button class="button button-accent" id="confirmBtn" type="button" disabled>
+              <span>确认并执行</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"></path>
+              </svg>
+            </button>
+            <p class="confirm-caption" id="confirmCaption">确认条件后才会开始扫描</p>
+          </div>
+        </aside>
+      </section>
+    </section>
+
+    <section class="view results-view" id="resultsView" hidden>
+      <header class="results-heading">
+        <div>
+          <p class="eyebrow"><span></span> STEP 03 · SNAPSHOTS</p>
+          <h1>结果与快照</h1>
+          <p>每次执行固定当时的条件、权限与资料版本；资料变化时只重算受影响条件。</p>
+        </div>
+        <button class="button button-primary" id="newFilterBtn" type="button">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"></path></svg>
+          新建筛选
+        </button>
+      </header>
+
+      <div class="results-layout">
+        <aside class="saved-rail">
+          <div class="rail-head">
+            <h2>已保存条件</h2>
+            <span id="savedRailCount">0</span>
+          </div>
+          <div id="savedFilterList" class="saved-filter-list"></div>
+          <div class="rail-note">
+            <span class="rail-note-icon">JSON</span>
+            <p>条件写入 <code>filters.json</code><br>快照写入 <code>snapshots.json</code></p>
+          </div>
+        </aside>
+
+        <div class="result-stage">
+          <div class="task-banner" id="taskBanner" hidden></div>
+          <div class="empty-state" id="emptyResult">
+            <div class="empty-graphic" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <svg viewBox="0 0 72 72"><circle cx="31" cy="31" r="17"></circle><path d="m44 44 13 13"></path></svg>
+            </div>
+            <h2>还没有结果快照</h2>
+            <p>从左侧选择已执行的条件，或先创建一个新的自然语言筛选。</p>
+            <button class="button button-secondary" id="emptyCreateBtn" type="button">创建第一个筛选</button>
+          </div>
+
+          <div id="resultContent" hidden>
+            <section class="result-hero">
+              <div class="result-title-row">
+                <div>
+                  <div class="result-badges" id="resultBadges"></div>
+                  <h2 id="resultTitle">筛选结果</h2>
+                  <p id="resultQuery"></p>
+                </div>
+                <div class="result-actions">
+                  <button class="button button-quiet" id="editFilterBtn" type="button">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 14.5.8-3.2 7.5-7.5 2.4 2.4-7.5 7.5-3.2.8ZM11 5.7l2.3 2.3"></path></svg>
+                    继续编辑
+                  </button>
+                  <button class="button button-secondary" id="rerunBtn" type="button">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.2 9A6 6 0 1 1 5 14M4.2 5v4h4"></path></svg>
+                    重新执行
+                  </button>
+                </div>
+              </div>
+              <div class="metric-row">
+                <div class="metric metric-featured">
+                  <span>命中资料</span>
+                  <strong id="metricMatched">0</strong>
+                  <small>共 <span id="metricTotal">0</span> 份</small>
+                </div>
+                <div class="metric">
+                  <span>命中率</span>
+                  <strong id="metricPercent">0%</strong>
+                  <small>当前快照</small>
+                </div>
+                <div class="metric">
+                  <span>条件数</span>
+                  <strong id="metricConditions">0</strong>
+                  <small>逐项可追溯</small>
+                </div>
+                <div class="metric">
+                  <span>资料版本</span>
+                  <strong id="metricRevision">v1</strong>
+                  <small id="metricSnapshotTime">—</small>
+                </div>
+              </div>
+            </section>
+
+            <section class="invalidation-panel" id="invalidationPanel" hidden>
+              <div class="invalidation-head">
+                <div class="alert-icon">!</div>
+                <div>
+                  <h3 id="invalidationTitle">源资料有变化</h3>
+                  <p id="invalidationDescription"></p>
+                </div>
+                <span class="recalc-pill" id="recalcPill"></span>
+              </div>
+              <div class="invalidation-list" id="invalidationList"></div>
+              <div class="condition-statuses" id="conditionStatuses"></div>
+            </section>
+
+            <section class="results-table-card">
+              <div class="table-head">
+                <div>
+                  <h3>命中资料</h3>
+                  <p id="tableCaption">结果来自固定快照，不会随页面刷新改变。</p>
+                </div>
+                <span class="snapshot-tag" id="snapshotTag">SNAPSHOT</span>
+              </div>
+              <div class="hidden-fields-note" id="hiddenFieldsNote" hidden></div>
+              <div class="table-scroll">
+                <table id="resultsTable">
+                  <thead><tr id="resultsHead"></tr></thead>
+                  <tbody id="resultsBody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <footer class="result-footer">
+              <div>
+                <span>快照 ID</span>
+                <code id="snapshotID">—</code>
+              </div>
+              <div>
+                <span>条件指纹</span>
+                <code id="conditionHash">—</code>
+              </div>
+              <p id="runMeta">—</p>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="demo-drawer" id="demoDrawer" aria-labelledby="demoTitle" hidden>
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true">
+      <header class="drawer-head">
+        <div>
+          <p class="eyebrow">DEMO CONSOLE</p>
+          <h2 id="demoTitle">模拟资料与权限变化</h2>
+        </div>
+        <button class="icon-button" id="drawerClose" type="button" aria-label="关闭演示控制">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"></path></svg>
+        </button>
+      </header>
+      <div class="drawer-state">
+        <span class="status-dot"></span>
+        <div><strong id="drawerStateTitle">初始资料</strong><small id="drawerStateMeta">v1</small></div>
+      </div>
+      <section class="drawer-section">
+        <h3>源资料更新</h3>
+        <p>版本升级后，旧筛选会逐项标出对应条件，并只重算这些条件。</p>
+        <div id="sourceControls" class="demo-actions"></div>
+      </section>
+      <section class="drawer-section">
+        <h3>权限撤销</h3>
+        <p>撤销后，引用该字段的条件会立即标记失效，结果按剩余有效条件重算。</p>
+        <div id="permissionControls" class="demo-actions"></div>
+        <button class="text-button restore-button" id="restorePermissionsBtn" type="button">
+          恢复全部演示权限
+        </button>
+      </section>
+      <footer class="drawer-foot">
+        <span>所有变更仅作用于本地 JSON 数据。</span>
+      </footer>
+    </div>
+  </aside>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+</body>
+</html>
