@@ -1,0 +1,9 @@
+# Runtime data (JSON-backed quarantine records)
+/data/
+
+# Compiled binaries
+*.exe
+/docguard
+
+# Editor/OS noise
+.DS_Store

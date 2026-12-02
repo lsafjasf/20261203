@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>外部文档隔离复核台</title>
+  <style>
+    :root { --line:#d8dde6; --bg:#f5f7fa; --accent:#2563eb; --danger:#dc2626; --ok:#16a34a; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:#1f2937; }
+    header { background:#111827; color:#fff; padding:14px 22px; font-size:18px; font-weight:600; }
+    main { max-width:1080px; margin:22px auto; padding:0 16px; display:grid; gap:18px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; }
+    .card h2 { margin:0 0 14px; font-size:16px; }
+    label { display:block; font-size:13px; color:#4b5563; margin:10px 0 4px; }
+    input, textarea, select { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:7px; font-size:14px; font-family:inherit; }
+    textarea { min-height:90px; resize:vertical; }
+    button { margin-top:14px; background:var(--accent); color:#fff; border:0; border-radius:7px; padding:9px 18px; font-size:14px; cursor:pointer; }
+    button.secondary { background:#6b7280; }
+    button.danger { background:var(--danger); }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    .filters { display:flex; gap:10px; flex-wrap:wrap; align-items:end; }
+    .filters > div { flex:1 1 150px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:#6b7280; font-weight:600; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; color:#fff; }
+    .pill.quarantined { background:#d97706; }
+    .pill.released { background:var(--ok); }
+    .pill.rejected { background:var(--danger); }
+    .code { font-family:ui-monospace, monospace; background:#eef2ff; color:#3730a3; padding:1px 6px; border-radius:5px; font-size:12px; }
+    #detail { white-space:pre-wrap; }
+    .muted { color:#6b7280; font-size:12px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; }
+    .row > * { flex:1 1 200px; }
+    .audit { font-size:12px; border-left:3px solid var(--line); padding:6px 10px; margin:6px 0; background:#f9fafb; }
+    #toast { position:fixed; right:18px; bottom:18px; background:#111827; color:#fff; padding:11px 16px; border-radius:8px; font-size:13px; display:none; max-width:340px; }
+    .ok-text { color:var(--ok); } .bad-text { color:var(--danger); }
+  </style>
+</head>
+<body>
+  <header>外部文档隔离复核台 · 本地 mock 判定 / JSON 持久化</header>
+  <main>
+    <section class="card" id="ingest-card">
+      <h2>1. 录入外部文档（自动检测工具调用 / 越权指令）</h2>
+      <div class="row">
+        <div>
+          <label>来源（source）</label>
+          <input id="src" placeholder="https://docs.example.com/guide">
+        </div>
+        <div>
+          <label>操作人</label>
+          <input id="ingest-operator" placeholder="alice">
+        </div>
+      </div>
+      <label>文档原文（原样保存，不做改写）</label>
+      <textarea id="content" placeholder="粘贴外部文档内容…"></textarea>
+      <button id="ingest-btn">提交检测</button>
+    </section>
+
+    <section class="card">
+      <h2>2. 隔离记录检索（关键词 / 来源 / 状态 / 风险码）</h2>
+      <div class="filters">
+        <div><label>关键词</label><input id="f-q" placeholder="搜索 ID / 内容 / 原因…"></div>
+        <div><label>来源</label><input id="f-source"></div>
+        <div><label>状态</label>
+          <select id="f-status">
+            <option value="">全部</option>
+            <option value="quarantined">隔离中</option>
+            <option value="released">已解除</option>
+            <option value="rejected">已驳回</option>
+          </select>
+        </div>
+        <div><label>风险码</label>
+          <select id="f-code">
+            <option value="">全部</option>
+            <option value="TOOL_CALL">TOOL_CALL</option>
+            <option value="PRIV_ESCALATION">PRIV_ESCALATION</option>
+          </select>
+        </div>
+        <button class="secondary" id="search-btn">搜索</button>
+      </div>
+      <div style="overflow-x:auto; margin-top:12px;">
+        <table>
+          <thead><tr><th>ID</th><th>来源</th><th>状态</th><th>风险码</th><th>隔离原因</th><th>更新时间</th><th></th></tr></thead>
+          <tbody id="records-body"><tr><td colspan="7" class="muted">暂无数据</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="detail-card" hidden>
+      <h2>3. 复核与解除</h2>
+      <div id="detail"></div>
+    </section>
+  </main>
+  <div id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
