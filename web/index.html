@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>TraceWatch · 模型链路可观测</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M12 2.5 21 7v10l-9 4.5L3 17V7l9-4.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 15.5 10.2 12l2.4 2 4.4-5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.8" cy="8.8" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-trace" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="19" cy="6" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="18" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7.2 6h9.6M6.3 8l4.5 8M17.7 8l-4.5 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 21 20H3L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v4.4M12 17h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L20 6.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h7M15 7h5M4 17h3M11 17h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="13" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.1 8.1A7.2 7.2 0 0 1 19.5 12M4.5 12a7.2 7.2 0 0 0 13.4 3.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15.2 15.2 4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5.4l3.4 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-model" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 9h6v6H9zM9 2.5V4M15 2.5V4M9 20v1.5M15 20v1.5M2.5 9H4M2.5 15H4M20 9h1.5M20 15h1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10.5V8a3.5 3.5 0 1 1 7 0v2.5M12 14.5v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div id="app" class="app-root">
+    <section id="login-view" class="login-shell is-hidden">
+      <div class="login-visual">
+        <div class="visual-grid"></div>
+        <div class="brand-lockup">
+          <span class="brand-mark"><svg><use href="#i-logo"></use></svg></span>
+          <span>TraceWatch</span>
+        </div>
+        <div class="visual-copy">
+          <p class="eyebrow">MODEL OBSERVABILITY</p>
+          <h1>看见每一次模型调用<br><span>而不暴露秘密。</span></h1>
+          <p class="visual-lead">自动遮盖提示词中的密钥、个人数据与工具凭证，通过不可逆哈希保留跨 Span 关联。</p>
+          <div class="visual-pipeline" aria-hidden="true">
+            <div class="pipeline-node"><span class="dot teal"></span>Prompt</div>
+            <span class="pipeline-line"></span>
+            <div class="pipeline-node active"><span class="dot"></span>Mask</div>
+            <span class="pipeline-line"></span>
+            <div class="pipeline-node"><span class="dot blue"></span>Span</div>
+          </div>
+          <ul class="visual-points">
+            <li><span>01</span>敏感字段在落盘前完成脱敏</li>
+            <li><span>02</span>失败链路按字段级权限开放</li>
+            <li><span>03</span>本地 mock 完成异常摘要与校验</li>
+          </ul>
+        </div>
+        <p class="visual-foot">Go 1.24 stdlib · Native HTML/JavaScript · Local mock</p>
+      </div>
+      <div class="login-panel">
+        <form id="login-form" class="login-card">
+          <div class="login-head">
+            <span class="login-icon"><svg><use href="#i-lock"></use></svg></span>
+            <p class="eyebrow">SECURE ACCESS</p>
+            <h2>登录排查工作台</h2>
+            <p>凭据仅用于本地演示。权限由服务端会话强制执行。</p>
+          </div>
+          <label class="field-label" for="login-user">用户名</label>
+          <input class="input" id="login-user" name="username" autocomplete="username" placeholder="investigator" required>
+          <label class="field-label" for="login-pass">密码</label>
+          <input class="input" id="login-pass" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+          <p id="login-error" class="form-error" role="alert"></p>
+          <button class="button primary wide" type="submit">进入工作台 <svg><use href="#i-arrow"></use></svg></button>
+          <div class="demo-divider"><span>演示身份</span></div>
+          <div class="demo-grid">
+            <button class="demo-account" type="button" data-user="investigator" data-pass="investigator123">
+              <strong>异常排查员</strong><span>字段白名单可见</span>
+            </button>
+            <button class="demo-account" type="button" data-user="admin" data-pass="admin123">
+              <strong>管理员</strong><span>配置访问策略</span>
+            </button>
+          </div>
+        </form>
+        <p class="login-note">数据仅保存在当前实例的 JSON 文件中，不连接外部模型或异常分析服务。</p>
+      </div>
+    </section>
+
+    <section id="dashboard-view" class="dashboard is-hidden">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <span class="brand-mark"><svg><use href="#i-logo"></use></svg></span>
+          <div><strong>TraceWatch</strong><span>模型链路观测</span></div>
+        </div>
+        <nav class="nav" aria-label="主导航">
+          <p class="nav-label">WORKSPACE</p>
+          <button class="nav-item active" data-view="traces"><svg><use href="#i-trace"></use></svg><span>调用链</span></button>
+          <button class="nav-item" data-view="failures"><svg><use href="#i-alert"></use></svg><span>异常 Span</span><i id="failure-count" class="nav-badge">0</i></button>
+          <button class="nav-item" data-view="validation"><svg><use href="#i-check"></use></svg><span>脱敏校验</span></button>
+          <button class="nav-item admin-only is-hidden" data-view="access"><svg><use href="#i-sliders"></use></svg><span>访问策略</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="runtime-card">
+            <span class="pulse-dot"></span>
+            <div><strong>本地 Mock</strong><span>异常摘要 · 脱敏校验</span></div>
+          </div>
+          <div class="user-card">
+            <span id="user-avatar" class="avatar">调</span>
+            <div class="user-copy"><strong id="user-name">—</strong><span id="user-role">—</span></div>
+            <button class="icon-button" id="logout-btn" title="退出登录" aria-label="退出登录"><svg><use href="#i-logout"></use></svg></button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="breadcrumb">可观测 / <span id="breadcrumb-current">调用链</span></p>
+            <h1 id="page-title">调用链观测</h1>
+            <p id="page-subtitle" class="page-subtitle">检查模型调用链、失败 Span 与脱敏关联。</p>
+          </div>
+          <div class="topbar-actions">
+            <span class="env-pill"><span></span>production</span>
+            <button class="button ghost" id="refresh-btn"><svg><use href="#i-refresh"></use></svg>刷新</button>
+          </div>
+        </header>
+
+        <div id="masking-banner" class="banner danger is-hidden" role="alert"></div>
+
+        <section id="view-traces" class="view">
+          <div id="stats-grid" class="stats-grid"></div>
+          <div class="trace-layout">
+            <div class="panel trace-list-panel">
+              <div class="panel-head">
+                <div><h2>最近调用链</h2><p id="trace-count-label">加载中</p></div>
+                <span class="live-tag"><span></span>LIVE</span>
+              </div>
+              <div class="toolbar">
+                <label class="search-box"><svg><use href="#i-search"></use></svg><input id="trace-search" type="search" placeholder="搜索链路、模型或提示词"></label>
+                <select id="trace-filter" class="select" aria-label="状态筛选">
+                  <option value="all">全部状态</option>
+                  <option value="failed">失败</option>
+                  <option value="ok">成功</option>
+                  <option value="running">运行中</option>
+                </select>
+              </div>
+              <div id="trace-list" class="trace-list"></div>
+            </div>
+            <div class="panel detail-panel">
+              <div id="detail-empty" class="empty-detail">
+                <span class="empty-icon"><svg><use href="#i-trace"></use></svg></span>
+                <h3>选择一条调用链</h3>
+                <p>查看 Span 时间线、脱敏提示词、工具参数与哈希关联。</p>
+              </div>
+              <div id="detail-content" class="detail-content is-hidden">
+                <div class="detail-head">
+                  <div>
+                    <div class="detail-kicker"><span id="detail-status" class="status-pill"></span><span id="detail-id" class="mono muted"></span></div>
+                    <h2 id="detail-title"></h2>
+                    <div id="detail-meta" class="detail-meta"></div>
+                  </div>
+                  <div class="detail-actions">
+                    <button id="anomaly-btn" class="button ghost small">生成异常摘要</button>
+                    <button id="detail-validate-btn" class="button ghost small">校验脱敏</button>
+                  </div>
+                </div>
+                <div id="span-rail" class="span-rail"></div>
+                <div class="tabs" role="tablist">
+                  <button class="tab active" data-tab="detail">调用详情</button>
+                  <button class="tab" data-tab="anomaly">异常摘要 <span class="mock-badge">LOCAL MOCK</span></button>
+                  <button class="tab" data-tab="correlations">哈希关联 <span id="correlation-tab-count" class="tab-count">0</span></button>
+                </div>
+                <div id="detail-panel" class="tab-panel"></div>
+                <div id="anomaly-panel" class="tab-panel is-hidden"></div>
+                <div id="correlations-panel" class="tab-panel is-hidden"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-failures" class="view is-hidden">
+          <div class="panel full-panel">
+            <div class="panel-head">
+              <div><h2>失败 Span 持久化记录</h2><p>来自 <span class="mono">data/failed-spans.json</span>，字段按当前角色授权返回。</p></div>
+              <span class="file-chip">JSON FILE</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Span</th><th>链路</th><th>类型</th><th>耗时</th><th>异常</th><th>最近观测</th></tr></thead>
+                <tbody id="failures-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-validation" class="view is-hidden">
+          <div class="validation-hero">
+            <div>
+              <p class="eyebrow">MASK VALIDATION</p>
+              <h2>在离开服务端前确认没有明文泄漏</h2>
+              <p>扫描已入库的提示词、输出、工具参数与扩展属性。校验由本地 mock 模拟，不会将数据发送到第三方。</p>
+            </div>
+            <button id="run-validation" class="button primary"><svg><use href="#i-check"></use></svg>运行脱敏校验</button>
+          </div>
+          <div id="validation-result" class="validation-grid">
+            <div class="validation-placeholder">
+              <span class="empty-icon"><svg><use href="#i-check"></use></svg></span>
+              <p>尚未运行校验。点击按钮开始扫描已脱敏字段。</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-access" class="view is-hidden">
+          <div class="access-layout">
+            <div class="panel">
+              <div class="panel-head">
+                <div><h2>排查员字段白名单</h2><p>白名单在服务端矩阵中执行；未授权字段不会出现在 API 响应中。</p></div>
+                <span id="access-updated" class="subtle-chip"></span>
+              </div>
+              <div class="access-toolbar">
+                <button class="button ghost small" id="preset-all">全部授权</button>
+                <button class="button ghost small" id="preset-min">最小授权</button>
+                <span class="access-count" id="access-count"></span>
+              </div>
+              <div id="field-groups" class="field-groups"></div>
+              <div class="form-foot">
+                <p><svg><use href="#i-lock"></use></svg> 修改后立即作用于异常排查员会话。</p>
+                <button id="save-access" class="button primary">保存策略</button>
+              </div>
+            </div>
+            <aside class="access-side">
+              <div class="panel mini-panel">
+                <span class="mini-icon"><svg><use href="#i-lock"></use></svg></span>
+                <h3>脱敏策略</h3>
+                <p id="masking-status-copy">检查中…</p>
+                <button id="reload-masker" class="button ghost small">重新加载策略</button>
+              </div>
+              <div class="panel mini-panel">
+                <span class="mini-icon teal"><svg><use href="#i-trace"></use></svg></span>
+                <h3>持久化位置</h3>
+                <p class="mono path-line">data/failed-spans.json</p>
+                <p class="mono path-line">data/hash-correlations.json</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </section>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

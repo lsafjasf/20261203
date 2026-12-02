@@ -1,0 +1,57 @@
+[
+  {
+    "trace_id": "trc_c14d9b8270",
+    "trace_name": "合同条款审查",
+    "span_id": "spn_c14d9b82_01",
+    "span_name": "llm.contract_review",
+    "kind": "llm",
+    "model": "gpt-4.1",
+    "status": "failed",
+    "error": "output validation failed: risk_level missing",
+    "prompt": "审查合同风险。[REDACTED:personal_data:b9f620cf027c]，邮箱 [REDACTED:personal_data:dda596331fa8]，手机 [REDACTED:personal_data:23fe21e3d53f]。合同访问密钥 [REDACTED:tool_credential:0c9d0a80da93]",
+    "started_at": "2026-12-02T16:32:47.388504703Z",
+    "duration_ms": 3380,
+    "last_observed": "2026-12-02T17:45:47.399054027Z"
+  },
+  {
+    "trace_id": "trc_7dd10a2e91",
+    "trace_name": "知识库问答编排",
+    "span_id": "spn_7dd10a2e_02",
+    "span_name": "llm.answer",
+    "kind": "llm",
+    "model": "gpt-4.1",
+    "status": "failed",
+    "error": "upstream timeout: deadline exceeded after 11s",
+    "prompt": "基于知识片段回答客户问题。[REDACTED:personal_data:e8c1eb71ea65]，邮箱 [REDACTED:personal_data:6d2a95dcb434]。内部检索 token=retrieval_live_0f8b7c6d5e4a3210。",
+    "started_at": "2026-12-02T17:11:48.308504703Z",
+    "duration_ms": 11210,
+    "last_observed": "2026-12-02T17:45:47.393938174Z"
+  },
+  {
+    "trace_id": "trc_9f2a71c4d8",
+    "trace_name": "客服工单智能分派",
+    "span_id": "spn_9f2a71c4_03",
+    "span_name": "agent.fallback",
+    "kind": "llm",
+    "model": "gpt-4.1-mini",
+    "status": "failed",
+    "error": "downstream tool unavailable",
+    "prompt": "工具调用失败，请给用户一个保守的回复。用户手机：[REDACTED:personal_data:f5a6f79e6e1f]。",
+    "started_at": "2026-12-02T17:38:49.508504703Z",
+    "duration_ms": 610,
+    "last_observed": "2026-12-02T17:45:47.388669009Z"
+  },
+  {
+    "trace_id": "trc_9f2a71c4d8",
+    "trace_name": "客服工单智能分派",
+    "span_id": "spn_9f2a71c4_02",
+    "span_name": "tool.crm.get_customer",
+    "kind": "tool",
+    "status": "failed",
+    "error": "tool credential expired: 401 invalid_token",
+    "prompt": "查询[REDACTED:personal_data:2368d947a5d7]，手机号：[REDACTED:personal_data:f5a6f79e6e1f]，身份证 [REDACTED:personal_data:715be790411b]。CRM [REDACTED:tool_credential:986f796e7826]",
+    "started_at": "2026-12-02T17:38:48.038504703Z",
+    "duration_ms": 1430,
+    "last_observed": "2026-12-02T17:45:47.388668822Z"
+  }
+]

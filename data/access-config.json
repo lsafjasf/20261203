@@ -1,0 +1,25 @@
+{
+  "investigator_fields": [
+    "trace.name",
+    "trace.status",
+    "trace.model",
+    "trace.started_at",
+    "trace.duration_ms",
+    "trace.environment",
+    "trace.span_count",
+    "trace.failed_spans",
+    "span.name",
+    "span.kind",
+    "span.status",
+    "span.started_at",
+    "span.duration_ms",
+    "span.model",
+    "span.prompt",
+    "span.output",
+    "span.error",
+    "span.tokens",
+    "span.tool"
+  ],
+  "updated_at": "2026-12-02T17:08:44.791896466Z",
+  "updated_by": "system"
+}

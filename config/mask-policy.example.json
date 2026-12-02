@@ -1,0 +1,13 @@
+{
+  "extra_rules": [
+    {
+      "name": "internal_tool_token",
+      "kind": "tool_credential",
+      "pattern": "\\btok_live_[A-Za-z0-9]{12,}\\b"
+    }
+  ],
+  "sensitive_keys": {
+    "employee_id": "personal_data",
+    "customer_ref": "personal_data"
+  }
+}
