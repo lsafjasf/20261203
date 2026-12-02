@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>配置依赖影响分析</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <h1>配置依赖影响分析</h1>
+    <p class="subtitle">依赖图由 Go 1.24 标准库服务接管 · 默认值示例由本地 mock 生成</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>配置项与依赖图</h2>
+      <div id="graph" class="graph" aria-label="配置依赖图"></div>
+      <div class="table-wrap">
+        <table id="items-table">
+          <thead>
+            <tr>
+              <th>Key</th><th>当前值</th><th>默认值</th><th>版本</th>
+              <th>依赖</th><th>启动</th><th>权限</th><th>兼容性</th><th>操作</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>变更与影响重算</h2>
+      <div class="form-row">
+        <label>配置项
+          <select id="edit-key"></select>
+        </label>
+        <label>新当前值 <input id="edit-value" type="text" placeholder="留空表示不改"></label>
+        <label>新默认值 <input id="edit-default" type="text" placeholder="留空表示不改"></label>
+        <label>依赖（逗号分隔） <input id="edit-deps" type="text" placeholder="留空表示不改"></label>
+        <button id="apply-change" type="button">提交变更并重算</button>
+        <button id="recompute" type="button" class="secondary">仅重算影响</button>
+      </div>
+      <p id="change-message" class="message"></p>
+    </section>
+
+    <section class="card">
+      <h2>影响报告（启动 / 权限 / 兼容性）</h2>
+      <div id="report-meta" class="report-meta"></div>
+      <div id="report" class="report"></div>
+    </section>
+
+    <section class="card">
+      <h2>人工接受项（保留 · 可撤回）</h2>
+      <div id="acceptances" class="acceptances"></div>
+    </section>
+
+    <section class="card">
+      <h2>回滚（逐项校验后应用）</h2>
+      <div id="versions" class="versions"></div>
+      <div id="rollback-plan" class="rollback-plan"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
