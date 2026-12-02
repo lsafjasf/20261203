@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模型调用账单对账</title>
+<style>
+  :root { color-scheme: light; }
+  body { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+         margin: 0; background: #f5f6f8; color: #1f2329; }
+  header { background: #1f2329; color: #fff; padding: 14px 24px;
+           display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  main { padding: 20px 24px; max-width: 1200px; margin: 0 auto; }
+  section { background: #fff; border: 1px solid #e3e6eb; border-radius: 8px;
+            padding: 16px 20px; margin-bottom: 18px; }
+  h2 { font-size: 15px; margin: 0 0 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #eef0f3; }
+  th { color: #646a73; font-weight: 600; white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .kind { display: inline-block; padding: 1px 8px; border-radius: 10px;
+          font-size: 12px; background: #eef0f3; }
+  .kind.charge { background: #e1eaff; } .kind.retry { background: #fff3d6; }
+  .kind.cache_hit { background: #dcf5e3; } .kind.reversal { background: #ffe1e1; }
+  .kind.late_usage { background: #efe1ff; } .kind.tool_fee { background: #d6f3f5; }
+  .diff-pos { color: #c0341d; font-weight: 600; }
+  .diff-neg { color: #1a7f37; font-weight: 600; }
+  .cards { display: flex; gap: 12px; flex-wrap: wrap; }
+  .card { flex: 1 1 160px; background: #f7f8fa; border-radius: 6px; padding: 10px 14px; }
+  .card .label { font-size: 12px; color: #646a73; }
+  .card .value { font-size: 18px; font-weight: 600; margin-top: 2px; }
+  button { background: #1f2329; color: #fff; border: 0; border-radius: 6px;
+           padding: 7px 14px; font-size: 13px; cursor: pointer; }
+  button.ghost { background: #fff; color: #1f2329; border: 1px solid #c9cdd4; }
+  input[type="date"] { padding: 6px 8px; border: 1px solid #c9cdd4; border-radius: 6px; }
+  .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .hint { color: #646a73; font-size: 12px; }
+  #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+           background: #1f2329; color: #fff; padding: 8px 16px; border-radius: 6px;
+           font-size: 13px; display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>模型调用账单 · 日结对账</h1>
+  <div class="toolbar">
+    <input type="date" id="date">
+    <button id="reload">刷新对账</button>
+    <button id="snapshot" class="ghost">保存差额快照</button>
+  </div>
+</header>
+<main>
+  <section>
+    <h2>汇总（日结前）</h2>
+    <div class="cards" id="summary"></div>
+  </section>
+  <section>
+    <h2>异常差额（定位到请求）</h2>
+    <div id="anomalies"><p class="hint">加载中…</p></div>
+  </section>
+  <section>
+    <h2>可对账明细</h2>
+    <table>
+      <thead><tr>
+        <th>时间</th><th>请求</th><th>类型</th><th>模型</th>
+        <th class="num">Tokens</th><th class="num">金额 (USD)</th><th>备注</th>
+      </tr></thead>
+      <tbody id="details"></tbody>
+    </table>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
