@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161813">
+  <title>规格对照台 · SPEC DIFF</title>
+  <meta name="description" content="绑定规格版本与比较基准的产品说明差异工作台。">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="page-grid" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark"><i></i><i></i></span>
+      <span class="brand-copy">规格对照台<small>SPEC / DIFF WORKBENCH</small></span>
+    </div>
+    <div class="header-tools">
+      <span class="source-pill"><span class="pulse"></span>LOCAL MOCK</span>
+      <span class="active-version" id="activeVersionBadge">读取中</span>
+      <button class="icon-button" type="button" data-action="reload" aria-label="刷新全部数据" title="刷新全部数据">↻</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>PRODUCT DESCRIPTION COMPARISON</span><span>UID 4-0055</span></p>
+        <h1>让每一处差异<br><em>有版本，也有依据。</em></h1>
+        <p class="lede">对比绑定规格版本与比较基准。字段由 Go 标准库服务归一，冲突、人工结论与旧差异留在本机 JSON。</p>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric"><strong id="statSnapshots">—</strong><span>差异快照</span></div>
+        <div class="metric"><strong id="statConclusions">—</strong><span>有效结论</span></div>
+        <div class="metric"><strong id="statConflicts">—</strong><span>待处理冲突</span></div>
+        <div class="metric"><strong id="statCandidates">—</strong><span>Mock 候选</span></div>
+        <p class="tech-note"><b>Go 1.24</b> stdlib normalization<br>vanilla HTML / JavaScript</p>
+      </div>
+    </section>
+
+    <section class="control-deck" aria-label="对比条件">
+      <div class="control-cell">
+        <div class="control-label"><span>01</span><label for="specSelect">规格版本</label></div>
+        <div class="select-shell"><select id="specSelect" aria-describedby="specHint"></select></div>
+        <p class="control-hint" id="specHint">选择字段定义与归一规则。</p>
+      </div>
+      <div class="control-cell">
+        <div class="control-label"><span>02</span><label for="productSelect">产品说明</label></div>
+        <div class="select-shell"><select id="productSelect"></select></div>
+        <p class="control-hint" id="productHint">产品字段来自本地 mock。</p>
+      </div>
+      <div class="control-cell">
+        <div class="control-label"><span>03</span><label for="baselineSelect">比较基准</label></div>
+        <div class="select-shell"><select id="baselineSelect"></select></div>
+        <p class="control-hint" id="baselineHint">人工基准已锁定。</p>
+      </div>
+      <button class="compare-button" id="compareButton" type="button" data-action="compare">
+        <span>生成对比</span><b>↗</b>
+      </button>
+    </section>
+
+    <section class="binding-strip" id="bindingStrip" aria-live="polite">
+      <span class="binding-label">BINDING</span>
+      <div class="binding-cell"><span>规格</span><strong id="boundSpec">—</strong></div>
+      <div class="binding-cell"><span>产品</span><strong id="boundProduct">—</strong></div>
+      <div class="binding-cell"><span>基准</span><strong id="boundBaseline">—</strong></div>
+      <div class="binding-key"><span>KEY</span><code id="boundKey">—</code></div>
+    </section>
+
+    <section class="alert-banner" id="mixedBanner" hidden>
+      <div class="alert-mark">!</div>
+      <div>
+        <p class="alert-kicker">INCOMPARABLE / 不可比</p>
+        <h2>检测到混用规格版本</h2>
+        <p id="mixedMessage">字段仍可定位，但不会生成差异候选或接受人工结论。</p>
+        <ul id="mixedList"></ul>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="diff-panel">
+        <header class="panel-header">
+          <div>
+            <p class="section-kicker">DIFF REGISTER / 差异登记</p>
+            <h2>字段对照</h2>
+            <p class="panel-summary" id="resultSummary">等待生成对比…</p>
+          </div>
+          <div class="filter-tabs" id="filterTabs" role="group" aria-label="筛选字段">
+            <button type="button" data-action="filter" data-filter="all" class="is-active">全部</button>
+            <button type="button" data-action="filter" data-filter="different">差异</button>
+            <button type="button" data-action="filter" data-filter="equal">一致</button>
+          </div>
+        </header>
+        <div class="restored-notice" id="restoredNotice" hidden></div>
+        <div class="field-head">
+          <span>FIELD</span><span>产品说明</span><span>比较基准</span><span>状态 / 处置</span>
+        </div>
+        <div class="field-list" id="fieldList">
+          <div class="loading-card"><span></span><p>正在归一字段并读取差异快照…</p></div>
+        </div>
+      </div>
+
+      <aside class="side-column">
+        <section class="side-card">
+          <header class="side-heading">
+            <div><p class="section-kicker">SPEC TRAIL</p><h3>规格演进场</h3></div>
+            <span class="mini-badge" id="eventCount">0 events</span>
+          </header>
+          <div class="spec-timeline" id="specTimeline"></div>
+          <div class="spec-actions">
+            <button type="button" class="secondary-button" data-action="spec-update">推进规格 ↗</button>
+            <button type="button" class="ghost-button" data-action="spec-rollback">回滚规格 ↙</button>
+          </div>
+          <div class="event-log" id="eventLog"></div>
+        </section>
+
+        <section class="side-card baseline-card" id="baselineCard">
+          <header class="side-heading">
+            <div><p class="section-kicker">BASELINE</p><h3>比较基准</h3></div>
+            <span class="mini-badge" id="baselineLock">LOCK</span>
+          </header>
+          <div id="baselineDetail"></div>
+          <div class="baseline-actions">
+            <button type="button" class="secondary-button" data-action="regenerate-baseline">重新生成基准</button>
+            <button type="button" class="ghost-button" data-action="edit-baseline">修正基准值</button>
+          </div>
+          <p class="side-note">人工基准以锁定值落盘；重新生成请求不会覆盖字段。</p>
+        </section>
+
+        <section class="side-card history-card">
+          <header class="side-heading">
+            <div><p class="section-kicker">ARCHIVE</p><h3>旧差异</h3></div>
+            <span class="mini-badge" id="historyCount">0</span>
+          </header>
+          <div class="history-list" id="historyList"></div>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>JSON STORE · conflicts.json / conclusions.json / diffs.json</span>
+    <span>LOCAL ONLY · NO EXTERNAL DATA SOURCE</span>
+  </footer>
+
+  <dialog class="modal" id="conflictDialog">
+    <form id="conflictForm">
+      <div class="modal-head">
+        <div><p class="section-kicker">CONFLICT NOTE</p><h2>记录冲突描述</h2></div>
+        <button type="button" class="modal-close" data-action="close-dialog" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-context" id="conflictContext"></div>
+      <input type="hidden" name="fieldKey" id="conflictFieldKey">
+      <label class="field-label" for="conflictDescription">发生了什么冲突？</label>
+      <textarea id="conflictDescription" name="description" rows="5" maxlength="2000" required placeholder="说明口径、数据来源或需要谁确认…"></textarea>
+      <div class="modal-actions">
+        <button type="button" class="ghost-button" data-action="close-dialog">取消</button>
+        <button type="submit" class="primary-button-small">写入 JSON</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="conclusionDialog">
+    <form id="conclusionForm">
+      <div class="modal-head">
+        <div><p class="section-kicker">HUMAN DECISION</p><h2>写入人工结论</h2></div>
+        <button type="button" class="modal-close" data-action="close-dialog" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-context" id="conclusionContext"></div>
+      <input type="hidden" name="fieldKey" id="conclusionFieldKey">
+      <label class="field-label" for="conclusionVerdict">结论</label>
+      <select id="conclusionVerdict" name="verdict">
+        <option value="confirmed_diff">确认差异</option>
+        <option value="not_a_diff">判定为一致</option>
+        <option value="needs_review">仍需复核</option>
+      </select>
+      <label class="field-label" for="conclusionNote">判断依据</label>
+      <textarea id="conclusionNote" name="note" rows="4" maxlength="2000" required placeholder="记录证据、测试报告或例外条件…"></textarea>
+      <div class="modal-actions">
+        <button type="button" class="ghost-button" data-action="close-dialog">取消</button>
+        <button type="submit" class="primary-button-small">确认并保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal-wide" id="baselineDialog">
+    <form id="baselineForm">
+      <div class="modal-head">
+        <div><p class="section-kicker">MANUAL BASELINE</p><h2>修正人工基准</h2></div>
+        <button type="button" class="modal-close" data-action="close-dialog" aria-label="关闭">×</button>
+      </div>
+      <p class="modal-lead">保存后该基准会切换为人工锁定值，后续自动生成不会覆盖。</p>
+      <div class="baseline-form-grid" id="baselineFormFields"></div>
+      <div class="modal-actions">
+        <button type="button" class="ghost-button" data-action="close-dialog">取消</button>
+        <button type="submit" class="primary-button-small">锁定并保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">对比页需要启用 JavaScript。</p></noscript>
+  <script src="/app.js" defer></script>
+</body>
+</html>

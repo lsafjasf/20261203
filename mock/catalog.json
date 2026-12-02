@@ -1,0 +1,255 @@
+{
+  "source": "local-mock",
+  "specVersions": [
+    {
+      "id": "spec-2026.10",
+      "label": "2026.10",
+      "releasedAt": "2026-10-08",
+      "status": "legacy",
+      "summary": "上一版说明规范，保修期仍使用自由文本。",
+      "fields": [
+        { "key": "display_size", "label": "屏幕尺寸", "type": "number", "unit": "英寸", "normalize": "compact" },
+        { "key": "battery_capacity", "label": "电池容量", "type": "integer", "unit": "mAh", "normalize": "compact" },
+        { "key": "charging_power", "label": "充电功率", "type": "number", "unit": "W", "normalize": "compact" },
+        { "key": "ingress_protection", "label": "防护等级", "type": "text", "normalize": "compact" },
+        { "key": "warranty", "label": "保修期", "type": "text", "normalize": "compact" }
+      ]
+    },
+    {
+      "id": "spec-2026.11",
+      "label": "2026.11",
+      "releasedAt": "2026-11-12",
+      "status": "current",
+      "summary": "当前生产版本，统一数字单位并保留五项说明字段。",
+      "fields": [
+        { "key": "display_size", "label": "屏幕尺寸", "type": "number", "unit": "英寸", "normalize": "compact" },
+        { "key": "battery_capacity", "label": "电池容量", "type": "integer", "unit": "mAh", "normalize": "compact" },
+        { "key": "charging_power", "label": "充电功率", "type": "number", "unit": "W", "normalize": "compact" },
+        { "key": "ingress_protection", "label": "防护等级", "type": "text", "normalize": "compact" },
+        { "key": "warranty", "label": "保修期", "type": "text", "normalize": "compact" }
+      ]
+    },
+    {
+      "id": "spec-2026.12",
+      "label": "2026.12",
+      "releasedAt": "2026-12-18",
+      "status": "next",
+      "summary": "预发布版本：保修期改为月数，并新增快充协议字段。",
+      "fields": [
+        { "key": "display_size", "label": "屏幕尺寸", "type": "number", "unit": "英寸", "normalize": "compact" },
+        { "key": "battery_capacity", "label": "电池容量", "type": "integer", "unit": "mAh", "normalize": "compact" },
+        { "key": "charging_power", "label": "充电功率", "type": "number", "unit": "W", "normalize": "compact" },
+        { "key": "ingress_protection", "label": "防护等级", "type": "text", "normalize": "compact" },
+        { "key": "warranty", "label": "保修期（月）", "type": "integer", "unit": "月", "normalize": "compact" },
+        { "key": "charging_protocol", "label": "快充协议", "type": "text", "normalize": "upper" }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-atlas",
+      "name": "Atlas One",
+      "sku": "ATL-01",
+      "tagline": "旗舰直板机 / 主线产品",
+      "accent": "#ff5a36",
+      "fields": {
+        "spec-2026.10": {
+          "display_size": "6.73 英寸",
+          "battery_capacity": "5,400 mAh",
+          "charging_power": "120 W",
+          "ingress_protection": "IP 68",
+          "warranty": "两年整机"
+        },
+        "spec-2026.11": {
+          "display_size": "6.73 英寸",
+          "battery_capacity": "5,400 mAh",
+          "charging_power": "120 W",
+          "ingress_protection": "IP68",
+          "warranty": "两年整机保修"
+        },
+        "spec-2026.12": {
+          "display_size": "6.73 英寸",
+          "battery_capacity": "5,600 mAh",
+          "charging_power": "140 W",
+          "ingress_protection": "IP68",
+          "warranty": "24 个月",
+          "charging_protocol": "UFCS / PD3.1"
+        }
+      }
+    },
+    {
+      "id": "prod-aeon",
+      "name": "Aeon Mini",
+      "sku": "AEO-02",
+      "tagline": "小屏便携机 / 第二条产品线",
+      "accent": "#2a7d6a",
+      "fields": {
+        "spec-2026.10": {
+          "display_size": "6.10 英寸",
+          "battery_capacity": "4,500 mAh",
+          "charging_power": "80 W",
+          "ingress_protection": "IP65",
+          "warranty": "一年整机"
+        },
+        "spec-2026.11": {
+          "display_size": "6.10 英寸",
+          "battery_capacity": "4,500 mAh",
+          "charging_power": "90 W",
+          "ingress_protection": "IP65",
+          "warranty": "一年整机保修"
+        },
+        "spec-2026.12": {
+          "display_size": "6.12 英寸",
+          "battery_capacity": "4,800 mAh",
+          "charging_power": "100 W",
+          "ingress_protection": "IP65",
+          "warranty": "18 个月",
+          "charging_protocol": "PD3.1"
+        }
+      }
+    }
+  ],
+  "baselines": [
+    {
+      "id": "baseline-nova-manual",
+      "name": "Nova N9 · 人工基准",
+      "kind": "竞品",
+      "manual": true,
+      "initialSpecVersionId": "spec-2026.11",
+      "note": "由产品经理根据送测机复核后锁定，自动生成任务不得覆盖。",
+      "fieldSets": {
+        "spec-2026.10": {
+          "display_size": "6.73 英寸",
+          "battery_capacity": "5,300 mAh",
+          "charging_power": "100 W",
+          "ingress_protection": "IP68",
+          "warranty": "两年"
+        },
+        "spec-2026.11": {
+          "display_size": "6.73 英寸",
+          "battery_capacity": "5,300 mAh",
+          "charging_power": "100 W",
+          "ingress_protection": "IP 68",
+          "warranty": "24 个月"
+        }
+      }
+    },
+    {
+      "id": "baseline-nova-generated",
+      "name": "Nova N9 · 生成基准",
+      "kind": "竞品",
+      "manual": false,
+      "initialSpecVersionId": "spec-2026.11",
+      "note": "由本地 mock 生成，可在规格推进后重新生成。",
+      "fieldSets": {
+        "spec-2026.10": {
+          "display_size": "6.78 英寸",
+          "battery_capacity": "5,200 mAh",
+          "charging_power": "100 W",
+          "ingress_protection": "IP68",
+          "warranty": "两年"
+        },
+        "spec-2026.11": {
+          "display_size": "6.78 英寸",
+          "battery_capacity": "5,300 mAh",
+          "charging_power": "100 W",
+          "ingress_protection": "IP68",
+          "warranty": "24 个月"
+        },
+        "spec-2026.12": {
+          "display_size": "6.78 英寸",
+          "battery_capacity": "5,500 mAh",
+          "charging_power": "150 W",
+          "ingress_protection": "IP68",
+          "warranty": "36 个月",
+          "charging_protocol": "PD3.1 / PPS"
+        }
+      }
+    },
+    {
+      "id": "baseline-nova-legacy",
+      "name": "Nova N9 · 旧版快照",
+      "kind": "竞品",
+      "manual": true,
+      "initialSpecVersionId": "spec-2026.10",
+      "note": "仅保留 2026.10 字段，用于验证混用版本不可比。",
+      "fieldSets": {
+        "spec-2026.10": {
+          "display_size": "6.70 英寸",
+          "battery_capacity": "5,000 mAh",
+          "charging_power": "90 W",
+          "ingress_protection": "IP67",
+          "warranty": "一年"
+        }
+      }
+    }
+  ],
+  "diffCandidates": [
+    {
+      "id": "cand-atlas-battery-manual",
+      "specVersionId": "spec-2026.11",
+      "productId": "prod-atlas",
+      "baselineId": "baseline-nova-manual",
+      "fieldKey": "battery_capacity",
+      "severity": "high",
+      "title": "容量测试口径不一致",
+      "description": "Atlas 文案采用典型值，人工基准记录的是额定值，差值不能直接作为容量虚标结论。",
+      "suggestion": "并排注明“典型值 / 额定值”，并附测试报告编号。"
+    },
+    {
+      "id": "cand-atlas-warranty-manual",
+      "specVersionId": "spec-2026.11",
+      "productId": "prod-atlas",
+      "baselineId": "baseline-nova-manual",
+      "fieldKey": "warranty",
+      "severity": "medium",
+      "title": "保修表述单位不同",
+      "description": "两年整机保修与 24 个月指向同一周期，但文案单位不一致。",
+      "suggestion": "统一为月数，并区分整机保修与主要部件保修。"
+    },
+    {
+      "id": "cand-atlas-display-generated",
+      "specVersionId": "spec-2026.11",
+      "productId": "prod-atlas",
+      "baselineId": "baseline-nova-generated",
+      "fieldKey": "display_size",
+      "severity": "low",
+      "title": "屏幕尺寸四舍五入差异",
+      "description": "两处原始值保留位数不同，归一后仍存在 0.05 英寸差值。",
+      "suggestion": "保留两位小数，并标注圆角或可视区域口径。"
+    },
+    {
+      "id": "cand-atlas-charging-202612",
+      "specVersionId": "spec-2026.12",
+      "productId": "prod-atlas",
+      "baselineId": "baseline-nova-generated",
+      "fieldKey": "charging_power",
+      "severity": "medium",
+      "title": "峰值功率条件未披露",
+      "description": "140 W 与 150 W 均可能只在特定充电器、电量区间下达到。",
+      "suggestion": "补充测试条件，避免把峰值功率写成常态功率。"
+    },
+    {
+      "id": "cand-atlas-protocol-202612",
+      "specVersionId": "spec-2026.12",
+      "productId": "prod-atlas",
+      "baselineId": "baseline-nova-generated",
+      "fieldKey": "charging_protocol",
+      "severity": "high",
+      "title": "快充协议覆盖范围不同",
+      "description": "UFCS / PD3.1 与 PD3.1 / PPS 不是同一兼容集合，需按协议逐项核对。",
+      "suggestion": "列出支持的协议、最高功率及对应线材要求。"
+    },
+    {
+      "id": "cand-aeon-battery-manual",
+      "specVersionId": "spec-2026.11",
+      "productId": "prod-aeon",
+      "baselineId": "baseline-nova-manual",
+      "fieldKey": "battery_capacity",
+      "severity": "high",
+      "title": "小屏机容量差异",
+      "description": "Aeon Mini 的文案容量低于人工基准，需确认是否使用不同测试标准。",
+      "suggestion": "核对电池供应商规格书与整机铭牌。"
+    }
+  ]
+}
