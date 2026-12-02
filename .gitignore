@@ -1,0 +1,7 @@
+# Runtime mock data (fixtures, snapshots, conflicts, state)
+/mockdata/
+
+# Built binaries
+/mockcontract
+*.test
+*.out

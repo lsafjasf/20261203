@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mock Contract 预览</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Mock Contract 预览</h1>
+    <p id="contract-meta">加载中…</p>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="resources" class="active">接口与样例</button>
+    <button data-tab="errors">错误码说明</button>
+    <button data-tab="snapshots">版本快照</button>
+    <button data-tab="conflicts">人工修改保留</button>
+  </nav>
+
+  <main>
+    <section id="tab-resources" class="tab-panel active"></section>
+    <section id="tab-errors" class="tab-panel" hidden></section>
+    <section id="tab-snapshots" class="tab-panel" hidden></section>
+    <section id="tab-conflicts" class="tab-panel" hidden></section>
+  </main>
+
+  <div id="detail" hidden>
+    <div class="detail-card">
+      <button id="detail-close" type="button">关闭</button>
+      <pre id="detail-body"></pre>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

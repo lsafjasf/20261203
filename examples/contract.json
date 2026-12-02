@@ -1,0 +1,149 @@
+{
+  "version": "1.0.0",
+  "resources": [
+    {
+      "name": "users",
+      "method": "GET",
+      "path": "/api/users/{id}",
+      "description": "查询单个用户",
+      "responses": [
+        {
+          "status": 200,
+          "kind": "success",
+          "description": "用户详情",
+          "schema": {
+            "type": "object",
+            "fields": [
+              { "name": "id", "type": "integer" },
+              { "name": "name", "type": "string" },
+              {
+                "name": "role",
+                "type": "string",
+                "enum": ["admin", "member", "guest"]
+              },
+              { "name": "active", "type": "boolean" },
+              {
+                "name": "tags",
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              {
+                "name": "profile",
+                "type": "object",
+                "fields": [
+                  { "name": "city", "type": "string" },
+                  { "name": "score", "type": "number" }
+                ]
+              }
+            ]
+          },
+          "related": [
+            { "rel": "orders", "method": "GET", "path": "/api/users/{id}/orders" }
+          ]
+        },
+        {
+          "status": 404,
+          "kind": "error",
+          "description": "用户不存在",
+          "error": { "code": "user_not_found" }
+        },
+        {
+          "status": 403,
+          "kind": "error",
+          "description": "无权访问",
+          "error": { "code": "forbidden" }
+        }
+      ]
+    },
+    {
+      "name": "user-orders",
+      "method": "GET",
+      "path": "/api/users/{id}/orders",
+      "description": "用户订单列表",
+      "responses": [
+        {
+          "status": 200,
+          "kind": "success",
+          "description": "订单列表",
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "fields": [
+                { "name": "orderId", "type": "string" },
+                { "name": "amount", "type": "number" },
+                {
+                  "name": "status",
+                  "type": "string",
+                  "enum": ["pending", "paid", "shipped"]
+                }
+              ]
+            }
+          },
+          "related": [
+            { "rel": "user", "method": "GET", "path": "/api/users/{id}" }
+          ]
+        },
+        {
+          "status": 429,
+          "kind": "error",
+          "description": "请求过于频繁",
+          "error": { "code": "rate_limited" }
+        }
+      ]
+    },
+    {
+      "name": "create-user",
+      "method": "POST",
+      "path": "/api/users",
+      "description": "创建用户",
+      "responses": [
+        {
+          "status": 201,
+          "kind": "success",
+          "description": "创建成功",
+          "schema": {
+            "type": "object",
+            "fields": [
+              { "name": "id", "type": "integer" },
+              { "name": "name", "type": "string" },
+              { "name": "created", "type": "boolean" }
+            ]
+          }
+        },
+        {
+          "status": 422,
+          "kind": "error",
+          "description": "参数校验失败",
+          "error": { "code": "validation_failed" }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "status": 404,
+      "code": "user_not_found",
+      "message": "用户不存在",
+      "description": "路径中的用户 id 在系统中没有对应记录。"
+    },
+    {
+      "status": 403,
+      "code": "forbidden",
+      "message": "禁止访问",
+      "description": "当前凭证无权访问该资源。"
+    },
+    {
+      "status": 429,
+      "code": "rate_limited",
+      "message": "请求过于频繁",
+      "description": "超出速率限制，请稍后重试。"
+    },
+    {
+      "status": 422,
+      "code": "validation_failed",
+      "message": "参数校验失败",
+      "description": "请求体缺少必填字段或字段类型不匹配。"
+    }
+  ]
+}
